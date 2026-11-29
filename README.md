@@ -36,15 +36,6 @@ npm run dev
 
 </details>
 
-<details>
-<summary><strong>发布与双站构建</strong></summary>
+## 发布
 
-推送到 `main` 后，GitHub Actions 自动发布正式站。正式站与私有草稿站分别构建、分别生成搜索索引，最后合并静态产物。跨仓库读取使用 Actions Secret `MINDINDEX_DEPLOY_KEY` 保存的只读部署密钥，通用主题修改需同步检查两站。[部署工作流](.github/workflows/deploy.yml)
-
-只刷新草稿预览时，先推送草稿仓库，再用以下命令触发正式站工作流。
-
-```sh
-gh workflow run deploy.yml --repo quboliu/quboliu.github.io --ref main
-```
-
-</details>
+将更新推送到 `main` 后，GitHub Actions 会自动构建并发布到 [quboliu.github.io](https://quboliu.github.io/)。
