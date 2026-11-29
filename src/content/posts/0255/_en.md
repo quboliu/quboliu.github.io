@@ -1,6 +1,6 @@
 ---
-sourceDigest: "d5c89c223ec4a5ce6f1dc7e18e459578c7e50200822cea4d85e205e3b9d47789"
-title: "A Five Dynasties Bannerlord Mod: A Multi-Agent Retrospective"
+sourceDigest: "0ad6ba2d3e8c830147a113976670599e640ae8c68b95e156ad9484702fc960e9"
+title: "Building a Five Dynasties Mod for Bannerlord: A Retrospective on Multi-Agent Collaboration"
 description: "A retrospective on how multiple agents divided the work, communicated, and built a historical Bannerlord mod."
 ---
 

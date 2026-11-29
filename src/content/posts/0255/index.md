@@ -2,7 +2,7 @@
 lang: "zh-CN"
 pubDatetime: 2026-11-23T23:16:58+08:00
 timezone: "Asia/Shanghai"
-title: "骑砍2五代mod：多agent协作复盘"
+title: "骑砍2五代mod开发实践：多agent协作复盘"
 area: "ai-and-agents"
 featured: false
 draft: false

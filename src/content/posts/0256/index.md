@@ -3,7 +3,7 @@ lang: "zh-CN"
 pubDatetime: 2026-11-24T00:05:07+08:00
 modDatetime: 2026-11-24T00:17:51+08:00
 timezone: "Asia/Shanghai"
-title: "《远大前程》博客agent制作小结"
+title: "基于Agent的英文播客制作实践"
 area: "ai-and-agents"
 featured: false
 draft: false

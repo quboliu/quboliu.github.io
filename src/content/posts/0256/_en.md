@@ -1,6 +1,6 @@
 ---
-sourceDigest: "9bb1aff88923ab4901be6d6b74dfc7a2648b58c6dad212e94a736d7a74727f89"
-title: "Great Expectations: Notes on Making a Podcast with an Agent"
+sourceDigest: "937f1a4aa33fc83740b1d0d1e162c597394b556f4765ebd93de1dbc0378b4adf"
+title: "Producing an English-Language Podcast with an AI Agent"
 description: "How an agent helped choose references, draft a script, and produce a sample podcast from Dickens’s novel."
 ---
 
