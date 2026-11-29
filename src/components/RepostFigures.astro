@@ -1,0 +1,83 @@
+---
+interface Figure {
+  file: string;
+  width: number;
+  height: number;
+  displayWidth: number;
+  en: string;
+  zh: string;
+  reference?: number;
+  codeLinks?: Record<string, string>;
+}
+interface Props {
+  figures: Figure[];
+  imageUrls: Record<string, string>;
+  englishOnly?: boolean;
+  referenceIds?: Record<number, string>;
+  class?: string;
+}
+const { figures, imageUrls, englishOnly = false, referenceIds = {}, class: className } = Astro.props;
+const columns = figures.map(figure => `minmax(0, ${figure.displayWidth}fr)`).join(" ");
+---
+
+<div class:list={["repost-figures", className]} style={{ "--columns": columns }}>
+  {figures.map(figure => (
+    <figure>
+      <img
+        src={imageUrls[`./figures/${figure.file}`]}
+        width={figure.width}
+        height={figure.height}
+        style={{ "--figure-width": `${figure.displayWidth}px` }}
+        alt={(englishOnly ? figure.en : figure.zh).replaceAll("`", "")}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class:list={["bilingual-caption", { "bilingual-unit": !englishOnly }]}>
+        {(englishOnly ? ["en"] as const : ["en", "zh-CN"] as const).map(lang => (
+          <div lang={lang}>
+            {(lang === "en" ? figure.en : figure.zh).split("`").map((part, index) =>
+              index % 2 === 0 ? part : figure.codeLinks?.[part]
+                ? <a href={figure.codeLinks[part]}><code>{part}</code></a>
+                : <code>{part}</code>
+            )}
+            {lang === "en" && figure.reference !== undefined && (
+              <sup><a href={`#ref-${referenceIds[figure.reference]}`}>{figure.reference}</a></sup>
+            )}
+          </div>
+        ))}
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .repost-figures {
+    display: grid;
+    grid-template-columns: var(--columns);
+    gap: 0.6rem 1rem;
+    margin-block: 1.5em;
+  }
+  figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    margin: 0;
+  }
+  figure img {
+    align-self: center;
+    width: min(100%, var(--figure-width));
+    height: auto;
+    margin: 0 auto;
+  }
+  figure figcaption {
+    margin: 0;
+    text-align: center;
+    font-style: normal;
+  }
+  figcaption div + div { margin-block-start: 0.35em; }
+  @media (max-width: 36rem) {
+    .repost-figures { grid-template-columns: minmax(0, 1fr); }
+    figure + figure { margin-block-start: 0.8rem; }
+  }
+</style>

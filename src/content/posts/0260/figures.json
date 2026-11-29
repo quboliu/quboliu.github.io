@@ -1,0 +1,296 @@
+{
+  "go_virtual_memory_view": [
+    {
+      "file": "go_virtual_memory_view.png",
+      "width": 702,
+      "height": 1084,
+      "displayWidth": 300,
+      "en": "Virtual memory layout from Go runtime’s perspective",
+      "zh": "Go 运行时所见的虚拟内存布局"
+    }
+  ],
+  "go_memory_pages": [
+    {
+      "file": "go_memory_pages.png",
+      "width": 1684,
+      "height": 398,
+      "displayWidth": 900,
+      "en": "Memory pages in Go runtime",
+      "zh": "Go 运行时管理的内存页"
+    }
+  ],
+  "span_with_size_class": [
+    {
+      "file": "span_with_size_class.png",
+      "width": 1724,
+      "height": 320,
+      "displayWidth": 900,
+      "en": "Two spans with different size classes",
+      "zh": "两个大小类别不同的 span"
+    }
+  ],
+  "span_tail_waste": [
+    {
+      "file": "span_tail_waste.png",
+      "width": 1402,
+      "height": 450,
+      "displayWidth": 900,
+      "en": "Tail waste in span",
+      "zh": "Span 的尾部浪费"
+    }
+  ],
+  "user_objects_and_size_class_objects": [
+    {
+      "file": "user_objects_and_size_class_objects.png",
+      "width": 762,
+      "height": 548,
+      "displayWidth": 500,
+      "en": "User objects and size class objects",
+      "zh": "用户对象与大小类别对应的对象槽位"
+    }
+  ],
+  "span_set": [
+    {
+      "file": "span_set.png",
+      "width": 1040,
+      "height": 640,
+      "displayWidth": 500,
+      "en": "Layout of a span set",
+      "zh": "Span 集合的布局"
+    }
+  ],
+  "heap_bits": [
+    {
+      "file": "heap_bits.png",
+      "width": 984,
+      "height": 404,
+      "displayWidth": 500,
+      "en": "Heap bits in a span",
+      "zh": "Span 尾部的堆位图"
+    }
+  ],
+  "malloc_header": [
+    {
+      "file": "malloc_header.png",
+      "width": 762,
+      "height": 370,
+      "displayWidth": 500,
+      "en": "Malloc header in objects",
+      "zh": "对象的分配头"
+    }
+  ],
+  "bitmap_summary": [
+    {
+      "file": "bitmap_summary.png",
+      "width": 3276,
+      "height": 1638,
+      "displayWidth": 500,
+      "en": "Visualization of a bitmap summary",
+      "zh": "一张位图的空闲页摘要"
+    }
+  ],
+  "merging_summary": [
+    {
+      "file": "merging_summary.png",
+      "width": 6429,
+      "height": 2043,
+      "displayWidth": 900,
+      "en": "Merging summaries of two contiguous memory chunks",
+      "zh": "合并两个相邻内存块的摘要"
+    }
+  ],
+  "summary_radix_tree": [
+    {
+      "file": "summary_radix_tree.png",
+      "width": 2388,
+      "height": 1323,
+      "displayWidth": 900,
+      "en": "Radix tree of summaries for the entire address space",
+      "zh": "覆盖整个地址空间的摘要基数树"
+    }
+  ],
+  "radix_tree_zoom": [
+    {
+      "file": "radix_tree_zoom.png",
+      "width": 4502,
+      "height": 1402,
+      "displayWidth": 900,
+      "en": "A deeper look into the summary radix tree",
+      "zh": "摘要基数树各层的覆盖范围"
+    }
+  ],
+  "free_pages": [
+    {
+      "file": "free_pages.svg",
+      "width": 4211,
+      "height": 526,
+      "displayWidth": 760,
+      "en": "Logic for finding free pages for span allocation",
+      "zh": "为 span 分配连续空闲页的流程"
+    }
+  ],
+  "central_span_sets": [
+    {
+      "file": "central_span_sets.svg",
+      "width": 766,
+      "height": 335,
+      "displayWidth": 400,
+      "en": "Span sets in a `mcentral` instance",
+      "zh": "一个 `mcentral` 实例中的 span 集合"
+    }
+  ],
+  "central_cache_span": [
+    {
+      "file": "central_cache_span.svg",
+      "width": 2465,
+      "height": 836,
+      "displayWidth": 760,
+      "en": "Logic for preparing a span by `mcentral`",
+      "zh": "`mcentral` 准备 span 的流程"
+    }
+  ],
+  "cache_next_free": [
+    {
+      "file": "cache_next_free.svg",
+      "width": 1982,
+      "height": 457,
+      "displayWidth": 760,
+      "en": "Logic for requesting a free size class object from `mcache`",
+      "zh": "向 `mcache` 请求指定大小类别的空槽位"
+    }
+  ],
+  "tiny_allocation_span": [
+    {
+      "file": "tiny_allocation_span.png",
+      "width": 722,
+      "height": 702,
+      "displayWidth": 400,
+      "en": "An example span for tiny user object allocations.",
+      "zh": "用于分配微小用户对象的 span 示例"
+    }
+  ],
+  "memory_allocator_recap": [
+    {
+      "file": "memory_allocator_recap.png",
+      "width": 1251,
+      "height": 541,
+      "displayWidth": 760,
+      "en": "Recap of memory allocator in Go",
+      "zh": "Go 内存分配器总览"
+    }
+  ],
+  "mallocgc_paths": [
+    {
+      "file": "mallocgc_paths.svg",
+      "width": 1739,
+      "height": 923,
+      "displayWidth": 760,
+      "en": "How `mallocgc` determines which allocation path to take",
+      "zh": "`mallocgc` 如何选择分配路径",
+      "codeLinks": {
+        "mallocgc": "https://github.com/golang/go/blob/go1.24.0/src/runtime/malloc.go#L992-L1096"
+      }
+    }
+  ],
+  "mallocgc_tiny": [
+    {
+      "file": "mallocgc_tiny.svg",
+      "width": 3130,
+      "height": 602,
+      "displayWidth": 760,
+      "en": "Overview logic for `mallocgcTiny`",
+      "zh": "`mallocgcTiny` 的分配流程",
+      "codeLinks": {
+        "mallocgcTiny": "https://github.com/golang/go/blob/go1.24.0/src/runtime/malloc.go#L1098-L1252"
+      }
+    }
+  ],
+  "tiny_allocation": [
+    {
+      "file": "tiny_allocation.png",
+      "width": 2164,
+      "height": 1466,
+      "displayWidth": 760,
+      "en": "Allocation for tiny objects",
+      "zh": "微小对象的分配"
+    }
+  ],
+  "darwin_windows_memory_layout": [
+    {
+      "file": "darwin_windows_memory_layout.png",
+      "width": 502,
+      "height": 1082,
+      "displayWidth": 200,
+      "en": "Virtual memory layout of processes in Darwin/Windows",
+      "zh": "Darwin 和 Windows 的进程虚拟内存布局"
+    },
+    {
+      "file": "linux_memory_layout.png",
+      "width": 504,
+      "height": 1082,
+      "displayWidth": 200,
+      "en": "Virtual memory layout of processes in Linux",
+      "zh": "Linux 的进程虚拟内存布局"
+    }
+  ],
+  "small_stack_pool": [
+    {
+      "file": "small_stack_pool.png",
+      "width": 1582,
+      "height": 1554,
+      "displayWidth": 500,
+      "en": "Pool of small stack",
+      "zh": "小栈池的组织方式"
+    }
+  ],
+  "stack_split": [
+    {
+      "file": "stack_split.png",
+      "width": 3808,
+      "height": 2256,
+      "displayWidth": 760,
+      "en": "Stack split in segmented stack strategy",
+      "zh": "分段栈中的栈分裂"
+    }
+  ],
+  "copy_stack": [
+    {
+      "file": "copy_stack.png",
+      "width": 2840,
+      "height": 2108,
+      "displayWidth": 600,
+      "en": "Copy stack in contiguous stack strategy",
+      "zh": "连续栈增长时的复制过程"
+    }
+  ],
+  "stack_guard": [
+    {
+      "file": "stack_guard.png",
+      "width": 1136,
+      "height": 704,
+      "displayWidth": 500,
+      "en": "The position of stack guard in a goroutine stack",
+      "zh": "栈保护边界在 goroutine 栈中的位置"
+    }
+  ],
+  "dangling_pointer": [
+    {
+      "file": "dangling_pointer.png",
+      "width": 2068,
+      "height": 1770,
+      "displayWidth": 500,
+      "en": "Dangling pointer problem",
+      "zh": "栈帧退出后可能产生的悬空指针"
+    }
+  ],
+  "grouping_variables_into_a_struct": [
+    {
+      "file": "grouping_variables_into_a_struct.png",
+      "width": 1322,
+      "height": 770,
+      "displayWidth": 800,
+      "en": "Change that groups multiple variable declarations into one struct declaration",
+      "zh": "将多个变量声明合并为一个结构体声明的改动"
+    }
+  ]
+}
