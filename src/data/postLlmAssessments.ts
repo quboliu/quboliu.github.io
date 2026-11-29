@@ -81,6 +81,17 @@ export const POST_LLM_ASSESSMENTS: Record<string, PostLlmAssessment> = {
     basis:
       "页面明确标注评价摘要来自 GPT-5.6-sol；估计只看本站新增的摘要与说明，原作不计。",
   },
+  "0196": {
+    kind: "no-added-prose",
+    estimate: 0,
+    low: 0,
+    high: 0,
+    roles: [],
+    scope: "无本站新增正文；转载说明不计入分母",
+    basisEn: "The retained text is a third-party work. The source note and translated material are outside the scope of this assessment.",
+    basis:
+      "正文为第三方原文，未发现本站新增的实质正文。分母为零，按本站展示约定放在 0% 点位；这不表示原作者未使用 LLM。",
+  },
   "0198": {
     kind: "estimated",
     estimate: 90,

@@ -58,6 +58,12 @@ export const POST_VALUE_ASSESSMENTS: Record<string, PostValueAssessment> = {
     reason:
       "完整双语转载 DDIA 阅读回顾和评论，保留多视角材料；本站原创判断相对有限。",
   },
+  "0196": {
+    reasonEn: "A wide-ranging collection of practical command-line techniques. Some tools and platform-specific guidance show their age.",
+    score: 68,
+    reason:
+      "覆盖面广，命令行实用技巧密集；本站基本照录已有中文版，部分工具和平台语境老化。",
+  },
   "0198": {
     score: 86,
     reason:
