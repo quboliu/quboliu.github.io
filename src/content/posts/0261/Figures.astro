@@ -1,0 +1,15 @@
+---
+import RepostFigures from "../../../components/RepostFigures.astro";
+import groups from "./figures.json";
+
+type Props = { group: keyof typeof groups; englishOnly?: boolean };
+const { group, englishOnly = false } = Astro.props;
+const figures = groups[group];
+const imageUrls = import.meta.glob<string>("./figures/*.{png,jpg,svg}", {
+  eager: true,
+  query: "?url&no-inline",
+  import: "default",
+});
+---
+
+<RepostFigures {figures} {imageUrls} {englishOnly} />

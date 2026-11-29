@@ -1,0 +1,154 @@
+---
+type Props = { mode: "inference" | "cache"; englishOnly?: boolean };
+const { mode, englishOnly = false } = Astro.props;
+const en = englishOnly;
+const inference = mode === "inference";
+---
+
+<prompt-sequence data-mode={mode} data-en={en ? "yes" : "no"}>
+  <div class="prompt">
+    <code
+      >{
+        inference
+          ? "How many r's in the word 'strawberry'?"
+          : "What is your perfect Sunday?"
+      }</code>
+  </div>
+  <button type="button"
+    >{
+      inference
+        ? en
+          ? "Send prompt"
+          : "发送提示"
+        : en
+          ? "Next request"
+          : "下一个请求"
+    }</button
+  >
+  <output aria-live="polite"
+    >{
+      inference
+        ? en
+          ? "Output"
+          : "输出"
+        : en
+          ? "Cache is empty."
+          : "缓存为空。"
+    }</output
+  >
+</prompt-sequence>
+
+<style>
+  prompt-sequence {
+    display: block;
+    padding: 1em;
+    margin-block: 1.4em;
+    border-block: 1px solid var(--border);
+  }
+  .prompt {
+    margin-bottom: 0.7em;
+  }
+  .prompt code {
+    white-space: pre-wrap;
+  }
+  button {
+    color: var(--accent);
+    border: 1px solid currentColor;
+    cursor: pointer;
+    padding: 0.15em 0.65em;
+    border-radius: 0.35em;
+  }
+  output {
+    display: block;
+    min-height: 1.5em;
+    margin-top: 0.65em;
+  }
+  output :global(mark) {
+    background: color-mix(in srgb, var(--accent) 18%, var(--background));
+    color: inherit;
+  }
+</style>
+
+<script>
+  class PromptSequence extends HTMLElement {
+    private timer?: number;
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = "true";
+      const en = this.dataset.en === "yes";
+      const button = this.querySelector("button")!;
+      const output = this.querySelector("output")!;
+      if (this.dataset.mode === "inference") {
+        const tokens = [
+          ["2", 17],
+          [" or", 503],
+          [" something", 3543],
+          [" id", 1211],
+          ["k", 74],
+          ["<END>", 199999],
+        ] as const;
+        button.addEventListener("click", () => {
+          window.clearInterval(this.timer);
+          output.replaceChildren();
+          let i = 0;
+          const emit = () => {
+            const [token, id] = tokens[i++];
+            const part = document.createElement("code");
+            part.textContent = token;
+            part.title = String(id);
+            output.append(part);
+            if (i === tokens.length) window.clearInterval(this.timer);
+          };
+          emit();
+          this.timer = window.setInterval(emit, 400);
+        });
+      } else {
+        const requests = [
+          ["What", " is", " your", " perfect", " Sunday", "?"],
+          ["What", " is", " the", ' "', "red", " ring", " of", " death", '?"'],
+          ["What", " is", " your", " perfect", " Sunday", "?"],
+        ];
+        const cache: string[][] = [];
+        const prompt = this.querySelector(".prompt code")!;
+        let i = 0;
+        button.addEventListener("click", () => {
+          if (i === requests.length) {
+            i = 0;
+            cache.length = 0;
+          }
+          const current = requests[i++];
+          let shared = 0;
+          for (const saved of cache) {
+            let n = 0;
+            while (n < current.length && current[n] === saved[n]) n++;
+            shared = Math.max(shared, n);
+          }
+          prompt.textContent = current.join("");
+          output.replaceChildren();
+          const status =
+            shared === 0
+              ? en
+                ? "Miss"
+                : "未命中"
+              : shared === current.length
+                ? en
+                  ? "Hit"
+                  : "完全命中"
+                : en
+                  ? "Partial hit"
+                  : "部分命中";
+          output.append(status + " · ");
+          const reuse = document.createElement("mark");
+          reuse.textContent = current.slice(0, shared).join("");
+          output.append(reuse, current.slice(shared).join(""));
+          cache.push(current);
+        });
+      }
+    }
+    disconnectedCallback() {
+      window.clearInterval(this.timer);
+    }
+  }
+  if (!customElements.get("prompt-sequence"))
+    customElements.define("prompt-sequence", PromptSequence);
+</script>

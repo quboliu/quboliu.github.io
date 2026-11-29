@@ -1,0 +1,176 @@
+---
+type Props = { rollout?: boolean; englishOnly?: boolean };
+const { rollout = false, englishOnly = false } = Astro.props;
+const tokens = ["Mary", "had", "a", "little", "lamb", "whose", "flee"];
+const weights = [
+  [1],
+  [0.79, 0.21],
+  [0.81, 0.13, 0.06],
+  [0.63, 0.16, 0.12, 0.09],
+  [0.54, 0.1, 0.21, 0.08, 0.07],
+  [0.29, 0.15, 0.12, 0.18, 0.15, 0.12],
+  [0.2, 0.08, 0.08, 0.04, 0.08, 0.06, 0.45],
+];
+const count = rollout ? tokens.length : 4;
+---
+
+<prompt-attention
+  data-rollout={rollout ? "on" : "off"}
+  data-en={englishOnly ? "yes" : "no"}
+>
+  <table>
+    <caption>{englishOnly ? "Attention weights" : "注意力权重"}</caption>
+    <thead
+      ><tr
+        ><th scope="col">↘</th>{
+          tokens.slice(0, count).map(t => <th scope="col">{t}</th>)
+        }</tr
+      ></thead
+    >
+    <tbody
+      >{
+        weights.slice(0, count).map((row, i) => (
+          <tr>
+            <th scope="row">{tokens[i]}</th>
+            {tokens.slice(0, count).map((word, j) => (
+              <td>
+                {j <= i && (
+                  <button
+                    type="button"
+                    data-cell
+                    data-from={word}
+                    data-to={tokens[i + 1] ?? "?"}
+                    data-value={Math.round(row[j] * 100)}
+                    aria-label={`${word} → ${tokens[i + 1] ?? "?"}, ${Math.round(row[j] * 100)}%`}
+                    style={`--weight: ${Math.round(row[j] * 68)}%`}
+                  >
+                    {row[j].toFixed(2)}
+                  </button>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }</tbody
+    >
+  </table>
+  {
+    rollout && (
+      <button type="button" data-play>
+        {englishOnly ? "Play" : "播放"}
+      </button>
+    )
+  }
+  <output aria-live="polite"
+    >{
+      rollout
+        ? englishOnly
+          ? "One row per token."
+          : "每个 token 对应一行。"
+        : "Mary → lamb · 63%"
+    }</output
+  >
+</prompt-attention>
+
+<style>
+  prompt-attention {
+    display: block;
+    margin: 1.4rem 0;
+    text-align: center;
+  }
+  prompt-attention table {
+    width: auto;
+    max-width: 100%;
+    display: table;
+    table-layout: fixed;
+    margin: 0.6rem auto;
+    font: 0.86em monospace;
+  }
+  prompt-attention caption {
+    margin-bottom: 0.5em;
+  }
+  prompt-attention th,
+  prompt-attention td {
+    font-size: inherit;
+    min-width: 0;
+    text-align: center;
+    padding: 0.1em;
+  }
+  [data-cell] {
+    width: 100%;
+    padding: 0.2em;
+    border-radius: 0.15em;
+    color: var(--foreground);
+    background: color-mix(
+      in srgb,
+      var(--accent) var(--weight),
+      var(--background)
+    );
+    cursor: pointer;
+  }
+  [data-play] {
+    color: var(--accent);
+    cursor: pointer;
+    border: 1px solid currentColor;
+    padding: 0.12em 0.6em;
+    border-radius: 0.3em;
+  }
+  output {
+    display: block;
+    min-height: 1.5em;
+    font-variant-numeric: tabular-nums;
+  }
+  tr[data-pending] > * {
+    opacity: 0.2;
+  }
+  tr[data-pending] button {
+    visibility: hidden;
+  }
+  @media (max-width: 36rem) {
+    prompt-attention table {
+      font-size: 0.7em;
+    }
+  }
+</style>
+
+<script>
+  class PromptAttention extends HTMLElement {
+    private timer?: number;
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = "true";
+      const output = this.querySelector("output")!;
+      const rows = [...this.querySelectorAll("tbody tr")];
+      const cells = this.querySelectorAll<HTMLButtonElement>("[data-cell]");
+      cells.forEach(cell => {
+        const show = () => {
+          output.value = `${cell.dataset.from} → ${cell.dataset.to} · ${cell.dataset.value}%`;
+        };
+        for (const name of ["pointerenter", "focus", "click"])
+          cell.addEventListener(name, show);
+      });
+      const play = this.querySelector<HTMLButtonElement>("[data-play]");
+      play?.addEventListener("click", () => {
+        window.clearInterval(this.timer);
+        let step = 1;
+        const advance = () => {
+          rows.forEach((row, i) =>
+            row.toggleAttribute("data-pending", i >= step)
+          );
+          output.value =
+            this.dataset.en === "yes"
+              ? `Prefix length: ${step} / ${rows.length}`
+              : `前缀长度：${step} / ${rows.length}`;
+          if (step++ === rows.length) window.clearInterval(this.timer);
+        };
+        advance();
+        this.timer = window.setInterval(advance, 700);
+      });
+    }
+    disconnectedCallback() {
+      window.clearInterval(this.timer);
+    }
+  }
+  if (!customElements.get("prompt-attention"))
+    customElements.define("prompt-attention", PromptAttention);
+</script>

@@ -1,0 +1,80 @@
+{
+  "latency": [
+    {
+      "file": "gpt-5.svg",
+      "width": 404,
+      "height": 280,
+      "displayWidth": 404,
+      "en": "GPT-5: time to first token by prompt length",
+      "zh": "GPT-5：不同提示长度下的首 token 延迟"
+    },
+    {
+      "file": "sonnet.svg",
+      "width": 404,
+      "height": 280,
+      "displayWidth": 404,
+      "en": "Sonnet 4.5: time to first token by prompt length",
+      "zh": "Sonnet 4.5：不同提示长度下的首 token 延迟"
+    }
+  ],
+  "architecture": [
+    {
+      "file": "architecture.svg",
+      "width": 630,
+      "height": 470,
+      "displayWidth": 480,
+      "en": "The LLM inference loop",
+      "zh": "大语言模型的推理循环"
+    }
+  ],
+  "tokenizer": [
+    {
+      "file": "tokenizer.svg",
+      "width": 630,
+      "height": 470,
+      "displayWidth": 480,
+      "en": "The tokenizer stage",
+      "zh": "推理循环中的分词阶段"
+    }
+  ],
+  "embedding": [
+    {
+      "file": "embedding.svg",
+      "width": 630,
+      "height": 470,
+      "displayWidth": 480,
+      "en": "The embedding stage",
+      "zh": "推理循环中的嵌入阶段"
+    }
+  ],
+  "transformer": [
+    {
+      "file": "transformer.svg",
+      "width": 630,
+      "height": 470,
+      "displayWidth": 480,
+      "en": "The transformer stage",
+      "zh": "推理循环中的 Transformer 阶段"
+    }
+  ],
+  "attention": [
+    {
+      "file": "attention.svg",
+      "width": 554,
+      "height": 140,
+      "displayWidth": 554,
+      "en": "Attention across four prompt tokens",
+      "zh": "四个提示 token 之间的注意力"
+    }
+  ],
+  "ngrok-ai": [
+    {
+      "file": "ngrok-ai.svg",
+      "width": 129,
+      "height": 37,
+      "displayWidth": 129,
+      "en": "ngrok.ai",
+      "zh": "ngrok.ai"
+    }
+  ]
+}

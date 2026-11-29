@@ -1,0 +1,63 @@
+---
+import data from "./matrices.json";
+
+type Props = { example: keyof typeof data.examples };
+const matrices: Record<string, { label: string; values: string[][] }> =
+  data.matrices;
+const parts = data.examples[Astro.props.example];
+---
+
+<div class="matrix-equation">
+  {
+    parts.map(part =>
+      part.matrix !== undefined ? (
+        <table>
+          <caption>{matrices[part.matrix].label}</caption>
+          <tbody>
+            {matrices[part.matrix].values.map(row => (
+              <tr>
+                {row.map(n => (
+                  <td>{n}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <span>{part.op}</span>
+      )
+    )
+  }
+</div>
+
+<style>
+  .matrix-equation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-block: 1.5rem;
+    font-family: monospace;
+  }
+  .matrix-equation table {
+    display: table;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    table-layout: auto;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .matrix-equation caption {
+    font-weight: bold;
+    color: var(--accent);
+    text-align: center;
+  }
+  .matrix-equation td {
+    min-width: 0;
+    padding: 0.13em 0.25em;
+    text-align: right;
+    white-space: nowrap;
+  }
+</style>
