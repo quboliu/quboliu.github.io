@@ -4,14 +4,6 @@
 
 这里是 quboliu 的个人技术博客，收录开发复盘、技术译文和随记。英文材料可以逐段对照阅读，也可以用页眉按钮切换到英文版。
 
-## 从这里读起
-
-| 想了解 | 推荐阅读 |
-| --- | --- |
-| 几个 Agent 怎样分工做一个游戏模组？ | [骑砍2五代mod开发实践：多agent协作复盘](https://quboliu.github.io/posts/0255/) |
-| 一个 goroutine 怎样获得 CPU 和内存？ | [Go 调度器](https://quboliu.github.io/posts/0258/) → [Go 中的内存分配](https://quboliu.github.io/posts/0260/) |
-| 线性一致性、可串行化和因果一致性是什么关系？ | [Jepsen 一致性模型地图](https://quboliu.github.io/posts/0198/) · [16 个模型的术语参考](https://quboliu.github.io/posts/0199/) |
-
 [全部原创](https://quboliu.github.io/posts/)　/　[转载与译文](https://quboliu.github.io/reposts/)　/　[随记](https://quboliu.github.io/jottings/)　/　[人物档案](https://quboliu.github.io/paparazzi/)
 
 ## 本地运行
