@@ -1,0 +1,3916 @@
+---
+sourceDigest: "0a56010bda804986da36e849d0ec8840f0753ccff4d5945008327f1f48ac4644"
+title: "My Senior Engineer Interview Experiences"
+description: "A senior engineer’s interview preparation, offers and negotiations, followed by the original Reddit discussion."
+---
+
+import "./forum.css";
+
+<aside class="source-note">
+
+- [u/Dodging12](https://www.reddit.com/user/Dodging12/) · [r/ExperiencedDevs](https://www.reddit.com/r/ExperiencedDevs/)
+- [My Senior Engineer Interview Experiences](https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/) · 2024-11-25 03:28 UTC
+
+</aside>
+
+<div class="reddit-post">
+
+> **June edit: It wasn't worth making an entirely new post just for this, but someone followed up asking what my experience has been like after 6 months. You can see my reply here: [https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mueldum/](https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mueldum/)**
+
+> I recently wrapped up a ~3 month gauntlet of studying and interviews and came away with 3 L5 offers, and a lot of people on Blind found my tips (in the OP and DMs) to be useful, so I wanted to write a similar post here.
+
+> The SWE market is much different now than 2020-early 2022, and I've noticed that these kinds of posts have consequently appeared much less often now compared to that period of time. Since I have the benefit of typing this on my computer instead of the Blind app, I'll try and be more thorough to make this more than a "TC or GTFO" post.
+
+> As a disclaimer, I only have 6 YoE, and I was hesitant about even sharing this here, since many people here have been doing this since before I was born. It's kinda like the people asking "how do I start saving money" on [/r/fatFIRE](https://www.reddit.com/r/fatFIRE/) . But then, I figured I can't do much worse than Yet Another Leetcode Complaining Post. So, take it with a grain of salt as you would anything else that a barely-thirty-year-old would say, but I hope someone out there finds it useful!
+
+## Background:
+
+<ul>
+
+<li>
+
+> 6 YOE
+
+</li>
+
+<li>
+
+> Previous FAANG experience
+
+</li>
+
+<li>
+
+> Currently employed
+
+</li>
+
+<li>
+
+> All of my experience has been in the SF Bay Area
+
+</li>
+
+</ul>
+
+## The Job Search / How I Got Interviews in the First Place:
+
+<ul>
+
+<li>
+
+> I was only interested in companies able to pay \$350k and higher in total comp (signing bonus not included)
+
+</li>
+
+<li>
+
+> I preferred public companies, as I've already done the "hope and pray for an IPO" thing, and wasn't a fan. Of course, if e.g. OpenAI or Databricks came knocking (they didn't), that "requirement" would go out the window ;)
+
+</li>
+
+<li>
+
+> I was not limiting myself to full remote jobs, but it did need to be local to the bay area otherwise.
+
+</li>
+
+</ul>
+
+> I applied to around 20 companies via LinkedIn and directly on their website. Given my previous requirements, the list of companies that I could apply to was pretty small. It was pretty much the usual suspects: FAANG, Uber, Airbnb, etc. Notably, I did not hear back positively from a single company that I applied to via a job portal. I either got a rejection email or ghosted. This was in stark contrast to my last job search, where I was inundated with recruiter messages from the same companies. What remained were the few companies that actually reached out on their own accord, or with whom I had a direct recruiter contact: LinkedIn, Meta, Google, Doordash, and some practice companies to get the nerves out.
+
+## Preparation:
+
+> I knew I would need to be prepared for system design interviews, and historically those are my weakest ones (again, 6 YOE...), so naturally I focused the most on that.
+
+### First, I'll just get Leetcode out of the way:
+
+<ul>
+
+<li>
+
+> No, it has nothing to do with the job, but everything to do with "do you actually want the job". So, coming to terms with it is my recommendation.
+
+</li>
+
+<li>
+
+> It is IMO easier to pass these interviews than the non-LC ones, because there's only so many different types of questions, and no company besides Google is coming up with their own original LC questions.
+
+</li>
+
+<li>
+
+> For Meta specifically, just know the top 100 or so tagged questions, don't overthink it.
+
+</li>
+
+<li>
+
+> I didn't waste time trying to figure things out on my own for 30 minutes first, unless it was a very easy problem. I just learned the solutions through spaced repetition. I'm convinced that this is the most time efficient way to pass LC interviews, but it sucks if you want to be a competitive programmer, or if you just really want to learn Leetcode for whatever reason. Personally, I only do Leetcode to pass interviews, not for fun or the love of algorithms.
+
+</li>
+
+<li>
+
+> You're far more likely to fail or be downleveled because of SD or behavioral.
+
+</li>
+
+</ul>
+
+### System Design
+
+> I was asked the typical kinds of problems at every company except Google: Design xyz popular service/infrastructure functionality. For those types of companies, I'd say that all you need is HelloInterview (free at the time of writing, no affiliation) and Alex Xu's 2nd book, provided you have the necessary background to comprehend those resources already. Doordash's questions are small in number and available on the Leetcode Discuss forums.
+
+> For Google, their SD interviews are not so formulaic or predictable, and it's the only company that having knowledge of OS and Systems fundamentals was in any way useful throughout the interview process. Here are some more resources that I used - mostly because I just love reading this kind of stuff, not because it's exactly necessary:
+
+<ul>
+
+<li>
+
+> Onsites.fyi \$40 annual payment was worth it
+
+</li>
+
+<li>
+
+> codemia.io - Decent
+
+</li>
+
+<li>
+
+> DDIA - Honestly just wait for the 2nd edition next December if you're not in a rush. Otherwise, read the first 2 parts. Controversially, this is not very helpful for a 45 minute interview (which it was not designed for), but invaluable if you want an amazing reference for actually learning distributed systems topics and database internals.
+
+</li>
+
+<li>
+
+> [One of the only good things to come out of Blind](https://www.teamblind.com/post/Giving-back---how-I-cleared-L6-System-Design---Part-3-qubF6fS2)
+
+</li>
+
+<li>
+
+> https://cpu.land/
+
+</li>
+
+<li>
+
+> https://blog.acolyer.org/
+
+</li>
+
+<li>
+
+> [Systems design for advanced beginners](https://robertheaton.com/2020/04/06/systems-design-for-advanced-beginners/)
+
+</li>
+
+<li>
+
+> [Scaling Geospatial Queries w/ Redis](https://medium.com/groupon-eng/scaling-millions-of-geospatial-queries-per-minute-using-redis-7c05bcf6b4db)
+
+</li>
+
+<li>
+
+> [Redis pubsub internals](https://medium.com/@joudwawad/redis-pub-sub-in-depth-d2c6f4334826)(this actually came in handy)
+
+</li>
+
+<li>
+
+> [The words of a very good programmer who thinks even more highly of himself](https://varnish-cache.org/docs/trunk/phk/notes.html)
+
+</li>
+
+<li>
+
+> [Zero copy data transfer](https://developer.ibm.com/articles/j-zerocopy/)  - used by Kafka and this was the best written resource I found on it. Everything else was just a bunch of medium blogs rehashing the same surface level crap. Thanks IBM!
+
+</li>
+
+<li>
+
+> [False Sharing](https://jacobfilipp.com/DrDobbs/articles/DDJ/2009/0905/0905ec01/0905ec01.html) - believe it or not, this was critical for Google
+
+</li>
+
+<li>
+
+> [The Architecture of Open Source Applications](https://aosabook.org/en/index.html)
+
+</li>
+
+<li>
+
+> [Raft Protocol Visualisation](https://thesecretlivesofdata.com/)
+
+</li>
+
+<li>
+
+> [Codecrafters](https://codecrafters.io/) is cracked, seriously. I learned more about the internals of Redis, SQLite, etc. from this than any other resource.
+
+</li>
+
+<li>
+
+> Any of Tim Berglund's content. The guy is in a class of his own when it comes to explaining highly technical concepts.
+
+</li>
+
+<li>
+
+> [Think Fast Talk Smart](https://www.gsb.stanford.edu/business-podcasts/think-fast-talk-smart-podcast) - his similarly named audiobook is golden too.
+
+</li>
+
+<li>
+
+> Code 2nd edition by Charles Petzold
+
+</li>
+
+<li>
+
+> Inside The Machine by Jon Stokes
+
+</li>
+
+</ul>
+
+> Okay, I'll admit that the last two are useless for SD interviews, but they're so well written that I had to shill for them.
+
+> What's more important than reading any of this stuff is getting real life practice, whether that's through mock interviews, HelloInterview's practice tool, or by badgering your wife with explanations of the Byzantine Generals problem. I went with the latter two, but I've read good things about HI's mocks. It's very easy to convince yourself after reading some prep material that you've "got it", only to bomb the actual interview by blankly staring at Excalidraw. Ask me how I know!
+
+> One interviewer at Meta made it clear via his questions that he himself had studied HelloInterview, and was asking questions that are specifically brought up in their content lol. Knowing what your interviewers are looking for is 90% of the SD interview.
+
+> During some of my interviews, I actually had to diagram a system that I'd designed myself at work, rather than being given a hypothetical system to design. Expect every architectural decision to be questioned and drilled into. And if you aren't prepared to speak at length and deeply about a cross-team, highly impactful project you personally led, good luck.
+
+### Behavioral
+
+> These are the easiest types of interviews for me. I'm a strong speaker and have never had a problem disambiguating any topic that I am familiar with, and my own work certainly falls into that category. With that being said, I did practice answering common "tell me about a time..." questions out loud to my (outstandingly patient if you haven't already noticed) wife, and asked her to try poking as many holes into my stories as possible until I reached a breaking point. Regardless of your resume or experience, prepare to be challenged on everything you say. Was the impact you demonstrated really because of you, or were you simply along for the ride? The interviewer needs to believe without a doubt that you're capable of bringing a high-impact, xfn project from inception through to post-launch care with minimal hand-holding. This probably goes doubly so for those of you with much more experience than I, aiming for L6+ roles. There are other posts on this sub with advice for those more senior positions.
+
+### On 1point3acres
+
+> Out of the 80+ dms that I've responded to on Blind, this was the most frequently discussed topic:
+
+> >"Is 1p3a worth it?"
+
+> >"How do you properly translate it?"
+
+> So, this topic gets its own section. If you don't know, 1point3acres is a Chinese interview ~~cheating~~ advice website, wherein the users share internal question banks, and try to get themselves assigned to interview specific people so they can pass them along in their interviews. The issue (among others) is that the site is in Chinese, and the users use a certain type of slang system to ensure that Google doesn't properly translate the true meaning of what they're saying.
+
+> So what do you do about it? You use ChatGPT to translate it instead. It figured out how the code words are determined - they basically use Chinese characters that translate phonetically to the intended English words, but make no sense when translated verbatim. I found this to be an invaluable resource, because they share questions for Meta, Doordash, and Google that don't make their way to Leetcode/Blind/Onsites.fyi nearly as quickly. There are WeChat groups where people do the aforementioned interview rigging, but as a regular-ass American I'm not able to speak first hand about that.
+
+## The Offers
+
+> I passed Meta, LinkedIn, and Google, failed Doordash, and bombed a couple other random interviews. The Blind post has the Meta/Google offers: https://www.teamblind.com/post/zc2bRCUO (486k+100k signing bonus for meta, \$442k+50k signing bonus for Google). I didn't bother continuing team matching with LinkedIn despite having great things to say about the interviewers and company, because they simply can't come within \$200k of my Meta/Google offers without being upleveled to Staff. Meta's offer represents a ~3x increase in total comp compared to my current company, in the same city.
+
+> The Meta, Google and LinkedIn recruiters were amazing to work with.
+
+> Timing these offers was a nightmare. Meta's team matching took 2 weeks, and that's pretty expeditious! Meanwhile, I had to stall the Google offer as long as possible, and then some more, because Meta is not giving anyone a max E5 offer without a strong competing offer from a "peer" company like Google, Tiktok, OpenAI, etc.
+
+## Conclusion
+
+> I started writing this in notepad, just to share with some of my colleagues that have been laid off from my company earlier this year and are still looking for jobs in a tough market, but I hope that it is also useful to a wider audience, and future Google searchers too. Feel free to dm any questions. I use old Reddit, so I might not see the new dm request things that New Reddit does.
+
+</div>
+
+## Comments
+
+This thread is locked. Comments appear in Reddit’s Best order.
+
+<ul class="reddit-thread">
+
+<li id="comment-lyur1rx" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/CombinationNearby308/">u/CombinationNearby308</a> <span class="reddit-meta">· <time datetime="2024-11-25T03:49:34Z">2024-11-25 03:49 UTC</time> · 359 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyur1rx/">Permalink</a></span></summary>
+
+> Pretty wild for this market. 
+>
+> Can I ask for a part 2, 6 months down the line how you fared in the team you got hired to? I'll be interested in whether you could finish all your work in 40 hours per week or if you had to extend your interview prep mode after joining the team too.
+
+<ul class="comment-replies">
+
+<li id="comment-lyut8cb" data-parent="t1_lyur1rx" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T04:04:44Z">2024-11-25 04:04 UTC</time> · 164 points · <span title="2024-11-25 06:58 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyut8cb/">Permalink</a> · <a href="#comment-lyur1rx">Parent</a></span></summary>
+
+> Yeah, I definitely plan on doing this. I saw a post where someone joined Netflix and posted a 6 month update. It inspired me.
+
+<ul class="comment-replies">
+
+<li id="comment-lyvar2k" data-parent="t1_lyut8cb" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/what2_2/">u/what2_2</a> <span class="reddit-meta">· <time datetime="2024-11-25T06:29:22Z">2024-11-25 06:29 UTC</time> · 32 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvar2k/">Permalink</a> · <a href="#comment-lyut8cb">Parent</a></span></summary>
+
+> Do you have a link to that? Really interested in reading their interviewing post + the update.
+
+<ul class="comment-replies">
+
+<li id="comment-lyveyia" data-parent="t1_lyvar2k" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T07:10:04Z">2024-11-25 07:10 UTC</time> · 44 points · <span title="2024-11-25 07:54 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyveyia/">Permalink</a> · <a href="#comment-lyvar2k">Parent</a></span></summary>
+
+> See, now I really wish I'd bookmarked it, because of course now I can't find it after 30 mins looking. I believe it was on this sub though, in the last 2 years...
+
+<ul class="comment-replies">
+
+<li id="comment-lywv82a" data-parent="t1_lyveyia" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/tripsafe/">u/tripsafe</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:51:36Z">2024-11-25 14:51 UTC</time> · 8 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywv82a/">Permalink</a> · <a href="#comment-lyveyia">Parent</a></span></summary>
+
+> Thanks for the reminder to bookmark your post
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-mx076rp" data-parent="t1_lyut8cb" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/morganfnf/">u/morganfnf</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2025-06-10T12:28:45Z">2025-06-10 12:28 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mx076rp/">Permalink</a> · <a href="#comment-lyut8cb">Parent</a></span></summary>
+
+> Still interested in doing a six month update?
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyw8ntt" data-parent="t1_lyur1rx" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Kaoswarr/">u/Kaoswarr</a> <span class="reddit-meta">· <time datetime="2024-11-25T12:18:56Z">2024-11-25 12:18 UTC</time> · 42 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyw8ntt/">Permalink</a> · <a href="#comment-lyur1rx">Parent</a></span></summary>
+
+> I don’t think it is that wild, the very top tier of developers will always earn a super high salary and find jobs easily, that will never change. 
+>
+> For the average non-FAANG senior developer it’s definitely rough though.
+
+<ul class="comment-replies">
+
+<li id="comment-lyznzc7" data-parent="t1_lyw8ntt" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/alwyn/">u/alwyn</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:42:34Z">2024-11-25 23:42 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyznzc7/">Permalink</a> · <a href="#comment-lyw8ntt">Parent</a></span></summary>
+
+> But are FAANG developers top tier of just in a parallel universe?...
+
+<ul class="comment-replies">
+
+<li id="comment-lyzzx8o" data-parent="t1_lyznzc7" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/old-new-programmer/">u/old-new-programmer</a> <span class="reddit-meta">· <time datetime="2024-11-26T00:53:04Z">2024-11-26 00:53 UTC</time> · 19 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzzx8o/">Permalink</a> · <a href="#comment-lyznzc7">Parent</a></span></summary>
+
+> I mean it sounds like they are top tier at interviewing and preparation. This is a great post but this assumes someone has a decent amount of time and energy to prep like this. Obviously the reward is possibly a half million dollars a year salary, which would seem very worth it to me. 
+>
+> Even if you are actually a shit dev and can make it a year or two without being laid off or fired you could have a decent savings built up and just go for the more laid back lesser paying jobs in the future.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv3riu" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/CalligrapherHungry27/">u/CalligrapherHungry27</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T05:26:28Z">2024-11-25 05:26 UTC</time> · 180 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv3riu/">Permalink</a></span></summary>
+
+> > And if you aren't prepared to speak at length and deeply about a cross-team, highly impactful project you personally led, good luck. 
+>
+> This part worries me a lot.  Is this just something about these companies, or the current market?  The only engineers I've encountered in my jobs (big corpos, not FAANG) who can say this are principal/architect level people with decades of experience.  Maybe it's easier at small companies where everything is cross-team.
+>
+> I honestly say even if I studied full time for months, I would have no hope of pulling this off. Congrats and well done!
+
+<ul class="comment-replies">
+
+<li id="comment-lyvcujx" data-parent="t1_lyv3riu" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:49:20Z">2024-11-25 06:49 UTC</time> · 111 points · <span title="2024-11-25 20:41 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvcujx/">Permalink</a> · <a href="#comment-lyv3riu">Parent</a></span></summary>
+
+> Big tech tends to be very impact driven (gotta justify high comps somehow!) , so for senior engineers it's expected that you're working on projects with enough scope and impact that talking to other teams is table stakes. At the same time, a lot of behavioral interviews comes down to framing. I bet you've worked on something in your career that has impacted another team if you're on this sub, so determine how you can talk up the impact of that project on your business and its goals! It needn't be a 3 year long migration or something that required negotiating with VPs of other orgs or anything crazy like that.  
+>
+> The example I give during behavioral interviews is not exciting in the least, but I am able to demonstrate how it aligned with my org's priorities and made/saved the company money. Worst case scenario: read up on some internal documentation about a system that's close to what you work on, and talk in your interview as if you had a big part in designing or implementing it. Fortunately, I've done enough valuable work at my current job to not need to do this, but I'm not above it if 500k is on the line.
+
+<ul class="comment-replies">
+
+<li id="comment-lyxlktb" data-parent="t1_lyvcujx" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/CalligrapherHungry27/">u/CalligrapherHungry27</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T17:12:13Z">2024-11-25 17:12 UTC</time> · 12 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxlktb/">Permalink</a> · <a href="#comment-lyvcujx">Parent</a></span></summary>
+
+> I would say what I work on is high impact, but I'm not personally leading it.  My company is pretty slow moving and project leadership seems to be extremely rare and competitive.  For context, my current project is lead by a PE who developed the prototype and shopped it around for two years until it gained enough traction internally to actually get approved for more engineers to work on it.  He couldn't have done that without being principal-level and very well connected within the company.  Plus he works a crazy amount of hours and has calls with different timezones constantly.
+>
+> Reading your response, I feel a bit better in that I probably could talk in interviews about the design decisions and implementation, which I have been heavily involved in but not solely responsible for.  Another high-impact "project" I've been driving, which is not cross-team at all, is trying to drag my team into using some reasonably good development practices (testing, CI, code review...).  In terms of interviews, I am kind of worried about the story I tell because I really don't like this work of convincing people to do stuff they don't want to do, and I don't want another job like that.  So in that sense, I've been spending a lot of time developing this skill/expertise that is kind of useless for job hunting.
+>
+> Also, thanks again for the list of resources on system design interviews.  It's reassuring that it can be studied just like leetcode, because study time is something I have control over, unlike what I work on at my job.
+
+</details>
+
+</li>
+
+<li id="comment-lyypuld" data-parent="t1_lyvcujx" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T20:39:19Z">2024-11-25 20:39 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyypuld/">Permalink</a> · <a href="#comment-lyvcujx">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyzky82" data-parent="t1_lyypuld" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/CathieWoods1985/">u/CathieWoods1985</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:24:36Z">2024-11-25 23:24 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzky82/">Permalink</a> · <a href="#comment-lyypuld">Parent</a></span></summary>
+
+> > but it's not my fault my company killed my project before it could be released and have a high impact
+>
+> Why does the interviewer have to know this?
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv85ly" data-parent="t1_lyv3riu" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/catch_dot_dot_dot/">u/catch_dot_dot_dot</a> <span class="reddit-flair">Software Engineer (10+ YoE AU)</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:05:06Z">2024-11-25 06:05 UTC</time> · 58 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv85ly/">Permalink</a> · <a href="#comment-lyv3riu">Parent</a></span></summary>
+
+> 6yoe that can do this is pretty crazy. I've had 10yoe but not having worked at big tech and not even SaaS for half my career means I would almost definitely fail the SD.
+
+<ul class="comment-replies">
+
+<li id="comment-lyvbq27" data-parent="t1_lyv85ly" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:38:35Z">2024-11-25 06:38 UTC</time> · 116 points · <span title="2024-11-25 06:50 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvbq27/">Permalink</a> · <a href="#comment-lyv85ly">Parent</a></span></summary>
+
+> The system design portion is totally learnable/fakeable (same difference imo). The thing is, when I worked at Google, everything was already scaled for me. I didn't design Spanner, HDFS, Borg, etc. myself. So even for us big tech employees, we need to study how systems like that are actually designed before interviews. Plenty of people,including very smart people, walk into interviews just "bringing themselves" and bomb it. Not because they're unqualified, but because the interviews are not necessarily mapped 1:1 with your applicable experience, and studying the format is necessary for success.   
+>
+> So don't let the lack of big tech experience convince you that you're not a good fit for the job. If you can learn e.g. what circumstances would make Cassandra a good choice over Postgres, Dynamo, or Pinot (as examples of dbs used for different scenarios), you can pass a system design interview with enough studying and practice.
+
+<ul class="comment-replies">
+
+<li id="comment-lyxzg31" data-parent="t1_lyvbq27" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/dieselruns/">u/dieselruns</a> <span class="reddit-meta">· <time datetime="2024-11-25T18:22:51Z">2024-11-25 18:22 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxzg31/">Permalink</a> · <a href="#comment-lyvbq27">Parent</a></span></summary>
+
+> I was doing pretty good in an interview process until I bombed SD because I just wasn't expecting it! Great advice to be prepared. Thanks for all the links and enjoy your new role!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lz00e6q" data-parent="t1_lyv85ly" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/old-new-programmer/">u/old-new-programmer</a> <span class="reddit-meta">· <time datetime="2024-11-26T00:55:52Z">2024-11-26 00:55 UTC</time> · 9 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz00e6q/">Permalink</a> · <a href="#comment-lyv85ly">Parent</a></span></summary>
+
+> I work in ag tech. Literally nothing scales. Shit is saved to the device. It’s almost my entire career so these system design rounds are 100% new things to me that I’ve never encountered because everything is local.
+
+<ul class="comment-replies">
+
+<li id="comment-lz1nekb" data-parent="t1_lz00e6q" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/PineappleLemur/">u/PineappleLemur</a> <span class="reddit-meta">· <time datetime="2024-11-26T08:12:41Z">2024-11-26 08:12 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1nekb/">Permalink</a> · <a href="#comment-lz00e6q">Parent</a></span></summary>
+
+> What does someone who works with mostly Firmware/software and 0 cloud should say lol?
+
+<ul class="comment-replies">
+
+<li id="comment-lz2zfxz" data-parent="t1_lz1nekb" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/old-new-programmer/">u/old-new-programmer</a> <span class="reddit-meta">· <time datetime="2024-11-26T14:58:29Z">2024-11-26 14:58 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz2zfxz/">Permalink</a> · <a href="#comment-lz1nekb">Parent</a></span></summary>
+
+> Yeah exactly. Beyond just studying these books and all that, I guess practice setting up the infrastructure? Seems exhausting haha
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lz1u4og" data-parent="t1_lz00e6q" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/catch_dot_dot_dot/">u/catch_dot_dot_dot</a> <span class="reddit-flair">Software Engineer (10+ YoE AU)</span> <span class="reddit-meta">· <time datetime="2024-11-26T09:28:16Z">2024-11-26 09:28 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1u4og/">Permalink</a> · <a href="#comment-lz00e6q">Parent</a></span></summary>
+
+> I can relate. I actually moved to a SaaS company because I felt invisible as someone doing on prem and interfacing with hardware. Funny thing is that work was more difficult and more interesting to me than the SaaS stuff. Scaling and SRE doesn't interest me in the slightest.
+
+<ul class="comment-replies">
+
+<li id="comment-lz2zy48" data-parent="t1_lz1u4og" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/old-new-programmer/">u/old-new-programmer</a> <span class="reddit-meta">· <time datetime="2024-11-26T15:01:23Z">2024-11-26 15:01 UTC</time> · 6 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz2zy48/">Permalink</a> · <a href="#comment-lz1u4og">Parent</a></span></summary>
+
+> Totally I feel this. I have a feeling my experience would be the same. We basically do robotics and control and automate vehicles bigger than tanks but in an interview they are like “that’s cool… Now how many users do you have?” Me: “60,000 non connected displays” then: “oh… “ 
+>
+> Uber was like yeah uhh we have millions of daily active users and you don’t have experience with that. 
+>
+> So the work I do now is inherently more interesting but doesn’t align well with the big tech companies.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyvkjo8" data-parent="t1_lyv3riu" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/TruelyRegardedApe/">u/TruelyRegardedApe</a> <span class="reddit-meta">· <time datetime="2024-11-25T08:08:07Z">2024-11-25 08:08 UTC</time> · 19 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvkjo8/">Permalink</a> · <a href="#comment-lyv3riu">Parent</a></span></summary>
+
+> It’s important to go after these kinds of projects for this reason. The reality is sometimes you gotta fight for it. You may be on a team/org with no real road map, in which case it’s probably time to change. Don’t just manage status quo and expect to get ahead. Also keep in mind, at the end of the day this takes time. Studying is not going to help, you actually have to be delivering projects.
+>
+> I know several L6 and even L5s that can pull this off, but they are in orgs that are delivering multiple impactful projects per year.
+
+<ul class="comment-replies">
+
+<li id="comment-lyxhtve" data-parent="t1_lyvkjo8" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/CalligrapherHungry27/">u/CalligrapherHungry27</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:52:56Z">2024-11-25 16:52 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxhtve/">Permalink</a> · <a href="#comment-lyvkjo8">Parent</a></span></summary>
+
+> Yeah, this is a good point and partly why I'm unhappy with my current job.  My org is flipped, it takes multiple years per one project.  I've had a few proposals that fizzled out because my skip level basically said not to take time away from the one important project that we all work on.  Unfortunately we don't have "side project time" like Google so you either work on things without permission (kind of insubordination I guess) or get them approved for funding.  We have so many interesting projects that are just ideas because they haven't been approved to work on yet.
+
+<ul class="comment-replies">
+
+<li id="comment-lyyqk3s" data-parent="t1_lyxhtve" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T20:42:53Z">2024-11-25 20:42 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyqk3s/">Permalink</a> · <a href="#comment-lyxhtve">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lz0rxsx" data-parent="t1_lyyqk3s" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/CalligrapherHungry27/">u/CalligrapherHungry27</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-26T03:43:00Z">2024-11-26 03:43 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz0rxsx/">Permalink</a> · <a href="#comment-lyyqk3s">Parent</a></span></summary>
+
+> Maybe someone else has actual advice but I think it's worth pointing out that a lot of this is luck or out of your control to some extent.  I've had good managers and bad managers and the good ones will find ways to support you, promote your ideas, and give you room to try things.  The bad ones will micromanage every minute of your time and won't let you work on anything they can't take credit for.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-n72xhuj" data-parent="t1_lyvkjo8" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/SolidDeveloper/">u/SolidDeveloper</a> <span class="reddit-flair">Lead Engineer | 18 YOE</span> <span class="reddit-meta">· <time datetime="2025-08-05T16:45:32Z">2025-08-05 16:45 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/n72xhuj/">Permalink</a> · <a href="#comment-lyvkjo8">Parent</a></span></summary>
+
+> >It’s important to go after these kinds of projects for this reason. The reality is sometimes you gotta fight for it.
+>
+> The problem here is that you end up having to always go after these kinds of projects, because otherwise enough time passes that the high-impact cross-team project you led 2 years ago is no longer relevant and most likely you don't even remember the details. My question is - is this really sustainable?
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv8a4t" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/mrpotrick/">u/mrpotrick</a> <span class="reddit-meta">· <time datetime="2024-11-25T06:06:15Z">2024-11-25 06:06 UTC</time> · 185 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv8a4t/">Permalink</a></span></summary>
+
+> Congrats! You posted a ton of great resources, but I just wanted to call out that your post alone shows an incredible level of organization, communication ability, and technical understanding. I'm not surprised you were able to land such great offers. Thanks for sharing your thoughts and taking the time to compile the list of resources!
+
+<ul class="comment-replies">
+
+<li id="comment-lyvaxr2" data-parent="t1_lyv8a4t" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:31:04Z">2024-11-25 06:31 UTC</time> · 48 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvaxr2/">Permalink</a> · <a href="#comment-lyv8a4t">Parent</a></span></summary>
+
+> This means a hell of a lot to me, I appreciate your kind words!
+
+</details>
+
+</li>
+
+<li id="comment-lz06tfc" data-parent="t1_lyv8a4t" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-26T01:34:01Z">2024-11-26 01:34 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz06tfc/">Permalink</a> · <a href="#comment-lyv8a4t">Parent</a></span></summary>
+
+> I’m too retarded to even read the entire post, which probably explains why my life is vastly different than OP’s.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyup5vy" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/jaypeejay/">u/jaypeejay</a> <span class="reddit-meta">· <time datetime="2024-11-25T03:36:49Z">2024-11-25 03:36 UTC</time> · 188 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyup5vy/">Permalink</a></span></summary>
+
+> Wild results, great job! Makes my salary feel so small lol.
+
+<ul class="comment-replies">
+
+<li id="comment-lyuswhi" data-parent="t1_lyup5vy" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T04:02:24Z">2024-11-25 04:02 UTC</time> · 69 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyuswhi/">Permalink</a> · <a href="#comment-lyup5vy">Parent</a></span></summary>
+
+> Thanks! Yeah it took everything I had to not ask the recruiter if he was crazy when he brought those numbers back 😂
+
+</details>
+
+</li>
+
+<li id="comment-lyus1zh" data-parent="t1_lyup5vy" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/mechkbfan/">u/mechkbfan</a> <span class="reddit-flair">Software Engineer 15YOE</span> <span class="reddit-meta">· <time datetime="2024-11-25T03:56:30Z">2024-11-25 03:56 UTC</time> · 52 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyus1zh/">Permalink</a> · <a href="#comment-lyup5vy">Parent</a></span></summary>
+
+> Seconded. I'm on equivalent of \$150k USD and think it's too much for my life style. Double that and I'd retire before 50
+
+<ul class="comment-replies">
+
+<li id="comment-lz1psq7" data-parent="t1_lyus1zh" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/PineappleLemur/">u/PineappleLemur</a> <span class="reddit-meta">· <time datetime="2024-11-26T08:39:23Z">2024-11-26 08:39 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1psq7/">Permalink</a> · <a href="#comment-lyus1zh">Parent</a></span></summary>
+
+> Nearly half goes into tax.. living in SF in anything close to 1000sqft will probably not leave you much other than being comfortable but not too much over it.
+>
+> 150k USD take home or so where half goes to mortgage/rent.
+>
+> Still need a partner to earn at least another 50k or so to live decently there with less worries.
+
+<ul class="comment-replies">
+
+<li id="comment-lz4c5um" data-parent="t1_lz1psq7" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/iamahappyredditor/">u/iamahappyredditor</a> <span class="reddit-meta">· <time datetime="2024-11-26T19:09:06Z">2024-11-26 19:09 UTC</time> · 7 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz4c5um/">Permalink</a> · <a href="#comment-lz1psq7">Parent</a></span></summary>
+
+> https://smartasset.com/taxes/california-tax-calculator
+> \$475k -> take home \$275k
+>
+> \$5500/mo apartment 1000sqft looks right for a guess, according to apartments.com. \$66k annually
+>
+> Leaves you with \$209k, or \$17.4k/mo to spend on food, car, travel, etc. Maybe there's an error in my math, and everyone has a different definition of comfortable, but it seems like even in SF, half a million a year is more than squeaking by.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lz0ud3m" data-parent="t1_lyup5vy" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/EasyMode556/">u/EasyMode556</a> <span class="reddit-meta">· <time datetime="2024-11-26T03:59:06Z">2024-11-26 03:59 UTC</time> · 8 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz0ud3m/">Permalink</a> · <a href="#comment-lyup5vy">Parent</a></span></summary>
+
+> I can’t even fathom what that would be like. It just seems like sci-fi fantasy levels when I think about it, like I might as well say dream about winning the lottery while I’m at it because it feels equally as out reach as a fantasy that could ever actually happen to me
+
+<ul class="comment-replies">
+
+<li id="comment-lz1pzkn" data-parent="t1_lz0ud3m" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/PineappleLemur/">u/PineappleLemur</a> <span class="reddit-meta">· <time datetime="2024-11-26T08:41:33Z">2024-11-26 08:41 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1pzkn/">Permalink</a> · <a href="#comment-lz0ud3m">Parent</a></span></summary>
+
+> Half of it is nearly gone for taxes.
+>
+> Half of that is gone on rent/mortgage for a house of 1000sqft or so.
+>
+> You're still left with quite a bit but it's not exactly FU money.
+>
+> The COL in SF is insane, there's a reason those salaries exist.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv4vlc" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/samedhi/">u/samedhi</a> <span class="reddit-meta">· <time datetime="2024-11-25T05:36:00Z">2024-11-25 05:36 UTC</time> · 42 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv4vlc/">Permalink</a></span></summary>
+
+> Thank you for the writeup! 
+>
+> I want to confirm two things that you say "I did not hear back positively from a single company that I applied to via a job portal" and "What remained were the few companies that actually reached out on their own accord, or with whom I had a direct recruiter contact: LinkedIn, Meta, Google, Doordash, and some practice companies to get the nerves out" .
+>
+> Are you saying that going to the company website and actually applying did not work once? And that all the jobs that you got responses were from companies that you either A) Somehow knew the recruiter B) They reached out to you directly?
+>
+> And, for A, how did you have a direct recruiter contact? Did you just keep those in your pocket from past job searches?
+>
+>   
+> Thank you again and congrats!
+
+<ul class="comment-replies">
+
+<li id="comment-lyv7eyw" data-parent="t1_lyv4vlc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T05:58:20Z">2024-11-25 05:58 UTC</time> · 56 points · <span title="2024-11-25 18:43 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv7eyw/">Permalink</a> · <a href="#comment-lyv4vlc">Parent</a></span></summary>
+
+> Good question, that probably could have been clearer. 
+>
+> I did not apply to any company that I interviewed at. For Google, I reached back out to a "Google Alumni" recruiter that had reached out to me earlier this year. I wasn't ready/willing to leave my current job back then, so I told her I'd get back to her.   
+>
+> For Doordash, I rejected a previous offer 2 years ago, so I just reached out to that same recruiter to skip to the on-site (their offer was only good for a year). 
+>
+>
+> For all the other companies, a recruiter dmed me on LinkedIn and we went from there. 
+>
+> Historically, only my very first job was obtained by blind applying through a job portal. Every other job was from a recruiter reach out, or through my network.
+
+<ul class="comment-replies">
+
+<li id="comment-lyyc4ve" data-parent="t1_lyv7eyw" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/YodelingVeterinarian/">u/YodelingVeterinarian</a> <span class="reddit-meta">· <time datetime="2024-11-25T19:28:41Z">2024-11-25 19:28 UTC</time> · 14 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyc4ve/">Permalink</a> · <a href="#comment-lyv7eyw">Parent</a></span></summary>
+
+> This has always been my experience as well, applying through a job portal is actually the worst possible option in reality.
+
+</details>
+
+</li>
+
+<li id="comment-m15vws9" data-parent="t1_lyv7eyw" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/CathieWoods1985/">u/CathieWoods1985</a> <span class="reddit-meta">· <time datetime="2024-12-09T07:36:31Z">2024-12-09 07:36 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/m15vws9/">Permalink</a> · <a href="#comment-lyv7eyw">Parent</a></span></summary>
+
+> Do you know if all offers from Doordash are always valid for a year, even though the recruiter doesn't explicitly say it? I just did an onsite with them and am hoping for some good news, but I'm thinking of taking a short sabbatical before starting anything new. I do want the security of knowing that the offer will still be valid after a few months though.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lz0mfsr" data-parent="t1_lyv4vlc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/GoziMai/">u/GoziMai</a> <span class="reddit-flair">Senior Software Engineer, 8 yoe</span> <span class="reddit-meta">· <time datetime="2024-11-26T03:07:33Z">2024-11-26 03:07 UTC</time> · 7 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz0mfsr/">Permalink</a> · <a href="#comment-lyv4vlc">Parent</a></span></summary>
+
+> I’ve experienced similar to OP, out of all the 40+ cold applications I put in for dozens of companies, only Uber and Microsoft had recruiters reach out to me. I’ve had more than a dozen tech screens and am in 7 onsites rn and nearly all of them were from recruiters reaching out on LinkedIn.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv4qhq" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/SignedUpToPostThis/">u/SignedUpToPostThis</a> <span class="reddit-meta">· <time datetime="2024-11-25T05:34:44Z">2024-11-25 05:34 UTC</time> · 29 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv4qhq/">Permalink</a></span></summary>
+
+> Congrats on the offers! Seems like you're a valuable candidate with such competing offers. 
+>
+> What was your leetcode study and prep routine? I remember reading a similarly detailed blind post last year from someone who ended with a Meta e5 offer, and their regiment was 3 hours per day, knowing the blind/grind75/top 100 like the back of their hand, knowing every edge case and follow-up that could be asked. 
+>
+> As someone that has been studying leetcode on & off for a couple years now (starting at zero, no CS degree), I definitely feel myself getting better at it, but feel nowhere close ready to put myself through a FAANG interview gauntlet, so always inspired to hear from experienced folks who succeed at the grind!
+
+<ul class="comment-replies">
+
+<li id="comment-lyvdmcq" data-parent="t1_lyv4qhq" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:56:43Z">2024-11-25 06:56 UTC</time> · 58 points · <span title="2024-11-25 19:45 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvdmcq/">Permalink</a> · <a href="#comment-lyv4qhq">Parent</a></span></summary>
+
+> Thanks! 
+>
+> > What was your leetcode study and prep routine? I remember reading a similarly detailed blind post last year from someone who ended with a Meta e5 offer, and their regiment was 3 hours per day, knowing the blind/grind75/top 100 like the back of their hand, knowing every edge case and follow-up that could be asked. 
+>
+> This person was right on the money. I put in 4+ hours a day on Leetcode for a month (some days off here and there) before my phone screens, and a similar amount focusing on just system design after I started scheduling on sites. I had my wedding in September, so that was a natural spot to take a week off of everything work and study related and recoup before more interview prep. I finished all of my interviews by late October. Best of luck! It was worth it in the end for me.
+
+<ul class="comment-replies">
+
+<li id="comment-lyvif2d" data-parent="t1_lyvdmcq" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/secretBuffetHero/">u/secretBuffetHero</a> <span class="reddit-flair">Eng Leader, 20+ yrs</span> <span class="reddit-meta">· <time datetime="2024-11-25T07:45:50Z">2024-11-25 07:45 UTC</time> · 30 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvif2d/">Permalink</a> · <a href="#comment-lyvdmcq">Parent</a></span></summary>
+
+> your discipline is incredible.
+
+</details>
+
+</li>
+
+<li id="comment-lywqs2e" data-parent="t1_lyvdmcq" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/queenofdiscs/">u/queenofdiscs</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:24:55Z">2024-11-25 14:24 UTC</time> · 16 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywqs2e/">Permalink</a> · <a href="#comment-lyvdmcq">Parent</a></span></summary>
+
+> This kind of discipline is a big part of what makes you a great hire.  Congratulations and thank you for sharing this detailed write up, it's so helpful for those of us considering or preparing to interview for FAANG.
+
+</details>
+
+</li>
+
+<li id="comment-nk8kut2" data-parent="t1_lyvdmcq" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/SolidDeveloper/">u/SolidDeveloper</a> <span class="reddit-flair">Lead Engineer | 18 YOE</span> <span class="reddit-meta">· <time datetime="2025-10-19T01:39:56Z">2025-10-19 01:39 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/nk8kut2/">Permalink</a> · <a href="#comment-lyvdmcq">Parent</a></span></summary>
+
+> > I put in 4+ hours a day on Leetcode for a month (some days off here and there) before my phone screens, and a similar amount focusing on just system design after I started scheduling on sites.
+>
+> Thanks for sharing. I do have to wonder though: when did you have time for your actual job, and for your personal or family related responsibilities? It sounds like you need to be unemployed and single with no personal life to be able to do something like this.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyvi4m6" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/GreedyBasis2772/">u/GreedyBasis2772</a> <span class="reddit-meta">· <time datetime="2024-11-25T07:42:47Z">2024-11-25 07:42 UTC</time> · 18 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvi4m6/">Permalink</a></span></summary>
+
+> How do you stall offer?
+
+<ul class="comment-replies">
+
+<li id="comment-lywyb79" data-parent="t1_lyvi4m6" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T15:09:14Z">2024-11-25 15:09 UTC</time> · 16 points · <span title="2024-11-25 18:43 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywyb79/">Permalink</a> · <a href="#comment-lyvi4m6">Parent</a></span></summary>
+
+> I just kept making up reasons for why I wasn't available until the following week lol. I'm sure she knew I was lying but what are they really gonna do?
+
+<ul class="comment-replies">
+
+<li id="comment-lyykr91" data-parent="t1_lywyb79" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/GreedyBasis2772/">u/GreedyBasis2772</a> <span class="reddit-meta">· <time datetime="2024-11-25T20:13:10Z">2024-11-25 20:13 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyykr91/">Permalink</a> · <a href="#comment-lywyb79">Parent</a></span></summary>
+
+> For me they just set a hard deadline for one week. Anyway to push back?
+
+<ul class="comment-replies">
+
+<li id="comment-lz1ql5b" data-parent="t1_lyykr91" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/PineappleLemur/">u/PineappleLemur</a> <span class="reddit-meta">· <time datetime="2024-11-26T08:48:26Z">2024-11-26 08:48 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1ql5b/">Permalink</a> · <a href="#comment-lyykr91">Parent</a></span></summary>
+
+> "On vacation, won't be able to earlier than X date.. " you're locking yourself into a new date only and at least that's something but potentially risking them to cancel their offer.
+>
+> They don't want to interview new people that's for sure but want to pressure people into signing quickly.
+>
+> There's also no shame or point in trying to hide "waiting for other reply/offers"... They know.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv6stf" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/solid-shadow/">u/solid-shadow</a> <span class="reddit-meta">· <time datetime="2024-11-25T05:52:54Z">2024-11-25 05:52 UTC</time> · 17 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv6stf/">Permalink</a></span></summary>
+
+> Thanks for this post!
+>
+> I’m not on the hunt right now but whenever I’ve tried to grind leetcode in my spare time as a “just in case” thing (4 or 5 attempts to really get deep into it so far) I’ve burned on it after the first 8 or so questions that were all about arrays and hashing. I think I was doing the Neetcode 150 or something and keeping a spreadsheet of solutions to refer back to but whenever I come back to them I’m basically starting from scratch. 
+>
+> My background and current job is in game design/game programming so I’ve always felt at a disadvantage with these problems and I get really demotivated when trying to solve them and then burn out hard on it only to try and come back months later. I’m interested in maybe working for Meta on XR stuff which is another reason I’m interested in LC.
+>
+> So with that in mind, I’m interested in your spaced repetition method for Leetcode; I used this method to learn the Japanese language years ago and it worked wonders for me. How specially did you use spaced repetition concepts to learn Leetcode? Did you use software like Anki (flashcard system) for it?
+
+<ul class="comment-replies">
+
+<li id="comment-lyvafff" data-parent="t1_lyv6stf" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:26:15Z">2024-11-25 06:26 UTC</time> · 32 points · <span title="2024-11-25 17:01 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvafff/">Permalink</a> · <a href="#comment-lyv6stf">Parent</a></span></summary>
+
+> I met with a couple in teams in Reality Labs, it's definitely an exciting area of work! 
+>
+> Exactly, I used Anki to keep track of questions and my confidence in them,and Anki takes care of the rest. Similarly to you, I do the same thing for French (but with Lingvist instead of Anki). I did also keep a spreadsheet, but I wasn't very diligent about it and only put 30 questions into it. As for burnout, I totally get that. Personally, I don't find LC to be terribly difficult and even (gasp) a little fun at times, but even then, I needed to remind myself of why I'm doing all of this shit very often.   
+>
+> You know what also sucks? I didn't hate my current job. That's a very useful source of motivation that I was deprived of this time 😂
+>
+> Also, I'm sure with game development there's an element of optimization (though plenty of recent PC releases don't show it), so leetcode could possibly help your day job out some!
+
+<ul class="comment-replies">
+
+<li id="comment-lyvl1po" data-parent="t1_lyvafff" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/PermabearsEatBeets/">u/PermabearsEatBeets</a> <span class="reddit-meta">· <time datetime="2024-11-25T08:13:29Z">2024-11-25 08:13 UTC</time> · 16 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvl1po/">Permalink</a> · <a href="#comment-lyvafff">Parent</a></span></summary>
+
+> You really are an absolute treasure trove of useful information. Godspeed
+
+</details>
+
+</li>
+
+<li id="comment-lyvh3fm" data-parent="t1_lyvafff" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T07:31:58Z">2024-11-25 07:31 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvh3fm/">Permalink</a> · <a href="#comment-lyvafff">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lywrgrp" data-parent="t1_lyvh3fm" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/queenofdiscs/">u/queenofdiscs</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:29:06Z">2024-11-25 14:29 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywrgrp/">Permalink</a> · <a href="#comment-lyvh3fm">Parent</a></span></summary>
+
+> Hey I have a tip for this - check out courses on Udemy for learning data structures and algorithms- they have them in nearly every language and they are often taught with a beginner audience in mind.  I'm going through one now and it is a huge confidence builder
+
+</details>
+
+</li>
+
+<li id="comment-lyzwcjn" data-parent="t1_lyvh3fm" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Nervous-Skin-4071/">u/Nervous-Skin-4071</a> <span class="reddit-meta">· <time datetime="2024-11-26T00:31:59Z">2024-11-26 00:31 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzwcjn/">Permalink</a> · <a href="#comment-lyvh3fm">Parent</a></span></summary>
+
+> I felt the same way about not having a CS background. I have a civil engineering degree with a little overlap to CS subjects. I’m a self-taught web developer and I worked for a company for 6 years as Software Engineer. I always learned things as I needed them.
+>
+> I recently started to MSCS from Colorado Boulder on Coursera. After only taking the first course, I can comfortably say that having a formal education differs, at least for me.
+>
+> If you are interested there are couple of alternatives for online non-thesis master degrees. They are structured for professionals and help you to cover some basis you might be lacking.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyxloxq" data-parent="t1_lyvafff" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/seeri_/">u/seeri_</a> <span class="reddit-meta">· <time datetime="2024-11-25T17:12:49Z">2024-11-25 17:12 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxloxq/">Permalink</a> · <a href="#comment-lyvafff">Parent</a></span></summary>
+
+> What did your anki cards look like? Problem statement on one side and code solution on the other?
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyus3rj" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/sharker78/">u/sharker78</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T03:56:51Z">2024-11-25 03:56 UTC</time> · 36 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyus3rj/">Permalink</a></span></summary>
+
+> Thanks for the detailed write up?
+>
+> How many interview rounds did you have to jump through and were they same day/spread out and were they virtual/in-person?
+
+<ul class="comment-replies">
+
+<li id="comment-lyuu58y" data-parent="t1_lyus3rj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T04:11:25Z">2024-11-25 04:11 UTC</time> · 42 points · <span title="2024-11-25 15:16 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyuu58y/">Permalink</a> · <a href="#comment-lyus3rj">Parent</a></span></summary>
+
+> All virtual, and each on-site was completed in a single day. I did Google and LinkedIn the same week, and Meta the following week. The other interviews were done in the preceding 2 weeks. Needless to say, I didn't get much meaningful work done for a couple of weeks at my current job.
+
+<ul class="comment-replies">
+
+<li id="comment-lyv38xl" data-parent="t1_lyuu58y" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/arekhemepob/">u/arekhemepob</a> <span class="reddit-meta">· <time datetime="2024-11-25T05:22:06Z">2024-11-25 05:22 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv38xl/">Permalink</a> · <a href="#comment-lyuu58y">Parent</a></span></summary>
+
+> And you got through team matching at google that quickly? Everything I’ve read on here says they’re extremely slow
+
+<ul class="comment-replies">
+
+<li id="comment-lyv3js8" data-parent="t1_lyv38xl" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T05:24:37Z">2024-11-25 05:24 UTC</time> · 15 points · <span title="2024-11-25 08:00 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv3js8/">Permalink</a> · <a href="#comment-lyv38xl">Parent</a></span></summary>
+
+> I was interviewing for a specific team at Google. But just for reference, when I first worked at Google, team matching took a few days.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyuyg76" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/No-Response3675/">u/No-Response3675</a> <span class="reddit-meta">· <time datetime="2024-11-25T04:43:15Z">2024-11-25 04:43 UTC</time> · 12 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyuyg76/">Permalink</a></span></summary>
+
+> Thank you so much for taking the time to share this! Super helpful. I always wonder and ask this question on how did you manage to do all this with your day job. Genuine question from someone who has dreamt of studying and switching jobs but hasn’t been able to, simply coz work takes over and I just cannot study, I am clearly doing something wrong. Thanks again!
+
+<ul class="comment-replies">
+
+<li id="comment-lyv0s32" data-parent="t1_lyuyg76" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T05:01:49Z">2024-11-25 05:01 UTC</time> · 35 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv0s32/">Permalink</a> · <a href="#comment-lyuyg76">Parent</a></span></summary>
+
+> My solution is not practical for everyone but it's honest: just stop working as much. I cut my work hours by half and studied instead.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyus90q" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/noicenator/">u/noicenator</a> <span class="reddit-meta">· <time datetime="2024-11-25T03:57:51Z">2024-11-25 03:57 UTC</time> · 24 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyus90q/">Permalink</a></span></summary>
+
+> Thanks for the write up! I found the part about how to decrypt 1p3a helpful.
+>
+> I realized halfway through your post that I had seen it on Blind before lol but appreciate the much more in-depth version here :)
+
+</details>
+
+</li>
+
+<li id="comment-lywrte0" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Mindless_Ad_6310/">u/Mindless_Ad_6310</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:31:14Z">2024-11-25 14:31 UTC</time> · 10 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywrte0/">Permalink</a></span></summary>
+
+> I don’t usually reply but as someone who just went through the same process the last 6 months and ended up taking a principal engineer position at a tier 2 company. Listen to this guys post. Good stuff in here
+
+</details>
+
+</li>
+
+<li id="comment-lyvk4cz" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Clearandblue/">u/Clearandblue</a> <span class="reddit-meta">· <time datetime="2024-11-25T08:03:34Z">2024-11-25 08:03 UTC</time> · 9 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvk4cz/">Permalink</a></span></summary>
+
+> Good work and good write up. Though reading your post gave me anxiety 😂 
+>
+> Been in the industry 11 years now and somehow have never been faced with leetcode, let alone systems design. Though I did an online coding test that I guess was like leetcode where you had to write algorithms. Was a 2 hour long test that would report you as cheating if you took focus out of the window. Somehow got 98% on that as I failed a quick multiple choice question at the end that I could have easily googled I guess. Didn't even get to interview ffs. Was an internal referral too from an old colleague who had told me I was better than anyone in his team. 
+>
+> Also timing offers to work the Google system was nuts. Bet that was stressful. I've seen processes vary from 2 weeks to 4 months so I don't know how long I could hold out.
+
+<ul class="comment-replies">
+
+<li id="comment-lyx5d4d" data-parent="t1_lyvk4cz" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T15:47:47Z">2024-11-25 15:47 UTC</time> · 5 points · <span title="2026-11-10 02:13 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx5d4d/">Permalink</a> · <a href="#comment-lyvk4cz">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lz7s8p8" data-parent="t1_lyx5d4d" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/phenyxh/">u/phenyxh</a> <span class="reddit-meta">· <time datetime="2024-11-27T08:51:11Z">2024-11-27 08:51 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz7s8p8/">Permalink</a> · <a href="#comment-lyx5d4d">Parent</a></span></summary>
+
+> Thanks for your incredible post ! Now this gets me wondering, how does one goes from, quoting « the worst state college », to this level of knowledge and discipline? Makes your accomplishment even more spectacular
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyx258b" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/E3K/">u/E3K</a> <span class="reddit-meta">· <time datetime="2024-11-25T15:30:22Z">2024-11-25 15:30 UTC</time> · 10 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx258b/">Permalink</a></span></summary>
+
+> I have nothing to add, but I just wanted to say—as a developer with over 30 years of experience—that you have the career most of us could only dream of, and you're still in your 20s. That's just incredible. Well done!
+
+</details>
+
+</li>
+
+<li id="comment-lyvaq9f" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/SnooWoofers5193/">u/SnooWoofers5193</a> <span class="reddit-meta">· <time datetime="2024-11-25T06:29:08Z">2024-11-25 06:29 UTC</time> · 13 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvaq9f/">Permalink</a></span></summary>
+
+> Very well written. We share a lot in common, couldn’t have said it better myself. Also appreciate the structure here, read like a project spec. Sometimes I read things on this sub that don’t read logically or practically and I think it’s because in big tech they sharpen you to write intentfully and concisely, you don’t notice it until you read something from someone who didn’t go through the gauntlet of very critical and borderline rude project spec reviews lol 
+>
+> > leetcode has nothing to do with the job but everything to do with how much do you want the job 
+>
+> So true. For the people complaining about it, you just don’t want it enough. Knowing 600k is on the table, put the ego aside and do these little brain teaser algo questions until they’re etched into ur brain. Path to 600k has never been so clearly defined and fair
+
+</details>
+
+</li>
+
+<li id="comment-lyuq14e" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/tempo0209/">u/tempo0209</a> <span class="reddit-meta">· <time datetime="2024-11-25T03:42:44Z">2024-11-25 03:42 UTC</time> · 7 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyuq14e/">Permalink</a></span></summary>
+
+> Thank you so much op! And big congratulations! Will you be open for conducting mock interviews in the future or currently?
+
+<ul class="comment-replies">
+
+<li id="comment-lyuskfr" data-parent="t1_lyuq14e" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T04:00:05Z">2024-11-25 04:00 UTC</time> · 17 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyuskfr/">Permalink</a> · <a href="#comment-lyuq14e">Parent</a></span></summary>
+
+> Thanks! In the future I could see that happening. But for the time being all of my extra time is probably going to be spent on ramping up ASAP.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv4gmj" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/secretBuffetHero/">u/secretBuffetHero</a> <span class="reddit-flair">Eng Leader, 20+ yrs</span> <span class="reddit-meta">· <time datetime="2024-11-25T05:32:23Z">2024-11-25 05:32 UTC</time> · 7 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv4gmj/">Permalink</a></span></summary>
+
+> how many questions did you have in your easy, medium, and hard question bank when you did spaced repetition?
+
+<ul class="comment-replies">
+
+<li id="comment-lyv68hc" data-parent="t1_lyv4gmj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T05:47:51Z">2024-11-25 05:47 UTC</time> · 13 points · <span title="2026-11-10 00:52 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv68hc/">Permalink</a> · <a href="#comment-lyv4gmj">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyvo2ce" data-parent="t1_lyv68hc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/secretBuffetHero/">u/secretBuffetHero</a> <span class="reddit-flair">Eng Leader, 20+ yrs</span> <span class="reddit-meta">· <time datetime="2024-11-25T08:47:06Z">2024-11-25 08:47 UTC</time> · 4 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvo2ce/">Permalink</a> · <a href="#comment-lyv68hc">Parent</a></span></summary>
+
+> how did you pick the questions in your list?   right now I'm kind of working off the grind 75 list
+
+</details>
+
+</li>
+
+<li id="comment-lyv90rp" data-parent="t1_lyv68hc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/secretBuffetHero/">u/secretBuffetHero</a> <span class="reddit-flair">Eng Leader, 20+ yrs</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:13:03Z">2024-11-25 06:13 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv90rp/">Permalink</a> · <a href="#comment-lyv68hc">Parent</a></span></summary>
+
+> I'm interviewing for EM roles.  I wonder if I need to put any hards on my list..
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lywuf5k" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/valdocs_user/">u/valdocs_user</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:46:53Z">2024-11-25 14:46 UTC</time> · 12 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywuf5k/">Permalink</a></span></summary>
+
+> I have 20 years of experience releasing projects if you count my first developer job, 30 years of programming if you count my time teaching myself as a kid.  And yet reading this description of the interview process, I question if I am even in the same field as I don't recognize any of this.
+>
+> (My experience is mostly in C/C++, aerospace, government, but also some start-ups.  I like my work now, but the salary discrepancy is obscene compared to if I'd lived in a different city and gone down a different garden path in my career.  If they cut our telework that would make me open to other jobs, but I don't know if I have it in me to retool my brain for an interview gauntlet like OP describes.
+>
+> I don't want to cry 'agism' but I can't help noting that these practices filter out people who are perfectly capable of doing the job but of an age where they are not willing to go through as much pointless bullshit or to think of doing something like joining chat rooms of another country to learn tips for hacking one's own country's interview process.)
+
+<ul class="comment-replies">
+
+<li id="comment-lz1s0x6" data-parent="t1_lywuf5k" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/PineappleLemur/">u/PineappleLemur</a> <span class="reddit-meta">· <time datetime="2024-11-26T09:04:34Z">2024-11-26 09:04 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1s0x6/">Permalink</a> · <a href="#comment-lywuf5k">Parent</a></span></summary>
+
+> A lot of people on this sub barely touched C out of school.
+>
+> Same goes for C++.. some go into CS without really studying it either or it's just something from school they never use.
+>
+> Most of this is for web/cloud/db related jobs so to us lower level languages engineering roles it looks like a different universe lol.
+>
+> Bet I can't even solve easy questions on LC if I tried right now (never have and never needed to).
+
+</details>
+
+</li>
+
+<li id="comment-lyyr54k" data-parent="t1_lywuf5k" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T20:45:52Z">2024-11-25 20:45 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyr54k/">Permalink</a> · <a href="#comment-lywuf5k">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyyueee" data-parent="t1_lyyr54k" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/valdocs_user/">u/valdocs_user</a> <span class="reddit-meta">· <time datetime="2024-11-25T21:02:19Z">2024-11-25 21:02 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyueee/">Permalink</a> · <a href="#comment-lyyr54k">Parent</a></span></summary>
+
+> Actually I did the math (or 'math' because it's partly subjective and partly cost-based).  My number is \$10K/yr per day of week in the office.  Currently I work from home three days a week and go in two.  I'd take a full remote position for \$20K less or, if I had to go in those three other days as well, demand \$30K/yr more.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lzf4ch2" data-parent="t1_lywuf5k" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Vincent_van_Guh/">u/Vincent_van_Guh</a> <span class="reddit-meta">· <time datetime="2024-11-28T15:43:53Z">2024-11-28 15:43 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzf4ch2/">Permalink</a> · <a href="#comment-lywuf5k">Parent</a></span></summary>
+
+> Big Tech and it's hangers-on companies are indeed a world apart.
+>
+>
+> All the hoops you have to jump through are within human capability, but they are meant to weed folks out, and they do.
+
+</details>
+
+</li>
+
+<li id="comment-m9kwls5" data-parent="t1_lywuf5k" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/deuteros/">u/deuteros</a> <span class="reddit-meta">· <time datetime="2025-01-28T03:51:29Z">2025-01-28 03:51 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/m9kwls5/">Permalink</a> · <a href="#comment-lywuf5k">Parent</a></span></summary>
+
+> Interviews in the tech industry are awful and demoralizing. Success is largely determined by whether you make it through their gauntlet of coding tests. If you're lucky maybe you'll get 5 or 10 minutes to talk about your work experience.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyx2cop" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dismal-Variation-12/">u/Dismal-Variation-12</a> <span class="reddit-flair">Senior Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T15:31:30Z">2024-11-25 15:31 UTC</time> · 12 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx2cop/">Permalink</a></span></summary>
+
+> Great post. Every time I read about trying to get on with FAANG, I think no thanks. I’ll take a quality job at a non FAANG company that won’t put me through this type of process. As a senior developer, if my experience isn’t enough to get me the job, I’m 100% not interested in the interview.
+
+</details>
+
+</li>
+
+<li id="comment-lyw7t3r" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/bahldur/">u/bahldur</a> <span class="reddit-meta">· <time datetime="2024-11-25T12:11:48Z">2024-11-25 12:11 UTC</time> · 10 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyw7t3r/">Permalink</a></span></summary>
+
+> Congrats! High quality post, you certainly didn’t got the position by accident!
+>
+> And my god, I feel burn out just reading through the prep. Good thing my country doesn’t have these kind of interviews outside BigTech. Of course, also not the salary. Still, these posts convince me I should never have become a software developer. I just don’t care about the material. Every bit of tech I have to learn feels painful. This list would kill me.
+>
+> Guess it’s time to accept my NPC status.
+
+</details>
+
+</li>
+
+<li id="comment-lyv2zro" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/zero2g/">u/zero2g</a> <span class="reddit-meta">· <time datetime="2024-11-25T05:19:57Z">2024-11-25 05:19 UTC</time> · 6 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv2zro/">Permalink</a></span></summary>
+
+> Ah nice, close to my job search experience. Although meta now have time gates for L5 being 5 yoe for ml eng and 6 for soft eng.
+>
+>
+> I choose to skip the process for meta since they would downlevel me to L4 with only 4.5 yoe and it's more harm than good to take the interview at that point.
+
+<ul class="comment-replies">
+
+<li id="comment-lywkd95" data-parent="t1_lyv2zro" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/dagamer34/">u/dagamer34</a> <span class="reddit-meta">· <time datetime="2024-11-25T13:44:06Z">2024-11-25 13:44 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywkd95/">Permalink</a> · <a href="#comment-lyv2zro">Parent</a></span></summary>
+
+> Are there L6 time gates as well?
+
+<ul class="comment-replies">
+
+<li id="comment-lywxrua" data-parent="t1_lywkd95" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/zero2g/">u/zero2g</a> <span class="reddit-meta">· <time datetime="2024-11-25T15:06:10Z">2024-11-25 15:06 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywxrua/">Permalink</a> · <a href="#comment-lywkd95">Parent</a></span></summary>
+
+> I believe so too<span>..</span>.. But I never asked what the yoe is.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyyb1u1" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/nocrimps/">u/nocrimps</a> <span class="reddit-meta">· <time datetime="2024-11-25T19:23:09Z">2024-11-25 19:23 UTC</time> · 7 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyb1u1/">Permalink</a></span></summary>
+
+> Yeah this industry is badly broken
+
+</details>
+
+</li>
+
+<li id="comment-lywau8d" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Ok-Stranger616/">u/Ok-Stranger616</a> <span class="reddit-meta">· <time datetime="2024-11-25T12:36:34Z">2024-11-25 12:36 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywau8d/">Permalink</a></span></summary>
+
+> Good thing you do LC. I myself could not understand LC or some of DSA but i am a frontend developer.
+
+<ul class="comment-replies">
+
+<li id="comment-lywrwus" data-parent="t1_lywau8d" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/queenofdiscs/">u/queenofdiscs</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:31:49Z">2024-11-25 14:31 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywrwus/">Permalink</a> · <a href="#comment-lywau8d">Parent</a></span></summary>
+
+> They make courses on DSA for front end developers (written in JavaScript) on Udemy, check 'em out.
+
+<ul class="comment-replies">
+
+<li id="comment-lyxak7p" data-parent="t1_lywrwus" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/nyamuk91/">u/nyamuk91</a> <span class="reddit-meta">· <time datetime="2024-11-25T16:15:17Z">2024-11-25 16:15 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxak7p/">Permalink</a> · <a href="#comment-lywrwus">Parent</a></span></summary>
+
+> Do you mind sharing the link to the exact course?
+
+<ul class="comment-replies">
+
+<li id="comment-lyxtrxw" data-parent="t1_lyxak7p" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/queenofdiscs/">u/queenofdiscs</a> <span class="reddit-meta">· <time datetime="2024-11-25T17:53:48Z">2024-11-25 17:53 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxtrxw/">Permalink</a> · <a href="#comment-lyxak7p">Parent</a></span></summary>
+
+> Sure - there are many of them but here's one I'm taking, the teacher is excellent. https://www.udemy.com/share/101XY23@ugVJyhbUL_KiGKE3qx8eJWJR-fR_qdTU9Wg2sRBWEktLSyROWlOK9XT9h3qqqAs=/
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lywpsy3" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/GoOsTT/">u/GoOsTT</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:18:51Z">2024-11-25 14:18 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywpsy3/">Permalink</a></span></summary>
+
+> !remindme 6 months
+
+<ul class="comment-replies">
+
+<li id="comment-lywpwq0" data-parent="t1_lywpsy3" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/RemindMeBot/">u/RemindMeBot</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:19:29Z">2024-11-25 14:19 UTC</time> · 1 point · <span title="2024-11-27 11:10 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywpwq0/">Permalink</a> · <a href="#comment-lywpsy3">Parent</a></span></summary>
+
+> I will be messaging you in 6 months on [**2025-05-25 14:18:51 UTC**](http://www.wolframalpha.com/input/?i=2025-05-25%2014:18:51%20UTC%20To%20Local%20Time) to remind you of [**this link**](https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywpsy3/?context=3)
+>
+> [**7 OTHERS CLICKED THIS LINK**](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=Reminder&message=%5Bhttps%3A%2F%2Fwww.reddit.com%2Fr%2FExperiencedDevs%2Fcomments%2F1gz9ksj%2Fmy_senior_engineer_interview_experiences%2Flywpsy3%2F%5D%0A%0ARemindMe%21%202025-05-25%2014%3A18%3A51%20UTC) to send a PM to also be reminded and to reduce spam.
+>
+> <sup>Parent commenter can </sup> [<sup>delete this message to hide from others.</sup>](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=Delete%20Comment&message=Delete%21%201gz9ksj)
+>
+> *****
+>
+> |[<sup>Info</sup>](https://www.reddit.com/r/RemindMeBot/comments/e1bko7/remindmebot_info_v21/)|[<sup>Custom</sup>](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=Reminder&message=%5BLink%20or%20message%20inside%20square%20brackets%5D%0A%0ARemindMe%21%20Time%20period%20here)|[<sup>Your Reminders</sup>](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=List%20Of%20Reminders&message=MyReminders%21)|[<sup>Feedback</sup>](https://www.reddit.com/message/compose/?to=Watchful1&subject=RemindMeBot%20Feedback)|
+> |-|-|-|-|
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyywh5j" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/_NativeDev/">u/_NativeDev</a> <span class="reddit-meta">· <time datetime="2024-11-25T21:12:59Z">2024-11-25 21:12 UTC</time> · 3 points · <span title="2024-11-26 01:43 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyywh5j/">Permalink</a></span></summary>
+
+> Never at one point do you discuss anything related to actual software development
+
+</details>
+
+</li>
+
+<li id="comment-lziblkz" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Fun_Highway_8733/">u/Fun_Highway_8733</a> <span class="reddit-meta">· <time datetime="2024-11-29T03:36:16Z">2024-11-29 03:36 UTC</time> · 4 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lziblkz/">Permalink</a></span></summary>
+
+> What would y'all do in my situation? Currently have 7 yoe and I keep getting thrown in internal tools/low impact projects with a small amount of users. It's maddening. I'm not going to be able to pass interviews like the OP is in this case.
+
+</details>
+
+</li>
+
+<li id="comment-lyx90ij" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Hot_Yogurtcloset7621/">u/Hot_Yogurtcloset7621</a> <span class="reddit-meta">· <time datetime="2024-11-25T16:07:06Z">2024-11-25 16:07 UTC</time> · 8 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx90ij/">Permalink</a></span></summary>
+
+> As a senior software engineer with 25 years making 100k.  These salaries blow my mind.
+
+<ul class="comment-replies">
+
+<li id="comment-lz3fui0" data-parent="t1_lyx90ij" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Shinne/">u/Shinne</a> <span class="reddit-meta">· <time datetime="2024-11-26T16:25:42Z">2024-11-26 16:25 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz3fui0/">Permalink</a> · <a href="#comment-lyx90ij">Parent</a></span></summary>
+
+> Really depends on where you live. But also these are big tech companies and can pay it. I was on this boat I never thought I would be able to get into a company that gives RSU but here I am at one.  I’m terrible at leetcode
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyv6lrx" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/bentreflection/">u/bentreflection</a> <span class="reddit-meta">· <time datetime="2024-11-25T05:51:08Z">2024-11-25 05:51 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyv6lrx/">Permalink</a></span></summary>
+
+> Wow thanks for the write up. Well done!
+
+</details>
+
+</li>
+
+<li id="comment-lyvgg0r" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Paulus1185/">u/Paulus1185</a> <span class="reddit-meta">· <time datetime="2024-11-25T07:25:13Z">2024-11-25 07:25 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvgg0r/">Permalink</a></span></summary>
+
+> Thank you for all the tips! As I am starting today to find another job after a layoff (8 YOE full stack), this is gonna be a great value!
+
+<ul class="comment-replies">
+
+<li id="comment-lywyeks" data-parent="t1_lyvgg0r" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T15:09:45Z">2024-11-25 15:09 UTC</time> · 2 points · <span title="2026-11-10 01:43 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywyeks/">Permalink</a> · <a href="#comment-lyvgg0r">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lywyj85" data-parent="t1_lywyeks" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Paulus1185/">u/Paulus1185</a> <span class="reddit-meta">· <time datetime="2024-11-25T15:10:29Z">2024-11-25 15:10 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywyj85/">Permalink</a> · <a href="#comment-lywyeks">Parent</a></span></summary>
+
+> Thanks! 😊 There will be some work, but I stay confident and motivated!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyvn3qr" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/grasshopper789/">u/grasshopper789</a> <span class="reddit-meta">· <time datetime="2024-11-25T08:36:16Z">2024-11-25 08:36 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvn3qr/">Permalink</a></span></summary>
+
+> Out of curiosity as a self-taught developer. Is it possible to get these job offers even without degree?
+
+<ul class="comment-replies">
+
+<li id="comment-lywtsqb" data-parent="t1_lyvn3qr" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/queenofdiscs/">u/queenofdiscs</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:43:13Z">2024-11-25 14:43 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywtsqb/">Permalink</a> · <a href="#comment-lyvn3qr">Parent</a></span></summary>
+
+> If you do the work, yes.  There's no longer a degree requirement at most companies.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyvwp7j" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/usedtyre/">u/usedtyre</a> <span class="reddit-meta">· <time datetime="2024-11-25T10:23:45Z">2024-11-25 10:23 UTC</time> · 3 points · <span title="2024-11-25 10:34 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvwp7j/">Permalink</a></span></summary>
+
+> Thanks for this great write up. Did you start applying/interviewing only after you finished preparing? The reason I ask is you have listed multiple books so I was curious if you had already read it before or was it part of your 3 month effort? How many hours per day did you spend studying?
+>
+> Also how did you practice system design questions and how many did you practice?
+>
+> For Meta, did you choose systems design or product architecture round?
+
+</details>
+
+</li>
+
+<li id="comment-lyvy45i" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/AffectionateBowl9798/">u/AffectionateBowl9798</a> <span class="reddit-meta">· <time datetime="2024-11-25T10:38:45Z">2024-11-25 10:38 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvy45i/">Permalink</a></span></summary>
+
+> Congrats and thanks so much for this amazingly resourceful post!
+>
+> Funny question, if you already know the LC question in the interview do you "act like" you are coming up with it on the spot, like considering a bad approach first and then coming up with the better one? Or do just go with the implementation right away after a quick explanation?
+>
+> I always wonder if I should act like I am coming up with it in the spot, adding hesitations, uhms etc.
+
+<ul class="comment-replies">
+
+<li id="comment-lywksk0" data-parent="t1_lyvy45i" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/dagamer34/">u/dagamer34</a> <span class="reddit-meta">· <time datetime="2024-11-25T13:46:52Z">2024-11-25 13:46 UTC</time> · 6 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywksk0/">Permalink</a> · <a href="#comment-lyvy45i">Parent</a></span></summary>
+
+> At Meta, given you have ~15 min per question, there’s not time to fake because feigning incorrect answers is a waste of time. Learn patterns so that even if you’ve never seen a problem before, you can solve it in real time. 
+>
+> What you shouldn’t do is regurgitate an answer. That’s easy to spot if your code is right and your reasoning is wrong. That’s just a few questions away from falling apart.
+
+<ul class="comment-replies">
+
+<li id="comment-lyx6u59" data-parent="t1_lywksk0" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T15:55:35Z">2024-11-25 15:55 UTC</time> · 3 points · <span title="2026-11-10 03:02 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx6u59/">Permalink</a> · <a href="#comment-lywksk0">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyyqvcv" data-parent="t1_lyx6u59" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/AffectionateBowl9798/">u/AffectionateBowl9798</a> <span class="reddit-meta">· <time datetime="2024-11-25T20:44:30Z">2024-11-25 20:44 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyqvcv/">Permalink</a> · <a href="#comment-lyx6u59">Parent</a></span></summary>
+
+> Haha thanks for sharing that! First time I did such interviews was in 2018 so I need to un-learn this part and adapt. Back then the common advice was to focus on really being able to figure it out on your own - now it is better to build up your solution bank as you described!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lywmzn6" data-parent="t1_lywksk0" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/AffectionateBowl9798/">u/AffectionateBowl9798</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:01:02Z">2024-11-25 14:01 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywmzn6/">Permalink</a> · <a href="#comment-lywksk0">Parent</a></span></summary>
+
+> Thanks for your answer! So basically the first approach you "come up with verbally" is already the optimal answer you know?
+
+<ul class="comment-replies">
+
+<li id="comment-lywvvau" data-parent="t1_lywmzn6" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/dagamer34/">u/dagamer34</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:55:18Z">2024-11-25 14:55 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywvvau/">Permalink</a> · <a href="#comment-lywmzn6">Parent</a></span></summary>
+
+> In my interviews, I usually stated the 2-3 options for solving a problem, whether it’s brute force or something more optimal. This gives insight to the interviewer that you have an idea of how the problem can be solved but awareness of the amount of time you have to do it. The interviewer will then pick which they want to see: execution of the brute force method and ask you questions about your code and how to improve it or try for the optimal solution right off the bat and see if you can nail it.
+
+<ul class="comment-replies">
+
+<li id="comment-lyy36lt" data-parent="t1_lywvvau" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/AffectionateBowl9798/">u/AffectionateBowl9798</a> <span class="reddit-meta">· <time datetime="2024-11-25T18:42:08Z">2024-11-25 18:42 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy36lt/">Permalink</a> · <a href="#comment-lywvvau">Parent</a></span></summary>
+
+> Thanks for sharing!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyx8jdn" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/JeffMurdock_/">u/JeffMurdock_</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:04:35Z">2024-11-25 16:04 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx8jdn/">Permalink</a></span></summary>
+
+> Congrats OP! Did you finally choose Google or Meta?
+>
+> I had a similar experience this year, maybe I should write up a post as well. 
+>
+> One thing stood out though (emphasis mine):
+>
+> > So, this topic gets its own section. If you don't know, 1point3acres is a Chinese interview cheating advice website, wherein the users share internal question banks, and **try to get themselves assigned to interview specific people so they can pass them along in their interviews.**
+>
+> That last bit seems even more egregious than the usual shenanigans (exposing question banks) going on there. I don’t know if there’s a way to shut that down.
+
+<ul class="comment-replies">
+
+<li id="comment-lyxgsfg" data-parent="t1_lyx8jdn" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:47:40Z">2024-11-25 16:47 UTC</time> · 5 points · <span title="2026-11-10 04:24 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxgsfg/">Permalink</a> · <a href="#comment-lyx8jdn">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyxi9xc" data-parent="t1_lyxgsfg" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/JeffMurdock_/">u/JeffMurdock_</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:55:13Z">2024-11-25 16:55 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxi9xc/">Permalink</a> · <a href="#comment-lyxgsfg">Parent</a></span></summary>
+
+> Good luck! I've heard amazing things about Meta's security team (I have a crypto background myself). I wish you all the success and will wait for the progress post in six months.
+>
+> > But unfortunately it's not too surprising given the typical hiring patterns at FAANG companies (heavily biased towards overseas hiring)
+>
+> Huh, I've interviewed for FAANG companies, and I had no idea one could lobby to be put on the interview panel for a specific candidate, except for lunch interviews, back when onsite interviews were actually on site.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyx94jg" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:07:43Z">2024-11-25 16:07 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx94jg/">Permalink</a></span></summary>
+
+> [deleted]
+
+</details>
+
+</li>
+
+<li id="comment-lyxuasc" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/TheOnlyKonig/">u/TheOnlyKonig</a> <span class="reddit-meta">· <time datetime="2024-11-25T17:56:24Z">2024-11-25 17:56 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxuasc/">Permalink</a></span></summary>
+
+> What ChatGPT prompt did you use to translate 1point3acres posts? Do you recommend buying a membership to unlock blocked portions of posts that require VIP or a certain amount of points? Thanks!
+
+</details>
+
+</li>
+
+<li id="comment-lyy7le5" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/bzbub2/">u/bzbub2</a> <span class="reddit-meta">· <time datetime="2024-11-25T19:04:48Z">2024-11-25 19:04 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy7le5/">Permalink</a></span></summary>
+
+> i really just can't with this 'blind' website. i've never seen anything so vain
+
+<ul class="comment-replies">
+
+<li id="comment-lyyenpl" data-parent="t1_lyy7le5" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T19:41:38Z">2024-11-25 19:41 UTC</time> · 2 points · <span title="2026-11-10 01:04 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyenpl/">Permalink</a> · <a href="#comment-lyy7le5">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyylw5v" data-parent="t1_lyyenpl" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/bzbub2/">u/bzbub2</a> <span class="reddit-meta">· <time datetime="2024-11-25T20:19:02Z">2024-11-25 20:19 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyylw5v/">Permalink</a> · <a href="#comment-lyyenpl">Parent</a></span></summary>
+
+> i work for pennies on the dollar so i'm a bit backwards lol. congrats on the job offer, and thanks for the resource list, i should probably start my own studying<span>..</span>..
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lz0br6u" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Selection-Previous/">u/Selection-Previous</a> <span class="reddit-meta">· <time datetime="2024-11-26T02:02:54Z">2024-11-26 02:02 UTC</time> · 3 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz0br6u/">Permalink</a></span></summary>
+
+> What types of OS and system fundamentals did you need to know for the Google SD interviews?
+
+</details>
+
+</li>
+
+<li id="comment-lyvkxaa" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/baham6/">u/baham6</a> <span class="reddit-meta">· <time datetime="2024-11-25T08:12:09Z">2024-11-25 08:12 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvkxaa/">Permalink</a></span></summary>
+
+> Onsites now is \$95 with blackfriday. Did it have a recent price increase?
+
+<ul class="comment-replies">
+
+<li id="comment-lzggwke" data-parent="t1_lyvkxaa" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/woutSo/">u/woutSo</a> <span class="reddit-meta">· <time datetime="2024-11-28T20:12:08Z">2024-11-28 20:12 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzggwke/">Permalink</a> · <a href="#comment-lyvkxaa">Parent</a></span></summary>
+
+> yea seems a little sus. Probably upped after this  post?
+
+<ul class="comment-replies">
+
+<li id="comment-lzjmcf5" data-parent="t1_lzggwke" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/baham6/">u/baham6</a> <span class="reddit-meta">· <time datetime="2024-11-29T11:11:38Z">2024-11-29 11:11 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzjmcf5/">Permalink</a> · <a href="#comment-lzggwke">Parent</a></span></summary>
+
+> They would have to be too quick as I checked a few minutes after this post was created. I tried to confirm with website archive but the pages werent loading for me.
+> So I think they just updated the site in the past few months.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lywqrfh" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/RandomBlackGeek/">u/RandomBlackGeek</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:24:49Z">2024-11-25 14:24 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywqrfh/">Permalink</a></span></summary>
+
+> Congrats on the job. This was a very insightful write up. Much appreciated.
+
+</details>
+
+</li>
+
+<li id="comment-lyxesse" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/sadBalika/">u/sadBalika</a> <span class="reddit-meta">· <time datetime="2024-11-25T16:37:28Z">2024-11-25 16:37 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxesse/">Permalink</a></span></summary>
+
+> This is such great information. Thanks and congratulations!
+
+</details>
+
+</li>
+
+<li id="comment-lyxn34u" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/glossychai/">u/glossychai</a> <span class="reddit-meta">· <time datetime="2024-11-25T17:19:57Z">2024-11-25 17:19 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxn34u/">Permalink</a></span></summary>
+
+> This is great! Thanks so much for laying it out this way
+
+</details>
+
+</li>
+
+<li id="comment-lyy1jlk" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/AdamBGraham/">u/AdamBGraham</a> <span class="reddit-flair">Software Architect</span> <span class="reddit-meta">· <time datetime="2024-11-25T18:33:40Z">2024-11-25 18:33 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy1jlk/">Permalink</a></span></summary>
+
+> Love this. Will be going back through later.
+
+</details>
+
+</li>
+
+<li id="comment-lyy87f4" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/FatBoyJuliaas/">u/FatBoyJuliaas</a> <span class="reddit-meta">· <time datetime="2024-11-25T19:07:55Z">2024-11-25 19:07 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy87f4/">Permalink</a></span></summary>
+
+> Damn OP.. this thread is a treasure trove of information. Thanks and congrats on the new job
+
+</details>
+
+</li>
+
+<li id="comment-lyyftki" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Worth-Television-872/">u/Worth-Television-872</a> <span class="reddit-meta">· <time datetime="2024-11-25T19:47:34Z">2024-11-25 19:47 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyftki/">Permalink</a></span></summary>
+
+> Great post!
+>
+>   
+> It still shows that the interviewing process is entirely disconnected from real life work.
+
+</details>
+
+</li>
+
+<li id="comment-lyyvunc" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/oh_hi_mark3/">u/oh_hi_mark3</a> <span class="reddit-meta">· <time datetime="2024-11-25T21:09:48Z">2024-11-25 21:09 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyvunc/">Permalink</a></span></summary>
+
+> Super helpful post, will be starting my hunt for senior level position soon in 2025!
+
+</details>
+
+</li>
+
+<li id="comment-lz004an" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/r2abd2/">u/r2abd2</a> <span class="reddit-meta">· <time datetime="2024-11-26T00:54:14Z">2024-11-26 00:54 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz004an/">Permalink</a></span></summary>
+
+> Reading your post had made me realise I've done myself such a disservice for the past 8 years. I've been working with FE apps so mostly JS (including node.js for some BE). I have now been made redundant since shit hit the fan in the 3rd company I worked for. Total yoe is 8. 
+> I know a bit of java and python. Would you recommend i pivot to python and java while also learning algos & ds & system design? Or stick to JS and just focus on getting ready for tech and non-tech interviews?
+
+</details>
+
+</li>
+
+<li id="comment-lz5w759" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/vikkarion/">u/vikkarion</a> <span class="reddit-meta">· <time datetime="2024-11-27T00:12:16Z">2024-11-27 00:12 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz5w759/">Permalink</a></span></summary>
+
+> \- How much time you dedicated to Leet Code? From 0 to starting to actually solving the questions?   
+> \- How much time do you try a question before looking to the answer?
+>
+> I\`m asking this, because I think that measuring the leet code hability is pretty difficult. There are medium questions that I have to spend some time, others I can solve in 20 minutes more or less. When did you notice that you were ready for the interview?
+
+</details>
+
+</li>
+
+<li id="comment-lzc7fcs" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/cballowe/">u/cballowe</a> <span class="reddit-meta">· <time datetime="2024-11-28T01:30:30Z">2024-11-28 01:30 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzc7fcs/">Permalink</a></span></summary>
+
+> I find your comments about the Google process differences interesting. I was an interviewer there until I retired. Did you like the differences in terms of not being the same LC questions and different approach to system design?
+>
+> For LC style questions, any time questions are found being discussed in public, they get banned internally. It mostly comes down to the fact that there's very little signal in a memorized response. Good questions also have 2 or 3 extensions beyond the base that make it more interesting.
+>
+> For system design, a huge part of a good response is asking lots of questions to find constraints on the solution or bounds on the problem. Once those are found, are they applied properly in solving the problem. Also, quick ballpark calculations go a long way - whether it's something like ram and disk requirements or something like network or compute latency.
+
+</details>
+
+</li>
+
+<li id="comment-lzgy2ke" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/JaJ_Judy/">u/JaJ_Judy</a> <span class="reddit-meta">· <time datetime="2024-11-28T21:50:52Z">2024-11-28 21:50 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzgy2ke/">Permalink</a></span></summary>
+
+> Hilariously, with how much of a stink meta interviews are - working on a project with their engineers now - completely clueless about how to do something basic like get data into a parquet file
+
+<ul class="comment-replies">
+
+<li id="comment-lzgy9fh" data-parent="t1_lzgy2ke" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/helloworld_x/">u/helloworld_x</a> <span class="reddit-meta">· <time datetime="2024-11-28T21:52:02Z">2024-11-28 21:52 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzgy9fh/">Permalink</a> · <a href="#comment-lzgy2ke">Parent</a></span></summary>
+
+> I heard meta would only hire really smart people?
+
+<ul class="comment-replies">
+
+<li id="comment-lzh8jth" data-parent="t1_lzgy9fh" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/ninseicowboy/">u/ninseicowboy</a> <span class="reddit-meta">· <time datetime="2024-11-28T22:57:31Z">2024-11-28 22:57 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzh8jth/">Permalink</a> · <a href="#comment-lzgy9fh">Parent</a></span></summary>
+
+> This is either sarcastic and funny or not sarcastic and funny
+
+</details>
+
+</li>
+
+<li id="comment-lzhmib1" data-parent="t1_lzgy9fh" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/thehuffomatic/">u/thehuffomatic</a> <span class="reddit-meta">· <time datetime="2024-11-29T00:35:06Z">2024-11-29 00:35 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzhmib1/">Permalink</a> · <a href="#comment-lzgy9fh">Parent</a></span></summary>
+
+> They are smart enough to ace the interview which is a whole set of skills than the actual job.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lzoufyu" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Timofeuz/">u/Timofeuz</a> <span class="reddit-meta">· <time datetime="2024-11-30T09:03:30Z">2024-11-30 09:03 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzoufyu/">Permalink</a></span></summary>
+
+> Noice 👌, thanks for sharing. If you don't mind me asking, what's your tech stack and does it matter a lot at this point?
+
+</details>
+
+</li>
+
+<li id="comment-m5fm8gv" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/akhilabnhn/">u/akhilabnhn</a> <span class="reddit-meta">· <time datetime="2025-01-04T23:30:08Z">2025-01-04 23:30 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/m5fm8gv/">Permalink</a></span></summary>
+
+> I had a question regarding leetcode. When you say "I just learned the solutions through spaced repetition", did you just go to the editorial part of the leetcode and learned all the solutions or did you follow neetcode for it and learned the pattern. And suppose if there are more than 1 solutions, did you learn all those solutions?
+
+</details>
+
+</li>
+
+<li id="comment-mu6emh1" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/scapegoat130/">u/scapegoat130</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2025-05-25T14:35:56Z">2025-05-25 14:35 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mu6emh1/">Permalink</a></span></summary>
+
+> Hey OP, just checking in. How are you doing? How’s the workload and environment going for you?
+
+<ul class="comment-replies">
+
+<li id="comment-mueldum" data-parent="t1_mu6emh1" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2025-05-26T20:49:38Z">2025-05-26 20:49 UTC</time> · 12 points · <span title="2026-11-10 03:53 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mueldum/">Permalink</a> · <a href="#comment-mu6emh1">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-mueovca" data-parent="t1_mueldum" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/scapegoat130/">u/scapegoat130</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2025-05-26T21:07:56Z">2025-05-26 21:07 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mueovca/">Permalink</a> · <a href="#comment-mueldum">Parent</a></span></summary>
+
+> Thanks so much for the detailed response! I’m glad it’s leveled out and working well for you. It’s been cool to watch this post from inception to where things are now. Good luck with everything!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyusuir" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/wenxuan27/">u/wenxuan27</a> <span class="reddit-meta">· <time datetime="2024-11-25T04:02:02Z">2024-11-25 04:02 UTC</time> · 5 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyusuir/">Permalink</a></span></summary>
+
+> Hey how did you negotiate this offer with meta and Google?
+> Did you have to negotiate a lot?
+>
+> Also 480k is just average rn for meta E5. The upper range of the band goes to 500k and a bit more.
+
+<ul class="comment-replies">
+
+<li id="comment-lyuunwc" data-parent="t1_lyusuir" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Dodging12/">u/Dodging12</a> <span class="poster-mark">OP</span> <span class="reddit-meta">· <time datetime="2024-11-25T04:15:12Z">2024-11-25 04:15 UTC</time> · 35 points · <span title="2024-11-25 17:58 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyuunwc/">Permalink</a> · <a href="#comment-lyusuir">Parent</a></span></summary>
+
+> Do you have firsthand internal knowledge on that? If this is just conjecture based on levels.fyi, understand that their "average" is considering the signing bonus divided by 4, while my post separates it. The max offer for E5 is what I got: 232k base, 875k stock, 100k signing bonus and assuming a 15% bonus. Anything higher is out of band, which of course is reserved for very special cases (e.g. E6 downlevels, specialized AI roles) and needs high level approval. Most of us mere mortals aren't that special lol.   
+>
+> Finally, 480k being "just average" with the supposed top of the band being 500k doesn't make much mathematical sense. The band for senior is very wide, and even 480k TC is very very good, especially in this market. What levels.fyi actually gives you when you click on a level for a company is a "number to shoot for" rather than an actual measure of central tendency. It also includes stock appreciation for current employees, which is gigantic for Meta since the "year of efficiency". 
+>
+> The actual average TC that's offered for E5 is closer to 350k-400k than 500k in all honesty. Meta is known to lowball without a good competing offer from a company that they don't want you to work at (Google, TikTok).   
+>
+>
+> As for negotiating, it just took telling meta what my exploding Google offer was, and telling Google I was expecting a offer from Meta. I probably could have gone back to Google and tried for a final match, but I was decided on Meta when they offered what I asked for upfront. If your interview performance was good and your competing offers credible, they don't waste time messing around with lowball offers or used care salesman tactics.
+
+<ul class="comment-replies">
+
+<li id="comment-lyvi20g" data-parent="t1_lyuunwc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/HeroicPrinny/">u/HeroicPrinny</a> <span class="reddit-meta">· <time datetime="2024-11-25T07:42:02Z">2024-11-25 07:42 UTC</time> · 12 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvi20g/">Permalink</a> · <a href="#comment-lyuunwc">Parent</a></span></summary>
+
+> Pretty sure exploding offers are a lie told by the recruiter. Typically you can go back and forth negotiating Google and Meta more than once. In fact, these are the exact two necessary companies to do it with, since they see each other as competitors. 
+>
+> I can’t speak for these days, but a couple years ago when I was doing it, it was like G would come in around 370-400 and Meta like 485-510. You’d get G up to around Meta level, but then go back to Meta and raise get them to go even higher into the 500s. 
+>
+> In any case, since you got them around 500, especially these days, that seems pretty good. The next big jump is staff anyway, that’s where G and Meta really diverge. G is only like 500 and Meta is 700. Promo to staff at G will basically take forever, so it’s not even worth it. G is good for better work life balance, but Meta for money and climbing.
+
+<ul class="comment-replies">
+
+<li id="comment-lyxuyqm" data-parent="t1_lyvi20g" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T17:59:45Z">2024-11-25 17:59 UTC</time> · 2 points · <span title="2026-11-10 01:56 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxuyqm/">Permalink</a> · <a href="#comment-lyvi20g">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lz1dm0e" data-parent="t1_lyxuyqm" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/HeroicPrinny/">u/HeroicPrinny</a> <span class="reddit-meta">· <time datetime="2024-11-26T06:33:46Z">2024-11-26 06:33 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1dm0e/">Permalink</a> · <a href="#comment-lyxuyqm">Parent</a></span></summary>
+
+> I’ve gone past the dates on those written offers. They’ll just make a new one. But no sweat, you basically slam dunked this.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lywjj2o" data-parent="t1_lyuunwc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/dagamer34/">u/dagamer34</a> <span class="reddit-meta">· <time datetime="2024-11-25T13:38:36Z">2024-11-25 13:38 UTC</time> · 8 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywjj2o/">Permalink</a> · <a href="#comment-lyuunwc">Parent</a></span></summary>
+
+> Can confirm the Meta offer numbers. If you see someone on levels.fyi as an E5 with something bigger, make sure it’s a new hire offer and not someone using stock appreciation to make it look bigger than it is. The company isn’t going to 5x again like it did from Dec 2022 to now anytime soon.
+
+</details>
+
+</li>
+
+<li id="comment-lyvai2i" data-parent="t1_lyuunwc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/sotired3333/">u/sotired3333</a> <span class="reddit-meta">· <time datetime="2024-11-25T06:26:56Z">2024-11-25 06:26 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvai2i/">Permalink</a> · <a href="#comment-lyuunwc">Parent</a></span></summary>
+
+> The stock vesting period is 4 years?
+
+</details>
+
+</li>
+
+<li id="comment-lyzjm7p" data-parent="t1_lyuunwc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/wenxuan27/">u/wenxuan27</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:16:51Z">2024-11-25 23:16 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzjm7p/">Permalink</a> · <a href="#comment-lyuunwc">Parent</a></span></summary>
+
+> bruh that's 550k. Signon is a once thing so it only counts for year 1.  
+> You did get top of the band yeah.
+
+</details>
+
+</li>
+
+<li id="comment-lyzjza2" data-parent="t1_lyuunwc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/wenxuan27/">u/wenxuan27</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:18:58Z">2024-11-25 23:18 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzjza2/">Permalink</a> · <a href="#comment-lyuunwc">Parent</a></span></summary>
+
+> No, the average is closer to 420 to 450. 350 to 400k is an extremely low ball.
+
+</details>
+
+</li>
+
+<li id="comment-lyzk4ns" data-parent="t1_lyuunwc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/wenxuan27/">u/wenxuan27</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:19:51Z">2024-11-25 23:19 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzk4ns/">Permalink</a> · <a href="#comment-lyuunwc">Parent</a></span></summary>
+
+> oh also did they ask to see your offers? I mean if not can't anyone just make up stuff (that is credible ofc).
+
+</details>
+
+</li>
+
+<li id="comment-lyzkhsg" data-parent="t1_lyuunwc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/wenxuan27/">u/wenxuan27</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:21:57Z">2024-11-25 23:21 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzkhsg/">Permalink</a> · <a href="#comment-lyuunwc">Parent</a></span></summary>
+
+> pretty great insights btw! and BIG CONGRATS!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lywszc0" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/WomenRepulsor/">u/WomenRepulsor</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:38:20Z">2024-11-25 14:38 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywszc0/">Permalink</a></span></summary>
+
+> I had to stop reading after FAANG. Clearly I'm too stupid for this post.
+
+</details>
+
+</li>
+
+<li id="comment-lyvawob" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T06:30:47Z">2024-11-25 06:30 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvawob/">Permalink</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyvh7ct" data-parent="t1_lyvawob" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/jeosol/">u/jeosol</a> <span class="reddit-meta">· <time datetime="2024-11-25T07:33:04Z">2024-11-25 07:33 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvh7ct/">Permalink</a> · <a href="#comment-lyvawob">Parent</a></span></summary>
+
+> What companies are you interviewing with? Yeah I do agree, little or no info for ML sys design.
+>
+> A lot of these interviews,  you'd pass them if you have good alignment with you are going to be tested on. Going there with little prep ir not sure what areas, one is going to be quizzed on makes it difficult, as OP also alluded.
+
+<ul class="comment-replies">
+
+<li id="comment-lyw1q25" data-parent="t1_lyvh7ct" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T11:15:44Z">2024-11-25 11:15 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyw1q25/">Permalink</a> · <a href="#comment-lyvh7ct">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyxd5a1" data-parent="t1_lyw1q25" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:28:51Z">2024-11-25 16:28 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxd5a1/">Permalink</a> · <a href="#comment-lyw1q25">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyxjxsp" data-parent="t1_lyxd5a1" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T17:03:42Z">2024-11-25 17:03 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxjxsp/">Permalink</a> · <a href="#comment-lyxd5a1">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyxkv8g" data-parent="t1_lyxjxsp" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T17:08:34Z">2024-11-25 17:08 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxkv8g/">Permalink</a> · <a href="#comment-lyxjxsp">Parent</a></span></summary>
+
+> [deleted]
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyvka6x" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/peripateticman2026/">u/peripateticman2026</a> <span class="reddit-meta">· <time datetime="2024-11-25T08:05:17Z">2024-11-25 08:05 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvka6x/">Permalink</a></span></summary>
+
+> Excellent post with valuable insights and new resources. Thank you for sharing, and congratulations!
+
+</details>
+
+</li>
+
+<li id="comment-lyvm600" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/5trider/">u/5trider</a> <span class="reddit-meta">· <time datetime="2024-11-25T08:25:48Z">2024-11-25 08:25 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvm600/">Permalink</a></span></summary>
+
+> This is a pretty detailed and informative writeup, thank you! I have one question though. When you say 
+>
+> >that actually reached out on their own accord, or with whom I had a direct recruiter contact
+>
+> how did you get the recruiter contact? Was it cold mailing on linkedin, referral from a friend, or just putting open to work on your account?
+
+</details>
+
+</li>
+
+<li id="comment-lyvx7f5" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Delicious_Mousse_125/">u/Delicious_Mousse_125</a> <span class="reddit-meta">· <time datetime="2024-11-25T10:29:08Z">2024-11-25 10:29 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvx7f5/">Permalink</a></span></summary>
+
+> Thanks for sharing
+
+</details>
+
+</li>
+
+<li id="comment-lyvye0l" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/treatWithKindness/">u/treatWithKindness</a> <span class="reddit-meta">· <time datetime="2024-11-25T10:41:41Z">2024-11-25 10:41 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyvye0l/">Permalink</a></span></summary>
+
+> What was your leetcode studying strategy ?
+
+</details>
+
+</li>
+
+<li id="comment-lyw5ffm" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/svenz/">u/svenz</a> <span class="reddit-meta">· <time datetime="2024-11-25T11:51:05Z">2024-11-25 11:51 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyw5ffm/">Permalink</a></span></summary>
+
+> That offer is insane, congrats. I wonder how staff feel internally when seniors are getting higher comp than them, for a role with about 20% of the stress.
+
+</details>
+
+</li>
+
+<li id="comment-lyw6hzm" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/petey-pablo/">u/petey-pablo</a> <span class="reddit-meta">· <time datetime="2024-11-25T12:00:37Z">2024-11-25 12:00 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyw6hzm/">Permalink</a></span></summary>
+
+> Congrats on the offers and thanks for the invaluable information provided here. Really appreciate you paying it forward.
+
+</details>
+
+</li>
+
+<li id="comment-lyw802h" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/proxy_life/">u/proxy_life</a> <span class="reddit-meta">· <time datetime="2024-11-25T12:13:26Z">2024-11-25 12:13 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyw802h/">Permalink</a></span></summary>
+
+> Wow. This is very well-written. Thank you
+
+</details>
+
+</li>
+
+<li id="comment-lywf7e5" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/SalamanderCongress/">u/SalamanderCongress</a> <span class="reddit-meta">· <time datetime="2024-11-25T13:09:00Z">2024-11-25 13:09 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywf7e5/">Permalink</a></span></summary>
+
+> Congrats on the new job!
+
+</details>
+
+</li>
+
+<li id="comment-lywgyvt" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/weerdsrm/">u/weerdsrm</a> <span class="reddit-meta">· <time datetime="2024-11-25T13:21:21Z">2024-11-25 13:21 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywgyvt/">Permalink</a></span></summary>
+
+> Hey op, for L5 interviews at Google how many codings did you have? And were those leet code hard?
+
+</details>
+
+</li>
+
+<li id="comment-lywrl3j" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Trilaurasops/">u/Trilaurasops</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:29:49Z">2024-11-25 14:29 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywrl3j/">Permalink</a></span></summary>
+
+> Do you have a degree or was this strictly experience in the field? Inquiring for my partner.
+
+</details>
+
+</li>
+
+<li id="comment-lywsmkq" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/tepfibo/">u/tepfibo</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T14:36:12Z">2024-11-25 14:36 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywsmkq/">Permalink</a></span></summary>
+
+> I can't even comprehend how you even got time out of your working hours to prepare so much in so little time(LC + Design).
+>
+> I'm going to be using this as my Bible for my upcoming system design prep.
+
+</details>
+
+</li>
+
+<li id="comment-lywun8h" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Key_Character_3340/">u/Key_Character_3340</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:48:12Z">2024-11-25 14:48 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywun8h/">Permalink</a></span></summary>
+
+> Hot dog
+
+</details>
+
+</li>
+
+<li id="comment-lywwd9m" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/the-poor-knight/">u/the-poor-knight</a> <span class="reddit-meta">· <time datetime="2024-11-25T14:58:08Z">2024-11-25 14:58 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywwd9m/">Permalink</a></span></summary>
+
+> Thank you, especially for the system design resources.
+
+</details>
+
+</li>
+
+<li id="comment-lywx0mb" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/No-Row-9782/">u/No-Row-9782</a> <span class="reddit-meta">· <time datetime="2024-11-25T15:01:49Z">2024-11-25 15:01 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywx0mb/">Permalink</a></span></summary>
+
+> Damn bro, I really gotta move to the US…
+> I work as Tech Lead with a salary of 73k EUR, and you’re talking about 300-400k Senior Software Engineer positions in the US? Wow
+
+<ul class="comment-replies">
+
+<li id="comment-lyxmnn0" data-parent="t1_lywx0mb" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/lunacraz/">u/lunacraz</a> <span class="reddit-flair">Code Monkey</span> <span class="reddit-meta">· <time datetime="2024-11-25T17:17:45Z">2024-11-25 17:17 UTC</time> · 4 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxmnn0/">Permalink</a> · <a href="#comment-lywx0mb">Parent</a></span></summary>
+
+> know that this isn't normal, and these jobs are very competitive
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lywzvvb" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/TCDH91/">u/TCDH91</a> <span class="reddit-meta">· <time datetime="2024-11-25T15:18:02Z">2024-11-25 15:18 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lywzvvb/">Permalink</a></span></summary>
+
+> Thanks for sharing. Only knew about 1p3a as an interview prep site even though I have an account there and am a native speaker.
+
+</details>
+
+</li>
+
+<li id="comment-lyx3fa4" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/chill1217/">u/chill1217</a> <span class="reddit-meta">· <time datetime="2024-11-25T15:37:23Z">2024-11-25 15:37 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx3fa4/">Permalink</a></span></summary>
+
+> FYI, staff at LinkedIn is the same as L5 at other companies
+
+</details>
+
+</li>
+
+<li id="comment-lyx7r6e" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:00:26Z">2024-11-25 16:00 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyx7r6e/">Permalink</a></span></summary>
+
+> Maybe I missed it, how many hours a day did you study? did you split lwetcode / sd each day? did you alternate days? Great post. I appreciate it.
+
+</details>
+
+</li>
+
+<li id="comment-lyxc0nd" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/HiniatureLove/">u/HiniatureLove</a> <span class="reddit-meta">· <time datetime="2024-11-25T16:22:57Z">2024-11-25 16:22 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxc0nd/">Permalink</a></span></summary>
+
+> I have been wanting to get DDIA for awhile but I m really not sure if I should get the first edition or second edition (or both?). Will the second edition also go over the same content with extra?
+
+</details>
+
+</li>
+
+<li id="comment-lyxd23b" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/academomancer/">u/academomancer</a> <span class="reddit-meta">· <time datetime="2024-11-25T16:28:24Z">2024-11-25 16:28 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxd23b/">Permalink</a></span></summary>
+
+> Are you fully remote or located in the city of employment close enough to do hybrid?
+
+<ul class="comment-replies">
+
+<li id="comment-lyxeco4" data-parent="t1_lyxd23b" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:35:09Z">2024-11-25 16:35 UTC</time> · 2 points · <span title="2026-11-10 03:55 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxeco4/">Permalink</a> · <a href="#comment-lyxd23b">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lz0on4d" data-parent="t1_lyxeco4" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/academomancer/">u/academomancer</a> <span class="reddit-meta">· <time datetime="2024-11-26T03:21:33Z">2024-11-26 03:21 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz0on4d/">Permalink</a> · <a href="#comment-lyxeco4">Parent</a></span></summary>
+
+> Thank, much appreciated,  and congratulations on your new gig.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyxdjox" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/deugeu/">u/deugeu</a> <span class="reddit-meta">· <time datetime="2024-11-25T16:30:57Z">2024-11-25 16:30 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxdjox/">Permalink</a></span></summary>
+
+> thanks for putting this together! what's the breakdown of meta's offer in terms of base and rsu?
+
+<ul class="comment-replies">
+
+<li id="comment-lyxe7j3" data-parent="t1_lyxdjox" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T16:34:25Z">2024-11-25 16:34 UTC</time> · 3 points · <span title="2026-11-10 01:29 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxe7j3/">Permalink</a> · <a href="#comment-lyxdjox">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyy8tqu" data-parent="t1_lyxe7j3" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/deugeu/">u/deugeu</a> <span class="reddit-meta">· <time datetime="2024-11-25T19:11:07Z">2024-11-25 19:11 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy8tqu/">Permalink</a> · <a href="#comment-lyxe7j3">Parent</a></span></summary>
+
+> ah missed it during my morning poo haha, thanks for responding! congrats! I've been noodling on the same issue if I should start prepping for next years interview grind but also recently promoted to staff on a new team. will def reference your post throughout next year
+
+<ul class="comment-replies">
+
+<li id="comment-lyycjtk" data-parent="t1_lyy8tqu" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T19:30:48Z">2024-11-25 19:30 UTC</time> · 1 point · <span title="2026-11-10 03:59 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyycjtk/">Permalink</a> · <a href="#comment-lyy8tqu">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lz11iu6" data-parent="t1_lyycjtk" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/deugeu/">u/deugeu</a> <span class="reddit-meta">· <time datetime="2024-11-26T04:50:45Z">2024-11-26 04:50 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz11iu6/">Permalink</a> · <a href="#comment-lyycjtk">Parent</a></span></summary>
+
+> thanks! don't worry about level, get that bread and enjoy life parallel. i got 10 years of ex and fast tracking any of it would shorten your life outside of work. it's cool to try to retire early but hard when you have no friends after it all
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyxjtks" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/wallbouncing/">u/wallbouncing</a> <span class="reddit-meta">· <time datetime="2024-11-25T17:03:06Z">2024-11-25 17:03 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxjtks/">Permalink</a></span></summary>
+
+> What languages / stack is your experience in ?
+
+</details>
+
+</li>
+
+<li id="comment-lyxy9ap" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/gigabyte2d/">u/gigabyte2d</a> <span class="reddit-meta">· <time datetime="2024-11-25T18:16:39Z">2024-11-25 18:16 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyxy9ap/">Permalink</a></span></summary>
+
+> Thanks for sharing this, what language did you choose to use for LC?
+
+</details>
+
+</li>
+
+<li id="comment-lyy2pf2" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Acrylonitrile-28/">u/Acrylonitrile-28</a> <span class="reddit-meta">· <time datetime="2024-11-25T18:39:41Z">2024-11-25 18:39 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy2pf2/">Permalink</a></span></summary>
+
+> What was your prep timeline and daily schedule like? Was trying to juggle work and prep but I’m thinking to put work in the backseat cuz I want to get out
+
+</details>
+
+</li>
+
+<li id="comment-lyy55ny" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/nalcoh/">u/nalcoh</a> <span class="reddit-meta">· <time datetime="2024-11-25T18:52:14Z">2024-11-25 18:52 UTC</time> · 1 point · <span title="2024-11-25 18:55 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy55ny/">Permalink</a></span></summary>
+
+> This post just proves that they made the right decision in hiring you. You seem like a talented and passionate developer.
+>
+> I'll definitely be looking into all of these resources you provided as a guideline from now forward, thanks :)
+
+</details>
+
+</li>
+
+<li id="comment-lyy63jk" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/asdfjklOHFUCKYOU/">u/asdfjklOHFUCKYOU</a> <span class="reddit-meta">· <time datetime="2024-11-25T18:57:01Z">2024-11-25 18:57 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy63jk/">Permalink</a></span></summary>
+
+> Oh this is a great writeup!  I'm definitely looking forward to reading this more in depth later as system design had been my weak point during my last round of interviews (I just gave up and settled for a high mid level offer since I was also unemployed).  I also think system design is kind of useful irl as well so either way this should be a fun read. :)
+
+</details>
+
+</li>
+
+<li id="comment-lyy7u44" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T19:06:03Z">2024-11-25 19:06 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyy7u44/">Permalink</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyydm3y" data-parent="t1_lyy7u44" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T19:36:14Z">2024-11-25 19:36 UTC</time> · 1 point · <span title="2026-11-10 04:27 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyydm3y/">Permalink</a> · <a href="#comment-lyy7u44">Parent</a></span></summary>
+
+> [deleted]
+
+</details>
+
+</li>
+
+<li id="comment-lyzztc3" data-parent="t1_lyy7u44" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/ButIamThatguy/">u/ButIamThatguy</a> <span class="reddit-meta">· <time datetime="2024-11-26T00:52:25Z">2024-11-26 00:52 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzztc3/">Permalink</a> · <a href="#comment-lyy7u44">Parent</a></span></summary>
+
+> Hey off topic but any tips on getting a callback from Netflix?
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyygsqt" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Frosty_Armadillo_238/">u/Frosty_Armadillo_238</a> <span class="reddit-meta">· <time datetime="2024-11-25T19:52:38Z">2024-11-25 19:52 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyygsqt/">Permalink</a></span></summary>
+
+> Thanks so much for this post! you’re giving some great advice! I’ve also started using LC with Anki, but I was wondering about your approach when reviewing. Do you stick with Anki defaults settings for the interval between repeated questions? Also, on average, how many questions did you review per day with Anki?
+
+<ul class="comment-replies">
+
+<li id="comment-lyypw0f" data-parent="t1_lyygsqt" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T20:39:30Z">2024-11-25 20:39 UTC</time> · 2 points · <span title="2026-11-10 04:23 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyypw0f/">Permalink</a> · <a href="#comment-lyygsqt">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyyrdee" data-parent="t1_lyypw0f" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Frosty_Armadillo_238/">u/Frosty_Armadillo_238</a> <span class="reddit-meta">· <time datetime="2024-11-25T20:47:02Z">2024-11-25 20:47 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyrdee/">Permalink</a> · <a href="#comment-lyypw0f">Parent</a></span></summary>
+
+> Ok, and normally, when you review a question on Anki, do you try to rewrite it on LC and see if it works, or do you juste try to solve it mentally? And If you know the overall logic of the problem, you move on to the next one?
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyykv6y" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/wookie_dancer/">u/wookie_dancer</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2024-11-25T20:13:45Z">2024-11-25 20:13 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyykv6y/">Permalink</a></span></summary>
+
+> Why did you want to jump companies? Career and pay? Or what made you start looking?
+
+</details>
+
+</li>
+
+<li id="comment-lyyw5db" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/InvestigatorNo7943/">u/InvestigatorNo7943</a> <span class="reddit-meta">· <time datetime="2024-11-25T21:11:19Z">2024-11-25 21:11 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyyw5db/">Permalink</a></span></summary>
+
+> Sounds like the Google interview question was pretty low level - false sharing being helpful. Were you interviewing for a specific role? Mine went nothing like that although I’m interested in low level so wondering how that happened to you.
+
+<ul class="comment-replies">
+
+<li id="comment-lyz4qc4" data-parent="t1_lyyw5db" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T21:55:03Z">2024-11-25 21:55 UTC</time> · 1 point · <span title="2026-11-10 02:57 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyz4qc4/">Permalink</a> · <a href="#comment-lyyw5db">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyz8t9s" data-parent="t1_lyz4qc4" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/InvestigatorNo7943/">u/InvestigatorNo7943</a> <span class="reddit-meta">· <time datetime="2024-11-25T22:16:37Z">2024-11-25 22:16 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyz8t9s/">Permalink</a> · <a href="#comment-lyz4qc4">Parent</a></span></summary>
+
+> Interesting! Thanks for the response and good work!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyzkpfn" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Cold_Radio8982/">u/Cold_Radio8982</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:23:11Z">2024-11-25 23:23 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzkpfn/">Permalink</a></span></summary>
+
+> Hi- Could you share which companies were your practice-interviews? And how did you determine that you were ready to start interviewing?
+
+<ul class="comment-replies">
+
+<li id="comment-lyzp0tn" data-parent="t1_lyzkpfn" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T23:48:41Z">2024-11-25 23:48 UTC</time> · 2 points · <span title="2026-11-10 00:50 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzp0tn/">Permalink</a> · <a href="#comment-lyzkpfn">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lyzpdpi" data-parent="t1_lyzp0tn" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Cold_Radio8982/">u/Cold_Radio8982</a> <span class="reddit-meta">· <time datetime="2024-11-25T23:50:48Z">2024-11-25 23:50 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzpdpi/">Permalink</a> · <a href="#comment-lyzp0tn">Parent</a></span></summary>
+
+> Thanks for sharing and for answering the questions- how did you determine that you were ready to start interviewing?
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyzmkg5" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-25T23:34:09Z">2024-11-25 23:34 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzmkg5/">Permalink</a></span></summary>
+
+> how the fuck do you memorize the top 100 leetcode questions
+
+</details>
+
+</li>
+
+<li id="comment-lyzw9lv" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/r2abd2/">u/r2abd2</a> <span class="reddit-meta">· <time datetime="2024-11-26T00:31:30Z">2024-11-26 00:31 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzw9lv/">Permalink</a></span></summary>
+
+> Well done 👏 that's unbelievable with only 6yoe
+> Just curious, what prog languages are you most proficient in and what prog language will your actual job involve? Also, which language did you use in leetcode. 
+>
+> Thanks
+
+</details>
+
+</li>
+
+<li id="comment-lyzzema" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-26T00:50:02Z">2024-11-26 00:50 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyzzema/">Permalink</a></span></summary>
+
+> [deleted]
+
+</details>
+
+</li>
+
+<li id="comment-lz0cx23" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/HutchLAD/">u/HutchLAD</a> <span class="reddit-meta">· <time datetime="2024-11-26T02:09:48Z">2024-11-26 02:09 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz0cx23/">Permalink</a></span></summary>
+
+> Outstanding post. No luck involved, kudos my friend.
+
+</details>
+
+</li>
+
+<li id="comment-lz0li7x" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/GoziMai/">u/GoziMai</a> <span class="reddit-flair">Senior Software Engineer, 8 yoe</span> <span class="reddit-meta">· <time datetime="2024-11-26T03:01:42Z">2024-11-26 03:01 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz0li7x/">Permalink</a></span></summary>
+
+> Any advice on stalling techniques when trying to sync offer timing?
+
+</details>
+
+</li>
+
+<li id="comment-lz13rlz" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/kerkmyman/">u/kerkmyman</a> <span class="reddit-meta">· <time datetime="2024-11-26T05:08:25Z">2024-11-26 05:08 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz13rlz/">Permalink</a></span></summary>
+
+> This helps a lot. Thank you for sharing.
+
+</details>
+
+</li>
+
+<li id="comment-lz1cce8" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Pad-Thai-Enjoyer/">u/Pad-Thai-Enjoyer</a> <span class="reddit-meta">· <time datetime="2024-11-26T06:21:56Z">2024-11-26 06:21 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1cce8/">Permalink</a></span></summary>
+
+> I passed Meta’s interviews but never interviewed at Google. How did they compare in terms of difficulty in your opinion?
+
+<ul class="comment-replies">
+
+<li id="comment-lz39rdj" data-parent="t1_lz1cce8" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-26T15:54:13Z">2024-11-26 15:54 UTC</time> · 1 point · <span title="2026-11-10 01:28 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz39rdj/">Permalink</a> · <a href="#comment-lz1cce8">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lz3bpr7" data-parent="t1_lz39rdj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Pad-Thai-Enjoyer/">u/Pad-Thai-Enjoyer</a> <span class="reddit-meta">· <time datetime="2024-11-26T16:04:25Z">2024-11-26 16:04 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz3bpr7/">Permalink</a> · <a href="#comment-lz39rdj">Parent</a></span></summary>
+
+> Yeah I’m not gonna lie, Meta was way easier than other high paying companies I’ve interviewed at. I only had 1 question, in the whole process, that I hadn’t seen before
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lz1iss0" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/tangertale/">u/tangertale</a> <span class="reddit-meta">· <time datetime="2024-11-26T07:24:01Z">2024-11-26 07:24 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz1iss0/">Permalink</a></span></summary>
+
+> What are your thoughts on Alex Xu's 1st book? That's the one I bought for upcoming interviews but wondering if I should buy the 2nd one too
+
+</details>
+
+</li>
+
+<li id="comment-lz2ggi7" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/rakkii_baccarat/">u/rakkii_baccarat</a> <span class="reddit-meta">· <time datetime="2024-11-26T12:59:07Z">2024-11-26 12:59 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz2ggi7/">Permalink</a></span></summary>
+
+> Congrats and thanks for the epic writeup. Very inspiring
+
+</details>
+
+</li>
+
+<li id="comment-lz35tmk" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Fresh-Feed5842/">u/Fresh-Feed5842</a> <span class="reddit-meta">· <time datetime="2024-11-26T15:33:23Z">2024-11-26 15:33 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz35tmk/">Permalink</a></span></summary>
+
+> RemindMe! -90 days
+
+</details>
+
+</li>
+
+<li id="comment-lz37xx4" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Zerg-Lurker/">u/Zerg-Lurker</a> <span class="reddit-meta">· <time datetime="2024-11-26T15:44:40Z">2024-11-26 15:44 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz37xx4/">Permalink</a></span></summary>
+
+> Thank you for the write up! Saving in case my company goes 3 for 3 in Q1 mass layoffs
+
+</details>
+
+</li>
+
+<li id="comment-lz5jttr" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/teaDeeSea/">u/teaDeeSea</a> <span class="reddit-meta">· <time datetime="2024-11-26T22:57:23Z">2024-11-26 22:57 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz5jttr/">Permalink</a></span></summary>
+
+> Congratulations. How were you able to balance between your job and the interview prep?
+
+</details>
+
+</li>
+
+<li id="comment-lzap9d3" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/mermerrrr99/">u/mermerrrr99</a> <span class="reddit-meta">· <time datetime="2024-11-27T20:15:51Z">2024-11-27 20:15 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzap9d3/">Permalink</a></span></summary>
+
+> Great post, thank you! How did you use ChatGPT to translate 1p3a?? The way I’m doing it feels so tedious so wonder if you have a better method.
+
+</details>
+
+</li>
+
+<li id="comment-lzlykzi" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/compubomb/">u/compubomb</a> <span class="reddit-flair">SSWE circa 2008, Hobby  circa 2000</span> <span class="reddit-meta">· <time datetime="2024-11-29T20:24:35Z">2024-11-29 20:24 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzlykzi/">Permalink</a></span></summary>
+
+> Mod, can you archive this post, prevent deleting? I want to save for later.
+
+</details>
+
+</li>
+
+<li id="comment-m33uj2o" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Fast-Collection-5705/">u/Fast-Collection-5705</a> <span class="reddit-meta">· <time datetime="2024-12-21T07:36:51Z">2024-12-21 07:36 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/m33uj2o/">Permalink</a></span></summary>
+
+> Congrats on your new role! I’ve been doing the leet code grind recently, can you break it down a bit more on how you did it? Did you go by category and do one of each a day spaced out? Repeating some and integrating new ones? Thanks.
+
+<ul class="comment-replies">
+
+<li id="comment-m36634d" data-parent="t1_m33uj2o" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-12-21T18:32:41Z">2024-12-21 18:32 UTC</time> · 1 point · <span title="2026-11-10 02:53 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/m36634d/">Permalink</a> · <a href="#comment-m33uj2o">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-m369fbb" data-parent="t1_m36634d" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Fast-Collection-5705/">u/Fast-Collection-5705</a> <span class="reddit-meta">· <time datetime="2024-12-21T18:51:25Z">2024-12-21 18:51 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/m369fbb/">Permalink</a> · <a href="#comment-m36634d">Parent</a></span></summary>
+
+> Thanks I’ll try this out!
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-mbwpgbi" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Delicious-Motor6960/">u/Delicious-Motor6960</a> <span class="reddit-flair">Software Engineer</span> <span class="reddit-meta">· <time datetime="2025-02-09T21:33:39Z">2025-02-09 21:33 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mbwpgbi/">Permalink</a></span></summary>
+
+> Hey I know this post is a couple months old but could you provide a quick overview of how to use and navigate 1p3a?
+
+<ul class="comment-replies">
+
+<li id="comment-mfa2ypo" data-parent="t1_mbwpgbi" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2025-02-28T17:02:55Z">2025-02-28 17:02 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mfa2ypo/">Permalink</a> · <a href="#comment-mbwpgbi">Parent</a></span></summary>
+
+> [removed]
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-mh6srzn" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Technical_Truth_001/">u/Technical_Truth_001</a> <span class="reddit-meta">· <time datetime="2025-03-11T11:58:05Z">2025-03-11 11:58 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mh6srzn/">Permalink</a></span></summary>
+
+> I follow a lot of what you recommend. Only thing left it taking a shot at some of these companies. ONly problem is I don't have FAANG on my resume, so getting interview is hard in the first place.
+
+</details>
+
+</li>
+
+<li id="comment-mhvud8t" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/shockerdonzle/">u/shockerdonzle</a> <span class="reddit-meta">· <time datetime="2025-03-15T06:42:21Z">2025-03-15 06:42 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mhvud8t/">Permalink</a></span></summary>
+
+> How has your experience been so far? I heard the expectations at Meta are high at that level and very intense right now. Wondering if you've had any difficulties ramping up and if you can finish your work within 40 hours per week?
+>
+> Considering joining Meta as well but a bit concerned with the current culture that Meta has and the expectations.
+
+<ul class="comment-replies">
+
+<li id="comment-mhvv981" data-parent="t1_mhvud8t" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2025-03-15T06:51:35Z">2025-03-15 06:51 UTC</time> · 3 points · <span title="2026-11-10 02:15 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mhvv981/">Permalink</a> · <a href="#comment-mhvud8t">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-mhzuzv0" data-parent="t1_mhvv981" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/shockerdonzle/">u/shockerdonzle</a> <span class="reddit-meta">· <time datetime="2025-03-15T22:37:33Z">2025-03-15 22:37 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mhzuzv0/">Permalink</a> · <a href="#comment-mhvv981">Parent</a></span></summary>
+
+> Dang that sounds tough. I understand you may have to put in more hours initially to ramp up but you think it will come down later as things settle down? I feel more than 40 hours a week consistently is an easy recipe for burnout.
+>
+> And do you feel that pressure and workload is specific to you org? I heard some orgs are much worse than others i.e. genAI, monetization
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-mu6but4" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/thsameguy/">u/thsameguy</a> <span class="reddit-meta">· <time datetime="2025-05-25T14:21:04Z">2025-05-25 14:21 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mu6but4/">Permalink</a></span></summary>
+
+> !remindme 6 months
+
+<ul class="comment-replies">
+
+<li id="comment-mu6byr6" data-parent="t1_mu6but4" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/RemindMeBot/">u/RemindMeBot</a> <span class="reddit-meta">· <time datetime="2025-05-25T14:21:39Z">2025-05-25 14:21 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mu6byr6/">Permalink</a> · <a href="#comment-mu6but4">Parent</a></span></summary>
+
+> I will be messaging you in 6 months on [**2025-11-25 14:21:04 UTC**](http://www.wolframalpha.com/input/?i=2025-11-25%2014:21:04%20UTC%20To%20Local%20Time) to remind you of [**this link**](https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/mu6but4/?context=3)
+>
+> [**CLICK THIS LINK**](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=Reminder&message=%5Bhttps%3A%2F%2Fwww.reddit.com%2Fr%2FExperiencedDevs%2Fcomments%2F1gz9ksj%2Fmy_senior_engineer_interview_experiences%2Fmu6but4%2F%5D%0A%0ARemindMe%21%202025-11-25%2014%3A21%3A04%20UTC) to send a PM to also be reminded and to reduce spam.
+>
+> <sup>Parent commenter can </sup> [<sup>delete this message to hide from others.</sup>](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=Delete%20Comment&message=Delete%21%201gz9ksj)
+>
+> *****
+>
+> |[<sup>Info</sup>](https://www.reddit.com/r/RemindMeBot/comments/e1bko7/remindmebot_info_v21/)|[<sup>Custom</sup>](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=Reminder&message=%5BLink%20or%20message%20inside%20square%20brackets%5D%0A%0ARemindMe%21%20Time%20period%20here)|[<sup>Your Reminders</sup>](https://www.reddit.com/message/compose/?to=RemindMeBot&subject=List%20Of%20Reminders&message=MyReminders%21)|[<sup>Feedback</sup>](https://www.reddit.com/message/compose/?to=Watchful1&subject=RemindMeBot%20Feedback)|
+> |-|-|-|-|
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-n4h3225" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2025-07-22T05:10:19Z">2025-07-22 05:10 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/n4h3225/">Permalink</a></span></summary>
+
+> [removed]
+
+<ul class="comment-replies">
+
+<li id="comment-n4h742a" data-parent="t1_n4h3225" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2025-07-22T05:44:31Z">2025-07-22 05:44 UTC</time> · 1 point · <span title="2026-11-10 03:54 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/n4h742a/">Permalink</a> · <a href="#comment-n4h3225">Parent</a></span></summary>
+
+> [deleted]
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-nk8jpry" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/SolidDeveloper/">u/SolidDeveloper</a> <span class="reddit-flair">Lead Engineer | 18 YOE</span> <span class="reddit-meta">· <time datetime="2025-10-19T01:32:32Z">2025-10-19 01:32 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/nk8jpry/">Permalink</a></span></summary>
+
+> > And if you aren't prepared to speak at length and deeply about a cross-team, highly impactful project you personally led, good luck.
+>
+> I’ve done this many times by now, but why the actual fuck is this a requirement for a SENIOR role? This is something for roles such as Staff, Principal, Lead, Architect.
+
+<ul class="comment-replies">
+
+<li id="comment-nk8l4vc" data-parent="t1_nk8jpry" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2025-10-19T01:41:43Z">2025-10-19 01:41 UTC</time> · 2 points · <span title="2026-11-10 04:08 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/nk8l4vc/">Permalink</a> · <a href="#comment-nk8jpry">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-nk8mg2z" data-parent="t1_nk8l4vc" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/SolidDeveloper/">u/SolidDeveloper</a> <span class="reddit-flair">Lead Engineer | 18 YOE</span> <span class="reddit-meta">· <time datetime="2025-10-19T01:50:06Z">2025-10-19 01:50 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/nk8mg2z/">Permalink</a> · <a href="#comment-nk8l4vc">Parent</a></span></summary>
+
+> Yeah, I get it, but still… Thanks for replying, and congrats on your achievements! You seem very motivated, organized, and skilled.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-npx9f46" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/vvsandipvv/">u/vvsandipvv</a> <span class="reddit-meta">· <time datetime="2025-11-20T22:33:52Z">2025-11-20 22:33 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/npx9f46/">Permalink</a></span></summary>
+
+> Hey buddy what a great post.. Since you mentioned system design rounds and not specifically LLD/HLD rounds, do bigtechs take only one system design round for L5/L4 roles? or is it divided like LLD and HLD rounds since I see such rounds more often and how someone prepares for LLD rounds ?
+
+<ul class="comment-replies">
+
+<li id="comment-npxy6jj" data-parent="t1_npx9f46" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2025-11-21T00:58:18Z">2025-11-21 00:58 UTC</time> · 1 point · <span title="2026-11-10 03:41 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/npxy6jj/">Permalink</a> · <a href="#comment-npx9f46">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-npzbczb" data-parent="t1_npxy6jj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/vvsandipvv/">u/vvsandipvv</a> <span class="reddit-meta">· <time datetime="2025-11-21T06:24:12Z">2025-11-21 06:24 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/npzbczb/">Permalink</a> · <a href="#comment-npxy6jj">Parent</a></span></summary>
+
+> Cool, I am then going with Alex Xu 2nd vol + hellointerview for fixed study material for system design. If I see groking the OOD (LLD) from educative.io it is of 70hrs course, I don't think I should invest that much time considering such round even might not happen
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyuv5d9" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/StupidIncarnate/">u/StupidIncarnate</a> <span class="reddit-meta">· <time datetime="2024-11-25T04:18:44Z">2024-11-25 04:18 UTC</time> · 1 point · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyuv5d9/">Permalink</a></span></summary>
+
+> Salute and congrats
+
+</details>
+
+</li>
+
+<li id="comment-m2ygu8r" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/OvrThinkk/">u/OvrThinkk</a> <span class="reddit-meta">· <time datetime="2024-12-20T08:48:06Z">2024-12-20 08:48 UTC</time> · 0 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/m2ygu8r/">Permalink</a></span></summary>
+
+> [the entrepreneur’s guide to overthinking](https://www.amazon.com/dp/B0DR21L4RP)
+
+</details>
+
+</li>
+
+<li id="comment-lz4tdo5" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/david_bowie_ieieie/">u/david_bowie_ieieie</a> <span class="reddit-meta">· <time datetime="2024-11-26T20:37:35Z">2024-11-26 20:37 UTC</time> · 0 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz4tdo5/">Permalink</a></span></summary>
+
+> So you gamed the system and bought interview questions from a Chinese website...
+>
+> People like you has made my org a nightmare, only able to game the system without having the actual ability/experience to navigate a FANG job. Congrats on the offer I guess, but mark my words you'll be out sooner than you think.
+
+<ul class="comment-replies">
+
+<li id="comment-lz5arm8" data-parent="t1_lz4tdo5" class="reddit-entry">
+
+<details open>
+
+<summary><span>[deleted]</span> <span class="reddit-meta">· <time datetime="2024-11-26T22:07:08Z">2024-11-26 22:07 UTC</time> · 3 points · <span title="2026-11-10 03:35 UTC">edited</span> · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz5arm8/">Permalink</a> · <a href="#comment-lz4tdo5">Parent</a></span></summary>
+
+> [deleted]
+
+<ul class="comment-replies">
+
+<li id="comment-lzanu6v" data-parent="t1_lz5arm8" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/david_bowie_ieieie/">u/david_bowie_ieieie</a> <span class="reddit-meta">· <time datetime="2024-11-27T20:08:22Z">2024-11-27 20:08 UTC</time> · -2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lzanu6v/">Permalink</a> · <a href="#comment-lz5arm8">Parent</a></span></summary>
+
+> I'm nowhere near genius but at least I don't have to use "space repetition" for mere Leetcode 🤣, left alone buying leaked interview questions.
+>
+> I got RE + AE last year but sure I'm just a low performer unlike a godness like you. And don't worry we won't be working together unless you are IC6+ or in my direct team. Good luck with your new gig though, IC5 expectation is pretty high nowaday 👍.
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lz50uaj" data-parent="t1_lz4tdo5" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/emmiegeena/">u/emmiegeena</a> <span class="reddit-meta">· <time datetime="2024-11-26T21:15:38Z">2024-11-26 21:15 UTC</time> · 2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lz50uaj/">Permalink</a> · <a href="#comment-lz4tdo5">Parent</a></span></summary>
+
+> I'm sorry you're finding out this way, but it's a jungle out here. Companies keep doubling down on unethical, short-sighted practices and we all tell each other that's just how it is and that we need to adapt, but then it's treated as unconscionable when job-seekers adapt in ways that might actually get a foot in the door
+
+</details>
+
+</li>
+
+</ul>
+
+</details>
+
+</li>
+
+<li id="comment-lyykyif" data-parent="t3_1gz9ksj" class="reddit-entry">
+
+<details open>
+
+<summary><a href="https://www.reddit.com/user/Flat-Ad-1533/">u/Flat-Ad-1533</a> <span class="reddit-meta">· <time datetime="2024-11-25T20:14:13Z">2024-11-25 20:14 UTC</time> · -2 points · <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1gz9ksj/my_senior_engineer_interview_experiences/lyykyif/">Permalink</a></span></summary>
+
+> yeah sure, he got an offer for 1 000 000 gazllion\$ even though they could find **thousand** others who could do it for 60k a year :D but sure, with 6 yoe he DID IT! :D :D
+
+</details>
+
+</li>
+
+</ul>

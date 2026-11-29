@@ -1,0 +1,73 @@
+.app-prose :is(.reddit-post, .reddit-thread) [lang="en"] > blockquote,
+.app-prose .reddit-post > blockquote,
+.app-prose .reddit-post > ul > li > blockquote,
+.app-prose .reddit-thread details > blockquote {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  opacity: 1;
+}
+
+.app-prose :is(.reddit-post, .reddit-thread) blockquote p::before,
+.app-prose :is(.reddit-post, .reddit-thread) blockquote p::after {
+  content: none;
+}
+
+.app-prose .reddit-thread,
+.app-prose .reddit-thread .comment-replies {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.app-prose .reddit-thread .comment-replies {
+  margin-inline-start: 0;
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: clamp(0.4rem, 2vw, 1.1rem);
+}
+
+.app-prose .reddit-entry {
+  margin-block: 1rem;
+  padding-inline-start: 0;
+  scroll-margin-top: 5rem;
+}
+
+.app-prose .reddit-thread > .reddit-entry {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 1rem;
+}
+
+.app-prose .reddit-entry details {
+  display: block;
+  cursor: auto;
+  user-select: text;
+}
+
+.app-prose .reddit-entry details p {
+  display: block;
+}
+
+.app-prose .reddit-entry summary {
+  cursor: pointer;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.app-prose .reddit-meta {
+  color: var(--muted-foreground);
+  font-size: 0.85em;
+}
+
+.app-prose .reddit-meta time {
+  font: inherit;
+}
+
+.app-prose .reddit-flair {
+  color: var(--muted-foreground);
+  font-size: 0.85em;
+}
+
+.app-prose .poster-mark {
+  color: var(--accent);
+  font-size: 0.85em;
+  font-weight: bold;
+}
