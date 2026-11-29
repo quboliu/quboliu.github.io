@@ -1,0 +1,76 @@
+---
+import groups from "./figures.json";
+
+type Props = { group: keyof typeof groups; englishOnly?: boolean };
+const { group, englishOnly = false } = Astro.props;
+const figures = groups[group];
+const imageUrls = import.meta.glob<string>("./figures/*.{png,jpg,svg}", {
+  eager: true,
+  query: "?url&no-inline",
+  import: "default",
+});
+const referenceIds: Record<number, string> = {
+  1: "osc", 2: "osc", 3: "osc", 6: "tlpi", 7: "tlpi", 8: "unp", 9: "unp", 10: "unp",
+};
+const columns = figures.map(figure => `minmax(0, ${figure.displayWidth}fr)`).join(" ");
+---
+
+<div class="scheduler-figures" style={{ "--columns": columns }}>
+  {figures.map(figure => (
+    <figure>
+      <img
+        src={imageUrls[`./figures/${figure.file}`]}
+        width={figure.width}
+        height={figure.height}
+        style={{ "--figure-width": `${figure.displayWidth}px` }}
+        alt={(englishOnly ? figure.en : figure.zh).replaceAll("`", "")}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class:list={["bilingual-caption", { "bilingual-unit": !englishOnly }]}>
+        {(englishOnly ? ["en"] as const : ["en", "zh-CN"] as const).map(lang => (
+          <div lang={lang}>
+            {(lang === "en" ? figure.en : figure.zh).split("`").map((part, index) =>
+              index % 2 === 1 ? <code>{part}</code> : part
+            )}
+            {lang === "en" && "reference" in figure && (
+              <sup><a href={`#ref-${referenceIds[figure.reference]}`}>{figure.reference}</a></sup>
+            )}
+          </div>
+        ))}
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .scheduler-figures {
+    display: grid;
+    grid-template-columns: var(--columns);
+    gap: 0.6rem 1rem;
+    margin-block: 1.5em;
+  }
+  figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    margin: 0;
+  }
+  figure img {
+    align-self: center;
+    width: min(100%, var(--figure-width));
+    height: auto;
+    margin: 0 auto;
+  }
+  figure figcaption {
+    margin: 0;
+    text-align: center;
+    font-style: normal;
+  }
+  figcaption div + div { margin-block-start: 0.35em; }
+  @media (max-width: 36rem) {
+    .scheduler-figures { grid-template-columns: minmax(0, 1fr); }
+    figure + figure { margin-block-start: 0.8rem; }
+  }
+</style>

@@ -1,0 +1,302 @@
+{
+  "compilation": [
+    {
+      "file": "compilation.svg",
+      "width": 1340,
+      "height": 96,
+      "displayWidth": 760,
+      "en": "How Go code is transformed into an executable binary file",
+      "zh": "Go 代码变成可执行文件的过程"
+    }
+  ],
+  "go_runtime_relationship": [
+    {
+      "file": "go_runtime_relationship.png",
+      "width": 702,
+      "height": 702,
+      "displayWidth": 300,
+      "en": "The role of Go runtime",
+      "zh": "Go 运行时的作用"
+    }
+  ],
+  "n_to_1_multithreading_model": [
+    {
+      "file": "n_to_1_multithreading_model.png",
+      "width": 2088,
+      "height": 1168,
+      "displayWidth": 760,
+      "en": "Many-to-one multithreading model",
+      "zh": "多对一线程模型",
+      "reference": 1
+    },
+    {
+      "file": "1_to_1_multithreading_model.png",
+      "width": 2086,
+      "height": 1176,
+      "displayWidth": 760,
+      "en": "One-to-one multithreading model",
+      "zh": "一对一线程模型",
+      "reference": 2
+    },
+    {
+      "file": "m_to_n_multithreading_model.png",
+      "width": 2314,
+      "height": 1298,
+      "displayWidth": 760,
+      "en": "Many-to-many multithreading model",
+      "zh": "多对多线程模型",
+      "reference": 3
+    }
+  ],
+  "primitive_scheduler": [
+    {
+      "file": "primitive_scheduler.png",
+      "width": 1926,
+      "height": 1383,
+      "displayWidth": 500,
+      "en": "Go’s primitive scheduler",
+      "zh": "Go 的早期调度器"
+    }
+  ],
+  "proposal_1": [
+    {
+      "file": "proposal_1.png",
+      "width": 1623,
+      "height": 1344,
+      "displayWidth": 500,
+      "en": "Proposal 1 for scheduler enhancement",
+      "zh": "调度器改进方案一"
+    }
+  ],
+  "proposal_2": [
+    {
+      "file": "proposal_2.png",
+      "width": 2541,
+      "height": 1674,
+      "displayWidth": 500,
+      "en": "Proposal 2 for scheduler enhancement",
+      "zh": "调度器改进方案二"
+    }
+  ],
+  "goroutine_state_machine": [
+    {
+      "file": "goroutine_state_machine.png",
+      "width": 858,
+      "height": 1042,
+      "displayWidth": 400,
+      "en": "State machine of goroutines in GMP model",
+      "zh": "GMP 模型中的 goroutine 状态机"
+    }
+  ],
+  "thread_state_machine": [
+    {
+      "file": "thread_state_machine.png",
+      "width": 888,
+      "height": 622,
+      "displayWidth": 500,
+      "en": "State machine of threads in GMP model",
+      "zh": "GMP 模型中的线程状态机"
+    }
+  ],
+  "processor_state_machine": [
+    {
+      "file": "processor_state_machine.png",
+      "width": 1324,
+      "height": 926,
+      "displayWidth": 500,
+      "en": "State machine of processors in GMP model",
+      "zh": "GMP 模型中的处理器状态机"
+    }
+  ],
+  "program_bootstrap": [
+    {
+      "file": "program_bootstrap.png",
+      "width": 2949,
+      "height": 1374,
+      "displayWidth": 500,
+      "en": "Program bootstrap in GMP model",
+      "zh": "GMP 模型中的程序启动过程"
+    }
+  ],
+  "creating_goroutine": [
+    {
+      "file": "creating_goroutine.png",
+      "width": 6036,
+      "height": 2817,
+      "displayWidth": 760,
+      "en": "How goroutines are created in GMP model",
+      "zh": "GMP 模型中 goroutine 的创建过程"
+    }
+  ],
+  "schedule_loop": [
+    {
+      "file": "schedule_loop.svg",
+      "width": 2675,
+      "height": 383,
+      "displayWidth": 760,
+      "en": "The schedule loop in Go runtime",
+      "zh": "Go 运行时的调度循环"
+    }
+  ],
+  "runtime_trace_start": [
+    {
+      "file": "runtime_trace_start.png",
+      "width": 1667,
+      "height": 298,
+      "displayWidth": 760,
+      "en": "Trace visualization when program starts",
+      "zh": "程序刚启动时的执行跟踪"
+    }
+  ],
+  "runtime_trace_preempt": [
+    {
+      "file": "runtime_trace_preempt.png",
+      "width": 1668,
+      "height": 415,
+      "displayWidth": 760,
+      "en": "Trace visualization when non-cooperative preemption happens",
+      "zh": "发生非协作式抢占时的执行跟踪"
+    }
+  ],
+  "signal_delivery_and_handler_execution": [
+    {
+      "file": "signal_delivery_and_handler_execution.png",
+      "width": 1384,
+      "height": 772,
+      "displayWidth": 500,
+      "en": "Signal delivery and handler execution",
+      "zh": "信号递送与信号处理函数的执行",
+      "reference": 6
+    }
+  ],
+  "non_cooperative_preemption": [
+    {
+      "file": "non_cooperative_preemption.png",
+      "width": 4368,
+      "height": 4206,
+      "displayWidth": 600,
+      "en": "Non-cooperative preemption in GMP model",
+      "zh": "GMP 模型中的非协作式抢占"
+    }
+  ],
+  "runtime_trace_cooperative_preempt": [
+    {
+      "file": "runtime_trace_cooperative_preempt.png",
+      "width": 3338,
+      "height": 1376,
+      "displayWidth": 760,
+      "en": "Trace visualization when cooperative preemption happens",
+      "zh": "发生协作式抢占时的执行跟踪"
+    }
+  ],
+  "cooperative_preemption": [
+    {
+      "file": "cooperative_preemption.png",
+      "width": 4368,
+      "height": 4206,
+      "displayWidth": 600,
+      "en": "Cooperative preemption in GMP model",
+      "zh": "GMP 模型中的协作式抢占"
+    }
+  ],
+  "syscall_fast_path_1": [
+    {
+      "file": "syscall_fast_path_1.png",
+      "width": 1809,
+      "height": 4104,
+      "displayWidth": 300,
+      "en": "System call fast path when `sysmon` doesn’t seize processor `P`",
+      "zh": "`sysmon` 未收回处理器 `P` 时的系统调用快路径"
+    },
+    {
+      "file": "syscall_fast_path_2.png",
+      "width": 6039,
+      "height": 2709,
+      "displayWidth": 500,
+      "en": "System call fast path when `sysmon` seizes processor `P`",
+      "zh": "`sysmon` 已收回处理器 `P` 时的系统调用快路径"
+    }
+  ],
+  "socket_system_calls_in_http_server": [
+    {
+      "file": "socket_system_calls_in_http_server.png",
+      "width": 411,
+      "height": 449,
+      "displayWidth": 300,
+      "en": "Overview of system calls used with stream sockets",
+      "zh": "流式套接字使用的系统调用",
+      "reference": 7
+    }
+  ],
+  "go_http_server_meme": [
+    {
+      "file": "go_http_server_meme.jpg",
+      "width": 500,
+      "height": 562,
+      "displayWidth": 300,
+      "en": "Go abstracts system calls to provide simple interface for HTTP server",
+      "zh": "Go 封装系统调用，为 HTTP 服务器提供简单的接口"
+    }
+  ],
+  "blocking_io": [
+    {
+      "file": "blocking_io.png",
+      "width": 1426,
+      "height": 794,
+      "displayWidth": 300,
+      "en": "Blocking I/O model",
+      "zh": "阻塞 I/O 模型",
+      "reference": 8
+    },
+    {
+      "file": "non_blocking_io.png",
+      "width": 1986,
+      "height": 1088,
+      "displayWidth": 300,
+      "en": "Non-blocking I/O model",
+      "zh": "非阻塞 I/O 模型",
+      "reference": 9
+    }
+  ],
+  "io_multiplexing": [
+    {
+      "file": "io_multiplexing.png",
+      "width": 1476,
+      "height": 768,
+      "displayWidth": 500,
+      "en": "I/O multiplexing model",
+      "zh": "I/O 多路复用模型",
+      "reference": 10
+    }
+  ],
+  "netpoll_descriptors": [
+    {
+      "file": "netpoll_descriptors.png",
+      "width": 3363,
+      "height": 2019,
+      "displayWidth": 760,
+      "en": "Relationship of descriptors in Go",
+      "zh": "Go 中各层描述符之间的关系"
+    }
+  ],
+  "netpoll_in_gmp_model": [
+    {
+      "file": "netpoll_in_gmp_model.png",
+      "width": 2586,
+      "height": 4494,
+      "displayWidth": 350,
+      "en": "How netpoll works in GMP model",
+      "zh": "GMP 模型中 netpoll 的工作过程"
+    }
+  ],
+  "startm": [
+    {
+      "file": "startm.svg",
+      "width": 2482,
+      "height": 786,
+      "displayWidth": 760,
+      "en": "The `startm` function",
+      "zh": "`startm` 函数的执行流程"
+    }
+  ]
+}
