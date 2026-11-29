@@ -1,6 +1,6 @@
 ---
-sourceDigest: "30eacf4036887fa993f2e010d96e92140808f07a2e296bb650fc6e61e5328c1f"
-title: "AI Agents Are Also Distributed Systems"
+sourceDigest: "272ae9ccf5a66912d7cc3376582c49116387a6b503cae1bced8a7123aa7e94db"
+title: "AI Agents Are Just Distributed Systems Now"
 description: "Full transcript of Salman Munaf's AI Engineer World's Fair 2026 talk on agent loops, remote tool calls, idempotency, state, and observability."
 ---
 
@@ -10,7 +10,7 @@ description: "Full transcript of Salman Munaf's AI Engineer World's Fair 2026 ta
 
 - **Speaker:** Salman Munaf, *AI Agents Are Just Distributed Systems Now*
 - **Event:** AI Engineer World's Fair 2026 (2026-07-02; YouTube published 2026-08-29)
-- **Video:** [YouTube](https://www.youtube.com/watch?v=hD9-V56FNRI)
+- **Video:** [YouTube](https://www.youtube.com/watch?v=hD9-V56FNRI) · [Conference transcript](https://www.ai.engineer/talks/hD9-V56FNRI-ai-agents-are-just-distributed-systems-now)
 
 </aside>
 
@@ -196,7 +196,7 @@ However, it is important to give scoped credentials to it. There should be separ
 
 ### 15:52–16:30
 
-Moreover, a human approval shouldn't be tied to a blanket approval. It should be tied to, uh, action, timestamp, actor, and expiration. So for instance, if a user has given an approval to approve a $30 refund, it shouldn't turn into a subsequent approval for $300 refund. It is important that whenever an approval is given, it should be tied to the particular parameters that it was asked for.
+Moreover, a human approval shouldn't be tied to a blanket approval. It should be tied to, uh, action, timestamp, actor, and expiration. So for instance, if a user has given an approval to approve a \$30 refund, it shouldn't turn into a subsequent approval for \$300 refund. It is important that whenever an approval is given, it should be tied to the particular parameters that it was asked for.
 
 ## Part 11: Observability & Debugging — Trace the Causal Path (16:30–17:30)
 

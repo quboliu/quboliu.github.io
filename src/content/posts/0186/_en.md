@@ -1,5 +1,5 @@
 ---
-sourceDigest: "8cfcf1d9b5eee8d15a9fece7edc5b72517756d6828c1e8dedb218fe5b0bbd0f8"
+sourceDigest: "384d5a856fa8961d08e5a1828dcc1555ec05713849a4dd9de70a2d0ad910d8cf"
 title: "What I learned from the book Designing Data-Intensive Applications?"
 description: "Dr Milan Milanovic's comprehensive review of Designing Data-Intensive Applications and 46 reader comments on storage, replication, and consistency."
 ---
@@ -34,7 +34,7 @@ So, let’s dive in.
 
 ---
 
-**[Sponsor this newsletter
+**[Sponsor this newsletter](https://newsletter.techworld-with-milan.com/p/sponsorship-of-tech-world-with-milan)**
 
 ## 1. Introduction
 
@@ -50,15 +50,15 @@ As I read, I often found myself nodding along and saying, *“Ah, that’s why t
 
 By the end, I not only had refreshed my knowledge of things I use daily (like **SQL vs. NoSQL databases** or **Apache Kafka**), but also gained a more principled way of thinking about distributed systems.
 
-[![Designing Data-Intensive Applications book cover
+[![Designing Data-Intensive Applications book cover](https://substackcdn.com/image/fetch/$s_!9d25!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb4e86145-fe31-4864-92ac-de925c992903_2836x2993.jpeg)](https://amzn.to/3ZX4uMv)
 
 [Designing Data-Intensive Applications](https://amzn.to/3ZX4uMv) by [Martin Kleppmann](https://martin.kleppmann.com/)
 
-## 2. **The things I liked about the book
+## 2. The things I liked about the book
 
 Each of these subsections highlights what resonated most with me.
 
-### **Distributed systems foundations are explained in detail
+### Distributed systems foundations are explained in detail
 
 One thing I appreciated immediately was that the book **starts with fundamentals**. It defines three critical concerns for any system: **reliability**, **scalability**, and **maintainability**.
 
@@ -66,7 +66,7 @@ One thing I appreciated immediately was that the book **starts with fundamentals
 2. **Scalability** is a system's ability to handle increased load efficiently and effectively.
 3. **Maintainability** refers to the system's ease of *management* and evolution by engineers over time. All of these are designed from the start.
 
-[![Distributed Systems Concerns
+[![Distributed Systems Concerns](https://substackcdn.com/image/fetch/$s_!WfMt!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbc784e06-84e5-446b-b583-f6b3c3ad9f76_1417x852.png)](https://substackcdn.com/image/fetch/$s_!WfMt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbc784e06-84e5-446b-b583-f6b3c3ad9f76_1417x852.png)
 
 Distributed Systems Concerns
 
@@ -82,7 +82,7 @@ I also appreciated the section on **performance metrics**. While average latency
 
 For instance, if the 99th percentile latency is 2 seconds, that means that 1 out of every 100 users will have had to wait at least 2 seconds to access the service, even if the average latency was low. This focus on distribution rather than just the “average” case, and the tool of **rolling percentiles** we use to monitor performance, made me question how we discuss performance.
 
-[![Response times for a sample of 100 requests
+[![Response times for a sample of 100 requests](https://substackcdn.com/image/fetch/$s_!0Gy1!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F97ff63b7-80d7-4a37-91ab-11de8131024d_1426x993.png)](https://substackcdn.com/image/fetch/$s_!0Gy1!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F97ff63b7-80d7-4a37-91ab-11de8131024d_1426x993.png)
 
 Response times for a sample of 100 requests to a service (approx., based on the book Figure 1-4)
 
@@ -108,7 +108,7 @@ Document databases offer **schema flexibility and efficiently load entire record
 
 An example of one MongoDB document
 
-[![Example MongoDB document
+[![Example MongoDB document](https://substackcdn.com/image/fetch/$s_!cFra!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faa26e50b-3e15-42fc-b1cd-0810b6764e25_2793x1092.png)](https://substackcdn.com/image/fetch/$s_!cFra!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faa26e50b-3e15-42fc-b1cd-0810b6764e25_2793x1092.png)
 
 Example [MongoDB document](https://www.mongodb.com/): a blog post with nested author and comments fields.
 
@@ -124,13 +124,13 @@ This means that if you need ACID transactions with lots of complex joins, **rela
 
 Here is the comparison table
 
-[![Database model comparison
+[![Database model comparison](https://substackcdn.com/image/fetch/$s_!iQia!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6fe372a9-c9b4-4d1c-834a-0e37ca8e81b3_1407x989.png)](https://substackcdn.com/image/fetch/$s_!iQia!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6fe372a9-c9b4-4d1c-834a-0e37ca8e81b3_1407x989.png)
 
 It was helpful to hear the pros and cons in one presentation, with examples. (Incidentally, it is interesting to note in this text how current technologies are blurring: SQL databases support JSON columns, while NoSQL databases support SQL queries.)
 
 The image below shows **the current types of databases**:
 
-[![Current types of databases
+[![Current types of databases](https://substackcdn.com/image/fetch/$s_!Qiui!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F39f46b3b-d18c-4daf-9900-4ad729ccf037_1014x928.png)](https://substackcdn.com/image/fetch/$s_!Qiui!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F39f46b3b-d18c-4daf-9900-4ad729ccf037_1014x928.png)
 
 Types of Databases
 
@@ -158,7 +158,7 @@ The book notes a simple rule of thumb: *“B-trees enable faster reads, whereas 
 
 The image below illustrates the differences between B-Trees and LSM-Trees, along with the database engines that utilize them.
 
-[![B-Tree versus LSM-Tree
+[![B-Tree versus LSM-Tree](https://substackcdn.com/image/fetch/$s_!PCBo!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F523aaf9f-2d01-480b-b1a5-dc94bc932e10_1520x1543.png)](https://substackcdn.com/image/fetch/$s_!PCBo!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F523aaf9f-2d01-480b-b1a5-dc94bc932e10_1520x1543.png)
 
 **B-Tree vs. LSM-Tree**: B-trees (used in MySQL, PostgreSQL, etc.) favor quick reads with in-place updates, while LSM-trees (used in Cassandra, RocksDB, etc.) favor fast sequential writes and background compaction
 
@@ -170,7 +170,7 @@ This design achieves excellent write performance on commodity hardware, as Cassa
 
 ➡️ **What are Bloom filters?** *A Bloom filter is a compact, probabilistic data structure that allows fast checking if an element is in a set. Because it stores only bits, it needs far less memory than a full set and provides constant-time lookups. Yet it can occasionally produce false positives.*
 
-[![Bloom filter
+[![Bloom filter](https://substackcdn.com/image/fetch/$s_!Zf9t!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff5a21979-696d-4b04-ac64-041c98a96a00_874x583.png)](https://substackcdn.com/image/fetch/$s_!Zf9t!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff5a21979-696d-4b04-ac64-041c98a96a00_874x583.png)
 
 Bloom filters
 
@@ -202,7 +202,7 @@ Why is this in a book about data-intensive apps? Because **data outlives code**.
 
 The table below compares JSON, XML, and Binary formats.
 
-[![JSON versus XML versus Binary formats
+[![JSON versus XML versus Binary formats](https://substackcdn.com/image/fetch/$s_!F6tb!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8e62db59-847a-4096-8f06-bb1571c462b5_3133x1968.png)](https://substackcdn.com/image/fetch/$s_!F6tb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8e62db59-847a-4096-8f06-bb1571c462b5_3133x1968.png)
 
 JSON vs XML vs Binary formats
 
@@ -222,7 +222,7 @@ I liked how the book described the **trade-off between synchronous replication a
 
 It was a good refresher about why we sometimes see lag in replication and stale reads for followers.
 
-[![Leader-based replication
+[![Leader-based replication](https://substackcdn.com/image/fetch/$s_!fiKB!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2b411645-fc7f-4c7c-9195-7bbfd2b5ddc3_1680x744.png)](https://substackcdn.com/image/fetch/$s_!fiKB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2b411645-fc7f-4c7c-9195-7bbfd2b5ddc3_1680x744.png)
 
 Leader-based replication (Credits: Author)
 
@@ -236,7 +236,7 @@ Towards the end of Chapter 5, the author also discusses leaderless replication. 
 
 The book describes how **quorum reads/writes** work: e.g., with *N* replicas, you might require any *W* of them to acknowledge a write and *R* of them to respond to a read, such that *W + R > N* ensures at least one up-to-date copy is read. This yields ***eventual consistency***, a concept that the book explains in great detail.
 
-[![A quorum write
+[![A quorum write](https://substackcdn.com/image/fetch/$s_!rEWt!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faabae476-49cd-40a3-a946-e48169e255f4_640x382.png)](https://substackcdn.com/image/fetch/$s_!rEWt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faabae476-49cd-40a3-a946-e48169e255f4_640x382.png)
 
 A quorum write (Credits: Author)
 
@@ -256,7 +256,7 @@ The book covers **partitioning** data across nodes to handle large data sets. It
 
 The image below shows the difference between Range and Hash partitioning.
 
-[![Range versus Hash partitioning
+[![Range versus Hash partitioning](https://substackcdn.com/image/fetch/$s_!ULpP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd2ff93f3-8a46-4965-b090-74c8403817bb_1575x1526.png)](https://substackcdn.com/image/fetch/$s_!ULpP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd2ff93f3-8a46-4965-b090-74c8403817bb_1575x1526.png)
 
 Range vs Hash partitioning
 
@@ -281,7 +281,7 @@ Transactions are usually explained in terms of database **ACID properties**:
 
 Almost all storage engines support **single-object atomicity and isolation**, usually using write-ahead logging and locking. The real complexity lies in **multi-object transactions**, particularly across partitions, which is why many distributed databases avoid them.
 
-[![ACID transactions
+[![ACID transactions](https://substackcdn.com/image/fetch/$s_!73Da!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcd0889e2-d170-496b-b0d1-39725974e662_1026x1328.png)](https://substackcdn.com/image/fetch/$s_!73Da!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcd0889e2-d170-496b-b0d1-39725974e662_1026x1328.png)
 
 ACID transactions
 
@@ -294,7 +294,7 @@ Common **race conditions** Kleppmann points out include the
 
 * **Lost Updates**. When concurrent transactions overwrite each other's updates. Solutions range from atomic increment operations to explicit locks (`SELECT ... FOR UPDATE`), or optimistic concurrency controls, such as compare-and-set.
 
-  [![Race condition between two clients implementing a counter
+  [![Race condition between two clients implementing a counter](https://substackcdn.com/image/fetch/$s_!UDyQ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3983155f-b2b3-4d84-8211-22d991676a1d_1670x552.png)](https://substackcdn.com/image/fetch/$s_!UDyQ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3983155f-b2b3-4d84-8211-22d991676a1d_1670x552.png)
 
   A race condition between two clients concurrently implementing a counter (Credits: Author)
 
@@ -308,13 +308,13 @@ There are various ways to achieve serializable isolation:
 * **Two-Phase Locking (2PL)**. Relies heavily on shared and exclusive locks to ensure transaction integrity. This protocol is quite robust, but it can cause performance bottlenecks because of lock contention and deadlocks.
 * **Serializable Snapshot Isolation (SSI)**. This is another quite new optimistic method of concurrency control. SSI doesn’t block immediately; it checks for conflicts only when transactions commit. So there are fewer unnecessary aborts. This was proposed in [Michael Cahill’s PhD](https://dl.acm.org/doi/10.1145/1620585.1620587) thesis in 2008.
 
-[![Serializable Snapshot Isolation
+[![Serializable Snapshot Isolation](https://substackcdn.com/image/fetch/$s_!B9ng!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2bf95cfb-d956-4595-bf19-4e4cbf4d68f9_1706x1130.png)](https://substackcdn.com/image/fetch/$s_!B9ng!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2bf95cfb-d956-4595-bf19-4e4cbf4d68f9_1706x1130.png)
 
 Seriazible Snapshot Isolation (Credits: Author)
 
 The image below shows consistency models and isolation levels.
 
-[![Consistency models and isolation levels
+[![Consistency models and isolation levels](https://substackcdn.com/image/fetch/$s_!HCM3!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F08551a60-04ae-45c4-bf96-5d2923178993_1757x1421.png)](https://substackcdn.com/image/fetch/$s_!HCM3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F08551a60-04ae-45c4-bf96-5d2923178993_1757x1421.png)
 
 Isolation levels (Read more **[here](https://sergeiturukin.com/2017/06/29/eventual-consistency.html)** and **[here](https://jepsen.io/consistency/models)**)
 
@@ -322,7 +322,7 @@ Chapter 9 explains that **linearizability** (usually called “strong consistenc
 
 However, achieving linearizable reads across distributed replicas incurs a performance and availability cost (**[the CAP theorem](https://en.wikipedia.org/wiki/CAP_theorem)**: you trade availability under partitioning for linearizability). The book uses CAP to explain why systems like Dynamo prioritize availability and partition tolerance over consistency, whereas systems like ZooKeeper prioritize consistency over availability.
 
-[![The CAP Theorem
+[![The CAP Theorem](https://substackcdn.com/image/fetch/$s_!aLCj!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e86cab9-9a33-46fe-a78c-6a1eb0688c8d_1280x720.png)](https://substackcdn.com/image/fetch/$s_!aLCj!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e86cab9-9a33-46fe-a78c-6a1eb0688c8d_1280x720.png)
 
 The CAP Theorem
 
@@ -340,7 +340,7 @@ The treatment of **consensus algorithms** (such as [Raft](https://raft.github.io
 
 By the end, I had a better intuitive sense of how leaders are elected and why distributed systems require consensus for tasks like atomic commits.
 
-#### **Troubles with Distributed Systems
+#### Troubles with Distributed Systems
 
 One of the chapters I found especially valuable addresses common problems in distributed systems. We know that distributed systems promise scalability, reliability, and high availability; however, anyone who has built one also knows they have many challenges.
 
@@ -358,7 +358,7 @@ Here are the key insights and lessons from this chapter:
   If precise synchronization is crucial (e.g., ordering transactions globally), tools like **[Google's TrueTime API](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf)**, used in **[Spanner](https://cloud.google.com/spanner)**, become critical; however, they're also costly and complex. Therefore, it is essential not to blindly trust timestamps across nodes; if your logic relies on precise timing, you're likely to encounter trouble.
 * **Leader election**. Many distributed systems rely on electing a "leader" node to coordinate operations. But there is a challenge. Due to network partitions or delayed messages, multiple nodes may simultaneously think they’re the leader, a dreaded situation known as "**split-brain**." The book recommends using **fencing tokens** to mitigate this. This is addressed in the book through the adoption of fencing token techniques, in which each time the leader is elected, a new token is shared with Konsensus nodes, rendering old leaders increasingly useless.
 
-  [![Check-write problem solved by fencing tokens
+  [![Check-write problem solved by fencing tokens](https://substackcdn.com/image/fetch/$s_!qeab!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6a904b9f-1b70-4a22-adf9-33a354c90660_640x254.png)](https://substackcdn.com/image/fetch/$s_!qeab!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6a904b9f-1b70-4a22-adf9-33a354c90660_640x254.png)
 
   Check-write problem that fencing tokens solve (Credits: Author)
 
@@ -398,7 +398,7 @@ Kleppmann discusses the batch and stream models very effectively, stating that, 
 
 What I loved is how the book ties stream processing to the earlier concepts. For instance, the log abstraction reappears: **a database’s change log can be viewed as a stream of events**. This is the idea behind **Change Data Capture (CDC)**, where changes in a database are captured and streamed to other systems for processing.
 
-[![Change Data Capture process
+[![Change Data Capture process](https://substackcdn.com/image/fetch/$s_!jtP8!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5a2334d6-5941-4caf-b2ed-0ed09489e9d8_640x292.png)](https://substackcdn.com/image/fetch/$s_!jtP8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5a2334d6-5941-4caf-b2ed-0ed09489e9d8_640x292.png)
 
 Change Data Capture process (Credits: Author)
 
@@ -408,7 +408,7 @@ Similarly, the book describes **[Event Sourcing](https://martinfowler.com/eaaDev
 
 The image below shows an example of the Event Sourcing pattern.
 
-[![Event Sourcing pattern
+[![Event Sourcing pattern](https://substackcdn.com/image/fetch/$s_!5qO-!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa8e03f37-8c99-4b92-b67c-eeb024a23740_2145x1789.png)](https://substackcdn.com/image/fetch/$s_!5qO-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa8e03f37-8c99-4b92-b67c-eeb024a23740_2145x1789.png)
 
 Event Sourcing
 
@@ -424,15 +424,15 @@ It also provides details on the supporting tools, such as **message brokers** 
 
 </blockquote>
 
-[![Designing Data-Intensive Applications Book Map
+[![Designing Data-Intensive Applications Book Map](https://substackcdn.com/image/fetch/$s_!gaEy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5b33167-d4c9-4c43-b589-2014d1e4ffcd_6619x3678.png)](https://substackcdn.com/image/fetch/$s_!gaEy!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5b33167-d4c9-4c43-b589-2014d1e4ffcd_6619x3678.png)
 
 Designing Data-Intensive Applications Book Map
 
-## **3. The things I didn’t like
+## 3. The things I didn’t like
 
 There are no flawless books. Though I highly recommend DDIA, I have a few concerns regarding its **limitations and shortcomings**:
 
-### **Outdated examples
+### Outdated examples
 
 The first edition of this book was published in 2017, but since then, technology has advanced further. For instance, there’s mention of Apache Kafka, which is today one of the central building blocks of many of the data systems described in this book. Examples from the book are up to 2016, which is almost a decade old for our field.
 
@@ -442,7 +442,7 @@ Event mesh architectures and advanced CQRS implementations have become mainstrea
 
 Still, the book itself does not include discussions of topics such as Kubernetes or the latest NewSQL or Vector databases, etc. It occasionally made me wonder, *“What about tool X that came out after 2019?”*
 
-### **A lot of theory, less hands-on
+### A lot of theory, less hands-on
 
 Depending on your learning style, this can be a pro or con. The book leans toward **conceptual explanations** over step-by-step tutorials or code. You won’t find ready-to-run examples or guidance on tuning a specific database.
 
@@ -450,11 +450,11 @@ For instance, it explains how a log-structured storage works in principle, but n
 
 **Chapter 9 (on consistency and consensus) is especially overloaded,** representing the book's most significant weakness, as it attempts to cover an entire semester of distributed systems content in a single chapter.
 
-[![Chapter 9 of DDIA
+[![Chapter 9 of DDIA](https://substackcdn.com/image/fetch/$s_!VKGL!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6910a812-5e3a-47f0-b581-66898cbdd0e5_556x344.png)](https://substackcdn.com/image/fetch/$s_!VKGL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6910a812-5e3a-47f0-b581-66898cbdd0e5_556x344.png)
 
 Chapter 9 (DDIA book)
 
-### **Breadth over depth
+### Breadth over depth
 
 The book is ambitiously broad, covering everything from low-level storage engines to high-level distributed algorithms. Sometimes I wondered **whether the author wanted to write about distributed systems or database engines**, since those are systems at entirely different levels of abstraction.
 
@@ -462,7 +462,7 @@ Also, some topics don’t delve too deeply. Each chapter could probably be a boo
 
 I sometimes expected more details on challenging issues (such as exactly-once stream processing mechanisms or deeper performance case studies) or on events that point to simple implementations. The flip side is that the book stays focused and doesn’t get bogged down; however, readers expecting a deep dive into any single area might need to supplement with other resources.
 
-### **Density
+### Density
 
 This wasn’t a big issue for me, but I’ll note that DDIA is **long (500+ pages)** and dense with information. It’s not light bedtime reading for sure. The writing is clear, but it’s a lot to absorb - I had to read it in chunks and found myself re-reading some sections to understand it correctly (and take notes).
 
@@ -474,7 +474,7 @@ In short, it’s a **comprehensive reference**, but not exactly a page-turner. B
 
 Despite these points, none of them are deal-breakers. The “outdated” aspects primarily concern examples (the principles remain solid). And the theoretical nature of the book is by design - it’s actually what makes it stay relevant years later.
 
-[![Part of my bookshelf
+[![Part of my bookshelf](https://substackcdn.com/image/fetch/$s_!53Bj!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F815ad30c-03b8-4e74-9014-e6d06969a5c6_4032x2631.jpeg)](https://substackcdn.com/image/fetch/$s_!53Bj!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F815ad30c-03b8-4e74-9014-e6d06969a5c6_4032x2631.jpeg)
 
 Part of my bookshelf
 
@@ -488,7 +488,7 @@ The operational issues related to the system’s deployment are selectively addr
 
 Furthermore, there is additional information on backup, restore, RPO/RTO that I did not consider for the whole system.
 
-## **4. Recommendation
+## 4. Recommendation
 
 To summarize this book, I offer the following recommendation.
 
@@ -514,7 +514,7 @@ In summary, DDIA is **not a lightweight overview**; it’s for those who want to
 
 Here is a visual overview of **[my notes from the book](https://milan-milanovic.notion.site/Designing-Data-Intensive-Applications-Notes-by-Dr-Milan-Milanovic-1ac22f7b9a5f80eda8a0ebff46919989)**.
 
-[![Notes from the book
+[![Notes from the book](https://substackcdn.com/image/fetch/$s_!GKmH!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F49052127-c868-4522-b120-f8a81995065b_1241x950.png)](https://substackcdn.com/image/fetch/$s_!GKmH!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F49052127-c868-4522-b120-f8a81995065b_1241x950.png)
 
 [Notes](https://milan-milanovic.notion.site/Designing-Data-Intensive-Applications-Notes-by-Dr-Milan-Milanovic-1ac22f7b9a5f80eda8a0ebff46919989) from the book “[Designing Data-Intensive Applications](https://amzn.to/3ZX4uMv)” by [Martin Klepmann](https://martin.kleppmann.com/)
 
@@ -586,7 +586,7 @@ Here are some key learnings that I noted from the book:
 
 </aside>
 
-[![Key takeaways from the book
+[![Key takeaways from the book](https://substackcdn.com/image/fetch/$s_!QJ_o!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F242c47ea-6481-4ff9-a3e2-59c02fb2a623_1414x2000.png)](https://substackcdn.com/image/fetch/$s_!QJ_o!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F242c47ea-6481-4ff9-a3e2-59c02fb2a623_1414x2000.png)
 
 Key takeaways from the book
 
@@ -607,7 +607,7 @@ Further references can be found on:
 
 ---
 
-## **More ways I can help you
+## More ways I can help you
 
 * [📚](https://www.patreon.com/techworld_with_milan/shop/ultimate-net-bundle-for-2025-1519389?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_creator&utm_content=join_link) **[The Ultimate .NET Bundle 2025](https://www.patreon.com/techworld_with_milan/shop/ultimate-net-bundle-for-2025-1519389?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_creator&utm_content=join_link)** 🆕. 500+ pages distilled from 30 real projects show you how to own modern C#, ASP.NET Core, patterns, and the whole .NET ecosystem. You also get 200+ interview Q&As, a C# cheat sheet, and bonus guides on middleware and best practices to improve your career and land new .NET roles. **[Join 1,000+ engineers](https://www.patreon.com/techworld_with_milan/shop/ultimate-net-bundle-for-2025-1519389?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_creator&utm_content=join_link)**.
 * [📦](https://www.patreon.com/techworld_with_milan/shop/premium-resume-package-1721454?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_creator&utm_content=join_link) **[Premium Resume Package](https://www.patreon.com/techworld_with_milan/shop/premium-resume-package-1721454?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_creator&utm_content=join_link) 🆕**. Built from over 300 interviews, this system enables you to craft a clear, job-ready resume quickly and efficiently. You get ATS-friendly templates (summary, project-based, and more), a cover letter, AI prompts, and bonus guides on writing resumes and prepping LinkedIn. **[Join 500+ people](https://www.patreon.com/techworld_with_milan/shop/premium-resume-package-1721454?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=productshare_creator&utm_content=join_link)**.
@@ -622,7 +622,7 @@ Thanks for reading Tech World With Milan Newsletter! Subscribe for free to recei
 
 ---
 
-## Comments (46 comments, sorted by top, indented by reply thread)｜Comments (46, sorted by popularity; indentation shows reply levels)
+## Comments (46)
 
 <ul class="bilingual-comments">
 
@@ -657,6 +657,14 @@ Even though I read this book during my first year in the industry.. I really lea
 add link to jay kraps small book - = i heart logs =
 and follow up by by Mr Kleppmann, same topic
 both great books too..
+
+</li>
+
+<li>
+
+**Prosper Nwobu** · 2026-10-28 · 👍 1
+
+Very interesting book
 
 </li>
 
@@ -728,7 +736,7 @@ Nice work. I am half way reading this through book. This is excellent summary of
 
 <li>
 
-**Nits** · 2025-09-07 (edited) · 👍 1
+**Nits** · 2025-09-07 · 👍 1
 
 Amazon DynamoDB is not leaderless replication its, single leader replication.
 Dynamo (original research): True leaderless replication—any node can accept writes, quorum for consistency.
@@ -747,15 +755,15 @@ Sources:
 The table below compares JSON, XML, and Binary formats.
 the comparison are wrong, you are saying json is not readable while binary are ... please fix it
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
-**Dr Milan Milanović** (Author) · 2025-09-07 · 👍 1
+**Dr Milan Milanović** (author) · 2025-09-07 · 👍 1
 
 Fixed, thanks!
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -764,15 +772,15 @@ Fixed, thanks!
 it still same at least for me
 https://substackcdn.com/image/fetch/$s_!XDu9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F999011bd-c0c5-438f-9444-43c21866f602_2890x1968.png
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
-**Dr Milan Milanović** (Author) · 2025-09-07 · 👍 1
+**Dr Milan Milanović** (author) · 2025-09-07 · 👍 1
 
 It's eventual consistency :)
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -780,13 +788,13 @@ It's eventual consistency :)
 
 Btw, i loved the article, it nicely summarize the entire book with your experience.
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
-**Dr Milan Milanović** (Author) · 2025-09-07 · 👍 0
+**Dr Milan Milanović** (author) · 2025-09-07 · 👍 0
 
-Thank you!
+Thank you
 
 </li>
 
@@ -822,7 +830,7 @@ Indeed.
 
 **sunanda panda** · 2025-09-04 · 👍 1
 
-Great article.
+Great article
 
 </li>
 
@@ -853,7 +861,7 @@ Great article. Thank you!
 
 <li>
 
-**Hodman | How To Build With AI** · 2025-07-20 · 👍 1
+**Hodman | AI for ADHD** · 2025-07-20 · 👍 1
 
 This was great. Thank you!
 How do you apply DDIA’s trade-off mindset to newer tech like serverless DBs or edge replicas? The book’s principles feel timeless, but I’d kill for a follow-up on modern implementations.
@@ -873,15 +881,7 @@ That said, I believe a practical section is always valuable for developers of al
 
 **Viviana Andrea Zuluaga Bolaños** · 2025-07-18 · 👍 1
 
-Thank you
-
-</li>
-
-<li>
-
-**Ajay Kumar Sharma** · 2025-07-11 · 👍 1
-
-Top book!
+Thank you!
 
 </li>
 
@@ -899,7 +899,7 @@ A true autobio
 
 **Mahesh** · 2025-07-06 · 👍 1
 
-Great article
+Great article.
 
 </li>
 
@@ -920,11 +920,11 @@ Thanks for the detailed review.
 It's moviational.
 Curious: Which tool do you use to take notes?
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
-**Dr Milan Milanović** (Author) · 2025-06-29 · 👍 0
+**Dr Milan Milanović** (author) · 2025-06-29 · 👍 0
 
 Thanks! I used Notion (check the references section)
 
@@ -973,11 +973,11 @@ Very, very helpful!
 
 Great stuff
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
-**Dr Milan Milanović** (Author) · 2025-06-19 · 👍 1
+**Dr Milan Milanović** (author) · 2025-06-19 · 👍 1
 
 Thanks!
 
@@ -993,11 +993,11 @@ Thanks!
 
 Wooooooo good stuff!
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
-**Dr Milan Milanović** (Author) · 2025-06-19 · 👍 0
+**Dr Milan Milanović** (author) · 2025-06-19 · 👍 0
 
 Thanks!
 

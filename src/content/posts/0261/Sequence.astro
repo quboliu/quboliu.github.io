@@ -12,8 +12,18 @@ const inference = mode === "inference";
         inference
           ? "How many r's in the word 'strawberry'?"
           : "What is your perfect Sunday?"
-      }</code>
+      }</code
+    >
   </div>
+  {
+    inference && (
+      <small class="input-tokens">
+        5299 (How) · 1991 (␣many) · 428 (␣r) · 885 ('s) · 306 (␣in) · 290 (␣the)
+        · 2195 (␣word) · 461 (␣') · 302 (st) · 1618 (raw) · 19772 (berry) ·
+        127222 ('?)
+      </small>
+    )
+  }
   <button type="button"
     >{
       inference
@@ -36,6 +46,16 @@ const inference = mode === "inference";
           : "缓存为空。"
     }</output
   >
+  {
+    !inference && (
+      <details open>
+        <>
+          <summary>{en ? "Cache" : "缓存"}</summary>
+          <ol />
+        </>
+      </details>
+    )
+  }
 </prompt-sequence>
 
 <style>
@@ -44,6 +64,10 @@ const inference = mode === "inference";
     padding: 1em;
     margin-block: 1.4em;
     border-block: 1px solid var(--border);
+  }
+  .input-tokens {
+    display: block;
+    margin-bottom: 0.65em;
   }
   .prompt {
     margin-bottom: 0.7em;
@@ -85,7 +109,7 @@ const inference = mode === "inference";
           [" something", 3543],
           [" id", 1211],
           ["k", 74],
-          ["<END>", 199999],
+          ["<end>", 199999],
         ] as const;
         button.addEventListener("click", () => {
           window.clearInterval(this.timer);
@@ -104,26 +128,53 @@ const inference = mode === "inference";
         });
       } else {
         const requests = [
-          ["What", " is", " your", " perfect", " Sunday", "?"],
-          ["What", " is", " the", ' "', "red", " ring", " of", " death", '?"'],
-          ["What", " is", " your", " perfect", " Sunday", "?"],
+          {
+            prompt: "What is your perfect Sunday?",
+            answers: [
+              "Now, my perfect Sunday is a lovely long lie in...",
+              "2 for 1 tokens at All AI Can Eat.",
+              "A walk in the park followed by some reading and relaxation.",
+              "Brunch with friends and family.",
+            ],
+          },
+          {
+            prompt: 'What is the "red ring of death?"',
+            answers: [
+              "A sign that you should have bought a PlayStation.",
+              "A sign that your Xbox may be broken.",
+              "A sign that spicy food might not be your thing.",
+            ],
+          },
+          {
+            prompt: "What is better, emacs or vim?",
+            answers: [
+              "Vim.",
+              "Definitely vim, no question.",
+              "I'm not getting drawn into this (but it's vim.)",
+              "Hey look, a squirrel! *runs away* (still vim tho)",
+            ],
+          },
         ];
-        const cache: string[][] = [];
+        const cache = new Set<string>();
         const prompt = this.querySelector(".prompt code")!;
-        let i = 0;
+        const cacheList = this.querySelector<HTMLOListElement>("ol")!;
+        let step = 0;
         button.addEventListener("click", () => {
-          if (i === requests.length) {
-            i = 0;
-            cache.length = 0;
-          }
-          const current = requests[i++];
+          if (step % 5 === 0) cache.clear();
+          const request = requests[step % requests.length];
+          const current = request.prompt;
+          const answer =
+            request.answers[
+              Math.floor(step / requests.length) % request.answers.length
+            ];
+          step++;
           let shared = 0;
           for (const saved of cache) {
             let n = 0;
             while (n < current.length && current[n] === saved[n]) n++;
             shared = Math.max(shared, n);
           }
-          prompt.textContent = current.join("");
+          prompt.textContent = current;
           output.replaceChildren();
           const status =
             shared === 0
@@ -139,9 +190,17 @@ const inference = mode === "inference";
                   : "部分命中";
           output.append(status + " · ");
           const reuse = document.createElement("mark");
-          reuse.textContent = current.slice(0, shared).join("");
-          output.append(reuse, current.slice(shared).join(""));
-          cache.push(current);
+          reuse.textContent = current.slice(0, shared);
+          output.append(reuse, current.slice(shared));
+          output.append(document.createElement("br"), answer);
+          cache.add(current);
+          cacheList.replaceChildren(
+            ...Array.from(cache, entry => {
+              const item = document.createElement("li");
+              item.textContent = entry;
+              return item;
+            })
+          );
         });
       }
     }

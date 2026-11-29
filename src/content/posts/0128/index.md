@@ -2,7 +2,7 @@
 lang: "zh-CN"
 pubDatetime: 2026-09-06T12:52:40+08:00
 timezone: "Asia/Shanghai"
-title: "AI Agents Are Also Distributed Systems｜AI Agent 也是分布式系统（完整逐字稿，中英对照）"
+title: "AI Agents Are Just Distributed Systems Now｜如今，AI Agent 就是分布式系统（完整逐字稿，中英对照）"
 contentType: "docs-translation"
 area: "ai-and-agents"
 featured: false
@@ -24,7 +24,7 @@ modDatetime: 2026-11-25T14:16:00+08:00
 
 - **演讲**：Salman Munaf，*AI Agents Are Just Distributed Systems Now*
 - **活动**：AI Engineer World's Fair 2026（2026-07-02；YouTube 发布于 2026-08-29）
-- **原视频**：[YouTube](https://www.youtube.com/watch?v=hD9-V56FNRI)
+- **原视频**：[YouTube](https://www.youtube.com/watch?v=hD9-V56FNRI) · [主办方逐字稿](https://www.ai.engineer/talks/hD9-V56FNRI-ai-agents-are-just-distributed-systems-now)
 
 </aside>
 
@@ -676,7 +676,7 @@ However, it is important to give scoped credentials to it. There should be separ
 
 <div lang="en">
 
-Moreover, a human approval shouldn't be tied to a blanket approval. It should be tied to, uh, action, timestamp, actor, and expiration. So for instance, if a user has given an approval to approve a $30 refund, it shouldn't turn into a subsequent approval for $300 refund. It is important that whenever an approval is given, it should be tied to the particular parameters that it was asked for.
+Moreover, a human approval shouldn't be tied to a blanket approval. It should be tied to, uh, action, timestamp, actor, and expiration. So for instance, if a user has given an approval to approve a \$30 refund, it shouldn't turn into a subsequent approval for \$300 refund. It is important that whenever an approval is given, it should be tied to the particular parameters that it was asked for.
 
 </div>
 

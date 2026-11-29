@@ -2811,7 +2811,7 @@ Thanks for reading Tech World With Milan Newsletter! Subscribe for free to recei
 
 <span id="评论区中文翻译与上方顺序对应chinese-translations-of-the-comments"></span>
 
-## 评论区（共 46 条，按热度排序，缩进表示回复层级）｜Comments (46, sorted by popularity; indentation shows reply levels)
+## Comments (46)｜评论区（46 条）
 
 <ul class="bilingual-comments">
 
@@ -2906,6 +2906,30 @@ both great books too..
 **alx west** · 2025-06-19 · 👍 2
 
 加上 Jay Kreps 那本小书《I Heart Logs》的链接，再推荐 Mr Kleppmann 关于同一主题的后续作品；这两本书也都很棒。
+
+</div>
+
+</div>
+
+</li>
+
+<li>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Prosper Nwobu** · 2026-10-28 · 👍 1
+
+Very interesting book
+
+</div>
+
+<div lang="zh-CN">
+
+**Prosper Nwobu** · 2026-10-28 · 👍 1
+
+这本书很有意思。
 
 </div>
 
@@ -3113,7 +3137,7 @@ Nice work. I am half way reading this through book. This is excellent summary of
 
 <div lang="en">
 
-**Nits** · 2025-09-07（已编辑） · 👍 1
+**Nits** · 2025-09-07 · 👍 1
 
 Amazon DynamoDB is not leaderless replication its, single leader replication.
 Dynamo (original research): True leaderless replication—any node can accept writes, quorum for consistency.
@@ -3127,7 +3151,7 @@ Sources:
 
 <div lang="zh-CN">
 
-**Nits** · 2025-09-07（已编辑） · 👍 1
+**Nits** · 2025-09-07 · 👍 1
 
 Amazon DynamoDB 并不是无主复制，而是单主复制。
 
@@ -3169,7 +3193,7 @@ the comparison are wrong, you are saying json is not readable while binary are .
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3177,7 +3201,7 @@ the comparison are wrong, you are saying json is not readable while binary are .
 
 <div lang="en">
 
-**Dr Milan Milanović**（作者） · 2025-09-07 · 👍 1
+**Dr Milan Milanović** (author) · 2025-09-07 · 👍 1
 
 Fixed, thanks!
 
@@ -3193,7 +3217,7 @@ Fixed, thanks!
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3220,7 +3244,7 @@ https://substackcdn.com/image/fetch/$s_!XDu9!,f_auto,q_auto:good,fl_progressive:
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3228,7 +3252,7 @@ https://substackcdn.com/image/fetch/$s_!XDu9!,f_auto,q_auto:good,fl_progressive:
 
 <div lang="en">
 
-**Dr Milan Milanović**（作者） · 2025-09-07 · 👍 1
+**Dr Milan Milanović** (author) · 2025-09-07 · 👍 1
 
 It's eventual consistency :)
 
@@ -3244,7 +3268,7 @@ It's eventual consistency :)
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3268,7 +3292,7 @@ Btw, i loved the article, it nicely summarize the entire book with your experien
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3276,9 +3300,9 @@ Btw, i loved the article, it nicely summarize the entire book with your experien
 
 <div lang="en">
 
-**Dr Milan Milanović**（作者） · 2025-09-07 · 👍 0
+**Dr Milan Milanović** (author) · 2025-09-07 · 👍 0
 
-Thank you!
+Thank you
 
 </div>
 
@@ -3286,7 +3310,7 @@ Thank you!
 
 **Dr Milan Milanović**（作者） · 2025-09-07 · 👍 0
 
-谢谢！
+谢谢。
 
 </div>
 
@@ -3346,7 +3370,7 @@ Indeed.
 
 **sunanda panda** · 2025-09-04 · 👍 1
 
-Great article.
+Great article
 
 </div>
 
@@ -3441,7 +3465,7 @@ Great article. Thank you!
 
 <div lang="en">
 
-**Hodman | How To Build With AI** · 2025-07-20 · 👍 1
+**Hodman | AI for ADHD** · 2025-07-20 · 👍 1
 
 This was great. Thank you!
 How do you apply DDIA’s trade-off mindset to newer tech like serverless DBs or edge replicas? The book’s principles feel timeless, but I’d kill for a follow-up on modern implementations.
@@ -3450,7 +3474,7 @@ How do you apply DDIA’s trade-off mindset to newer tech like serverless DBs or
 
 <div lang="zh-CN">
 
-**Hodman | How To Build With AI** · 2025-07-20 · 👍 1
+**Hodman | AI for ADHD** · 2025-07-20 · 👍 1
 
 写得很好，谢谢！
 
@@ -3497,7 +3521,7 @@ That said, I believe a practical section is always valuable for developers of al
 
 **Viviana Andrea Zuluaga Bolaños** · 2025-07-18 · 👍 1
 
-Thank you
+Thank you!
 
 </div>
 
@@ -3505,31 +3529,7 @@ Thank you
 
 **Viviana Andrea Zuluaga Bolaños** · 2025-07-18 · 👍 1
 
-谢谢。
-
-</div>
-
-</div>
-
-</li>
-
-<li>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-**Ajay Kumar Sharma** · 2025-07-11 · 👍 1
-
-Top book!
-
-</div>
-
-<div lang="zh-CN">
-
-**Ajay Kumar Sharma** · 2025-07-11 · 👍 1
-
-顶级好书！
+谢谢！
 
 </div>
 
@@ -3575,7 +3575,7 @@ A true autobio
 
 **Mahesh** · 2025-07-06 · 👍 1
 
-Great article
+Great article.
 
 </div>
 
@@ -3646,7 +3646,7 @@ Curious: Which tool do you use to take notes?
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3654,7 +3654,7 @@ Curious: Which tool do you use to take notes?
 
 <div lang="en">
 
-**Dr Milan Milanović**（作者） · 2025-06-29 · 👍 0
+**Dr Milan Milanović** (author) · 2025-06-29 · 👍 0
 
 Thanks! I used Notion (check the references section)
 
@@ -3797,7 +3797,7 @@ Great stuff
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3805,7 +3805,7 @@ Great stuff
 
 <div lang="en">
 
-**Dr Milan Milanović**（作者） · 2025-06-19 · 👍 1
+**Dr Milan Milanović** (author) · 2025-06-19 · 👍 1
 
 Thanks!
 
@@ -3849,7 +3849,7 @@ Wooooooo good stuff!
 
 </div>
 
-<ul class="comment-replies">
+<ul>
 
 <li>
 
@@ -3857,7 +3857,7 @@ Wooooooo good stuff!
 
 <div lang="en">
 
-**Dr Milan Milanović**（作者） · 2025-06-19 · 👍 0
+**Dr Milan Milanović** (author) · 2025-06-19 · 👍 0
 
 Thanks!
 

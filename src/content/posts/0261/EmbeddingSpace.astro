@@ -1,72 +1,100 @@
 ---
+import tokens from "./figures/tokens.webp?url&no-inline";
+import vectors from "./figures/vectors.webp?url&no-inline";
+import oneDimension from "./figures/one-dimension.webp?url&no-inline";
+import twoDimensions from "./figures/two-dimensions.webp?url&no-inline";
+import orbit from "./figures/three-dimensions.webp?url&no-inline";
+
 type Props = { dimensions?: boolean; englishOnly?: boolean };
-const { dimensions = false, englishOnly: en = false } = Astro.props;
-const labels = dimensions
-  ? ["1D", "2D", "3D"]
-  : en
-    ? ["Tokens", "Embeddings"]
-    : ["Token", "嵌入向量"];
-const caption = dimensions
-  ? en
-    ? "Eight groups projected into one, two, or three dimensions"
-    : "八组点在一维、二维和三维空间中的投影"
-  : en
-    ? "Four token IDs and their example embedding vectors"
-    : "四个 token ID 及其对应的示例嵌入向量";
-const ids = [75, 305, 284, 887];
-const vectors = [
-  [-0.06, 0.13, -0.3],
-  [0.95, -0.49, -0.64],
-  [-0.05, 0.75, 0.65],
-  [0.51, -0.72, 0.98],
-];
+const { dimensions, englishOnly: en } = Astro.props;
+const views = dimensions
+  ? [
+      {
+        label: "1D",
+        image: oneDimension,
+        alt: en
+          ? "Eight groups projected onto one axis"
+          : "八组形状投影在一条轴上",
+      },
+      {
+        label: "2D",
+        image: twoDimensions,
+        alt: en
+          ? "Eight groups projected onto two axes"
+          : "八组形状投影在两条轴上",
+      },
+      {
+        label: "3D",
+        image: orbit,
+        alt: en
+          ? "Eight groups separated in three dimensions"
+          : "八组形状在三维空间中分开",
+      },
+    ]
+  : [
+      {
+        label: en ? "Tokens" : "Token",
+        image: tokens,
+        alt: "75, 305, 284, 887",
+      },
+      {
+        label: en ? "Embeddings" : "嵌入向量",
+        image: vectors,
+        alt: "[4.7, 1.0, 2.7], [1.5, 0.5, 3.9], [5.0, 0.5, 2.7], [0.3, 0.1, 3.7]",
+      },
+    ];
 ---
 
-<embedding-space data-dimensions={dimensions ? "yes" : "no"}>
-  <div class="controls" role="group" aria-label={caption}>
+<embedding-space>
+  <div class="controls" role="group" aria-label={en ? "View" : "视图"}>
     {
-      labels.map((label, i) => (
-        <button type="button" data-view={i} aria-pressed={i === 0}>
-          {label}
+      views.map((view, i) => (
+        <button
+          type="button"
+          data-image={view.image}
+          data-alt={view.alt}
+          data-orbit={dimensions && i === 2 ? "true" : undefined}
+          aria-pressed={i === 0}
+        >
+          {view.label}
         </button>
       ))
     }
   </div>
-  {
-    dimensions ? (
-      <svg viewBox="0 0 460 220" tabindex="0" role="img" aria-label={caption}>
-        <path
-          d="M20 110H440M230 12v196"
-          fill="none"
-          stroke="currentColor"
-          opacity=".25"
+  <div class="scene">
+    <img
+      src={views[0].image}
+      alt={views[0].alt}
+      width="638"
+      height="639"
+      loading="lazy"
+    />
+    {
+      dimensions && (
+        <div
+          class="orbit"
+          role="img"
+          tabindex="0"
+          aria-label={views[2].alt}
+          hidden
         />
-        <g data-points />
-      </svg>
-    ) : (
-      <div class="vectors">
-        {ids.map((id, i) => (
-          <div>
-            <code>{id}</code>
-            <span data-vector hidden>
-              {" "}
-              → [{vectors[i].map(n => n.toFixed(2)).join(", ")}]
-            </span>
-          </div>
-        ))}
-      </div>
-    )
-  }
+      )
+    }
+  </div>
   {
     dimensions && (
-      <small>
+      <small hidden>
         {en
-          ? "In 3D, drag or use the arrow keys to rotate."
-          : "在 3D 视图中，可拖动或按左右方向键旋转。"}
+          ? "Drag horizontally or use the arrow keys to rotate."
+          : "左右拖动或按左右方向键旋转。"}{" "}
+        <a href="https://ngrok.com/blog/prompt-caching#embedding">
+          {en ? "Rotate freely in the original figure" : "在原作中自由旋转"}
+        </a>
       </small>
     )
   }
 </embedding-space>
+
 <style>
   embedding-space {
     display: block;
@@ -76,8 +104,8 @@ const vectors = [
   }
   .controls {
     display: flex;
-    gap: 0.5em;
     justify-content: center;
+    gap: 0.5em;
     margin-bottom: 0.6em;
   }
   button {
@@ -90,105 +118,78 @@ const vectors = [
     border-color: var(--accent);
     color: var(--accent);
   }
-  svg {
+  .scene img,
+  .orbit {
     width: 100%;
-    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0.7rem;
+    margin: 0;
+  }
+  .orbit {
+    background-size: 600% 600%;
+    cursor: grab;
     touch-action: pan-y;
   }
-  .vectors {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em 1em;
-    align-items: center;
-    justify-content: center;
-    font-family: monospace;
+  .orbit:active {
+    cursor: grabbing;
+  }
+  [hidden] {
+    display: none;
   }
 </style>
+
 <script>
   class EmbeddingSpace extends HTMLElement {
     connectedCallback() {
       if (this.dataset.ready) return;
       this.dataset.ready = "true";
-      const buttons = [
-        ...this.querySelectorAll<HTMLButtonElement>("[data-view]"),
-      ];
-      const svg = this.querySelector("svg");
-      const points = this.querySelector("[data-points]");
-      const colors = [
-        "#147f73",
-        "#c76426",
-        "#397bb5",
-        "#985ca5",
-        "#82852a",
-        "#bc4971",
-        "#826747",
-        "#535fbe",
-      ];
-      let view = 0,
-        angle = 0.36;
-      // The clusters overlap on the x axis. Additional coordinates separate them.
-      const draw = () => {
-        buttons.forEach((b, i) =>
-          b.setAttribute("aria-pressed", String(i === view))
-        );
-        this.querySelectorAll<HTMLElement>("[data-vector]").forEach(v => {
-          v.hidden = view === 0;
-        });
-        if (!points) return;
-        points.replaceChildren();
-        colors.forEach((fill, group) => {
-          for (let i = 0; i < 7; i++) {
-            const x = (group % 2 ? 51 : -51) + Math.sin(i * 1.8 + group) * 20;
-            const y = (group & 2 ? 49 : -49) + Math.cos(i * 2.1 + group) * 16;
-            const z = (group & 4 ? 74 : -74) + Math.sin(i + group) * 12;
-            const projected =
-              view < 2 ? x : x * Math.cos(angle) + z * Math.sin(angle);
-            const point = document.createElementNS(
-              "http://www.w3.org/2000/svg",
-              "circle"
-            );
-            point.setAttribute("cx", String(230 + projected * 1.55));
-            point.setAttribute(
-              "cy",
-              String(
-                110 -
-                  (view === 0
-                    ? 0
-                    : y +
-                      (view === 2
-                        ? (z * Math.cos(angle) - x * Math.sin(angle)) * 0.35
-                        : 0))
-              )
-            );
-            point.setAttribute("r", "4");
-            point.setAttribute("fill", fill);
-            points.append(point);
+      const image = this.querySelector("img")!;
+      const orbit = this.querySelector<HTMLElement>(".orbit");
+      const hint = this.querySelector("small");
+      const buttons = this.querySelectorAll("button");
+      let frame = 0;
+      const rotate = (step: number) => {
+        if (!orbit) return;
+        frame = (frame + step + 36) % 36;
+        orbit.style.backgroundPosition =
+          (frame % 6) * 20 + "% " + Math.floor(frame / 6) * 20 + "%";
+      };
+      for (const button of buttons) {
+        button.addEventListener("click", () => {
+          for (const item of buttons)
+            item.setAttribute("aria-pressed", String(item === button));
+          const inOrbit = button.hasAttribute("data-orbit");
+          image.hidden = inOrbit;
+          if (orbit) orbit.hidden = !inOrbit;
+          if (hint) hint.hidden = !inOrbit;
+          if (inOrbit && orbit) {
+            orbit.style.backgroundImage = `url("${button.dataset.image}")`;
+            rotate(0);
+          } else {
+            image.src = button.dataset.image!;
+            image.alt = button.dataset.alt!;
           }
         });
-      };
-      buttons.forEach((button, i) =>
-        button.addEventListener("click", () => {
-          view = i;
-          draw();
-        })
-      );
-      svg?.addEventListener("pointerdown", e => {
-        if (view === 2) svg.setPointerCapture(e.pointerId);
+      }
+      let anchor = 0;
+      orbit?.addEventListener("pointerdown", e => {
+        anchor = e.clientX;
+        orbit.setPointerCapture(e.pointerId);
       });
-      svg?.addEventListener("pointermove", e => {
-        if (svg.hasPointerCapture(e.pointerId)) {
-          angle += e.movementX * 0.015;
-          draw();
+      orbit?.addEventListener("pointermove", e => {
+        if (!orbit.hasPointerCapture(e.pointerId)) return;
+        const step = Math.trunc((anchor - e.clientX) / 9);
+        if (step) {
+          rotate(step);
+          anchor -= step * 9;
         }
       });
-      svg?.addEventListener("keydown", e => {
-        if (view === 2 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      orbit?.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
           e.preventDefault();
-          angle += e.key === "ArrowRight" ? 0.15 : -0.15;
-          draw();
+          rotate(e.key === "ArrowLeft" ? -1 : 1);
         }
       });
-      draw();
     }
   }
   if (!customElements.get("embedding-space"))
