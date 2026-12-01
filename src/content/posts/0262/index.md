@@ -1,8 +1,8 @@
 ---
 lang: "zh-CN"
 author: "Ashish Pratap Singh"
-pubDatetime: 2026-11-30T22:02:37-05:00
-timezone: "America/New_York"
+pubDatetime: 2026-02-06T13:51:00+08:00
+timezone: "Asia/Shanghai"
 title: "How to Scale a System from 0 to 10 million+ Users｜如何将系统从零扩展到一千万乃至更多用户"
 contentType: "repost"
 area: "distributed-systems"

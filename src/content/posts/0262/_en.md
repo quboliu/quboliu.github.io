@@ -1,6 +1,6 @@
 ---
 title: "How to Scale a System from 0 to 10 million+ Users"
-sourceDigest: "786d141c43029b178d14a5d273660ba23ec4cb2883abf087e1e6ed2ef743e79e"
+sourceDigest: "8a2605790e5c50c6b416f29a6d702465e22abe0eb4584190f96dd5eabcbd4045"
 description: "Ashish Pratap Singh traces seven stages of growth, explaining when to add caching, replicas, sharding, queues, and multiple regions."
 ---
 
