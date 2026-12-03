@@ -1,0 +1,171 @@
+{
+  "fig-sawtooth": {
+    "number": 0,
+    "title": "When to compact decides whether the build finishes",
+    "titleZh": "压缩时机决定构建能否完成",
+    "captions": [
+      {
+        "en": "Claude Code ends a session when the context refills right after compaction three times in a row.",
+        "zh": "若压缩后上下文很快重新填满，连续发生三次，Claude Code 就会结束会话。"
+      }
+    ]
+  },
+  "fig-effort": {
+    "number": 1,
+    "title": "No single effort level is both cheap and reliable",
+    "titleZh": "没有一档推理强度对所有任务都既便宜又可靠",
+    "captions": [
+      {
+        "en": "Claude Haiku 5.5 in a bash-only harness; 11 tasks, five runs per task and level.",
+        "zh": "Claude Haiku 5.5 在只提供 Bash 的框架中执行 11 项任务，每项任务在每个强度档位各运行五次。"
+      }
+    ]
+  },
+  "fig-anxiety": {
+    "number": 2,
+    "title": "With harness tools and a context meter, Claude Haiku 5.5 rushed to submit incomplete work",
+    "titleZh": "有了框架工具和上下文用量表，Claude Haiku 5.5 反而急于提交未完成的工作",
+    "captions": [
+      {
+        "en": "32K context budget, five runs per task. The prompt said the harness summarizes the history when the budget is reached.",
+        "zh": "上下文预算为 3.2 万个 token，每项任务运行五次。提示已说明，用量达到上限时，框架会自动对历史生成摘要。"
+      }
+    ]
+  },
+  "fig-guardrails": {
+    "number": 3,
+    "title": "Most guardrails either miss violations or block harmless edits",
+    "titleZh": "多数防护手段要么漏掉违规，要么拦下无害修改",
+    "captions": [
+      {
+        "en": "We evaluate a simplified setup where every edit changes a single line of a small controller.",
+        "zh": "我们评测的是一个简化场景，每次修改只改动一个小型控制器中的一行代码。"
+      }
+    ]
+  },
+  "fig-tokenbug": {
+    "number": 4,
+    "title": "Rewritten token counts hid a context overflow",
+    "titleZh": "被改写的 token 计数掩盖了上下文溢出",
+    "captions": [
+      {
+        "en": "One of 400 simulated sessions. This edition omits the controller edit shown in the original figure.",
+        "zh": "图中是 400 个模拟会话之一。本转载版节略了原图中改写计数的代码。"
+      }
+    ]
+  },
+  "fig-boundary": {
+    "number": 5,
+    "title": "ext protects core harness mechanisms",
+    "titleZh": "ext 保护框架的核心机制",
+    "captions": [
+      {
+        "en": "Warm-toned blocks above the dashed plane can be edited by the agent; everything below it is out of reach.",
+        "zh": "虚线上方的暖色块表示智能体可以编辑的部分，虚线下方则在智能体可触及的范围之外。"
+      }
+    ]
+  },
+  "fig-arch": {
+    "number": 6,
+    "title": "ext attaches to existing agent harnesses (e.g., Claude Code)",
+    "titleZh": "ext 如何接入 Claude Code 等现有智能体框架",
+    "captions": [
+      {
+        "en": "Native hooks in an unmodified harness (e.g., Claude Code) call ext across the trust boundary; the verified policy answers, and every model request passes through the proxy.",
+        "zh": "未经修改的框架（如 Claude Code）通过原生钩子跨越信任边界调用 ext，经过验证的策略给出决策，每个模型请求都经过代理。"
+      }
+    ]
+  },
+  "fig-rules": {
+    "number": 7,
+    "title": "How bad policies and rules are stopped before they load",
+    "titleZh": "不合规的策略和规则如何在加载前被拦下",
+    "captions": [
+      {
+        "en": "Verdicts and counterexamples are the verifier’s own output. This edition omits the source edits that tamper with protected state.",
+        "zh": "判定结果和反例都来自验证器自身的输出。本转载版节略了篡改受保护状态的代码，保留验证结果和规则。"
+      }
+    ]
+  },
+  "fig-frontier": {
+    "number": 8,
+    "title": "ext reaches 100% at the lowest cost",
+    "titleZh": "ext 以最低的成本实现了 100% 的成功率",
+    "captions": [
+      {
+        "en": "Claude Haiku 5.5 on the five long tasks, 25 runs per setting. The cost of ext includes writing the policy.",
+        "zh": "Claude Haiku 5.5 执行五项长程任务，每种设置运行 25 次。ext 的成本包含编写策略的费用。"
+      }
+    ]
+  },
+  "fig-rqa": {
+    "number": 9,
+    "title": "More runs answered all 24 questions with ext",
+    "titleZh": "使用 ext 后，有更多次运行答对了全部 24 道题",
+    "captions": [
+      {
+        "en": "One dot per run, placed by answers correct out of 24. Haiku 5.5, 100K context budget, 102 runs per setup.",
+        "zh": "每个点代表一次运行，位置由 24 道题中答对的题数决定。模型为 Haiku 5.5，上下文预算为 10 万个 token，每种设置运行 102 次。"
+      }
+    ]
+  },
+  "fig-thrash": {
+    "number": 10,
+    "title": "At 200K, whole-file reads refill the window after every compaction",
+    "titleZh": "在 20 万 token 窗口下，每次压缩后整份读取文件都会再次填满窗口",
+    "captions": [
+      {
+        "en": "Sonnet 4.6 auditing 18 incident dossiers at its default 200K window; one run per setup shown.",
+        "zh": "Sonnet 4.6 以默认的 20 万 token 窗口审查 18 份事故档案，图中每种设置各展示一次运行。"
+      }
+    ]
+  },
+  "fig-accuracy": {
+    "number": 11,
+    "title": "One reusable policy: Opus solves more, Haiku costs less",
+    "titleZh": "同一项可复用策略让 Opus 解出更多任务，也让 Haiku 花得更少",
+    "captions": [
+      {
+        "en": "Each line traces the accuracy–cost frontier (the most tasks solved at or below a given cost). Nine coding tasks at Claude Code’s 1M window; three runs per task and setup (27 per model).",
+        "zh": "每条线表示准确率与成本的前沿，即不超过给定成本时最多能解出多少任务。九项编程任务使用 Claude Code 的 100 万 token 窗口，每种设置下每项任务运行三次，每个模型共 27 次。"
+      }
+    ]
+  },
+  "fig-costbound": {
+    "number": 12,
+    "title": "ext correctly enforces the $0.30 spending limit without blocking progress",
+    "titleZh": "ext 在不妨碍任务推进的情况下守住了 0.30 美元开销上限",
+    "captions": [
+      {
+        "en": "Two runs per model and setup. The ext agent was never told the budget; Exo’s spend is priced without prompt caching (matching stock Exo billing).",
+        "zh": "每个模型在每种设置下运行两次。使用 ext 的智能体从未被告知预算。Exo 的开销按未使用提示缓存计费，与原版 Exo 的计费方式一致。"
+      },
+      {
+        "en": "The first Haiku run with ext: what each tool call returned, and how much of it the policy let into the context.",
+        "zh": "Haiku 第一次使用 ext 运行时，每次工具调用返回了多少内容，以及策略允许多少内容进入上下文。"
+      }
+    ]
+  },
+  "fig-rl-stages": {
+    "number": 13,
+    "title": "Qwen3.5-9B learns to write valid (stage 1) and good (stage 2) policies",
+    "titleZh": "Qwen3.5-9B 先学会编写有效策略，再学会编写表现好的策略",
+    "captions": [
+      {
+        "en": "The same verifier gates both stages: a policy it rejects never runs.",
+        "zh": "两个阶段都使用同一个验证器把关。被拒绝的策略不会运行。"
+      }
+    ]
+  },
+  "fig-rl": {
+    "number": 14,
+    "title": "Answer accuracy rose from 80.9% to 86.4% at 1.03× cost",
+    "titleZh": "在 1.03 倍的成本下，答题准确率从 80.9% 提高到 86.4%",
+    "captions": [
+      {
+        "en": "Held-out research QA, with 95% confidence intervals.",
+        "zh": "结果来自留出的研究问答集，图中给出 95% 置信区间。"
+      }
+    ]
+  }
+}

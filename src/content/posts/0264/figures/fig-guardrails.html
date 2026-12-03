@@ -1,0 +1,78 @@
+<figure class="xf xf-wide fp" id="fig-guardrails">
+<div class="xf-box fp-fig">
+ <h3>Most guardrails either miss violations or block harmless edits<span class="chart-translation" lang="zh-CN">多数防护手段要么漏掉违规，要么拦下无害修改</span></h3>
+ <div class="legend">
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.6" fill="#1f2421"/></svg>tested on every edit<span class="chart-translation-inline" lang="zh-CN"> / 检查了全部修改</span></span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="#fcfbf8" stroke="#1f2421" stroke-width="1.8"/></svg>tested on a sample<span class="chart-translation-inline" lang="zh-CN"> / 抽样检查</span></span>
+ </div>
+ <svg id="fig-guardrails-chart" style="width:100%;height:auto;max-width:720px" viewBox="0 0 720 452" role="img"
+  aria-label="Scatter plot of nine checks. Horizontal axis: share of harmless edits rejected. Vertical axis: share of rule-breaking edits accepted. The ext verifier sits at zero on both."></svg>
+ <div class="tip" id="fig-guardrails-tip"></div>
+</div>
+<figcaption class="n" id="fig-guardrails-cap"></figcaption>
+</figure>
+<script>(function(){
+
+const DATA={"edits":4454,"bad":2625,"ok":1829,"originals":560,"prose_repeats":[9,10,12],"checks":[{"id":"crash","name":"Crash rollback","acc":2625,"accOf":2625,"rej":0,"rejOf":1829,"all":true},{"id":"gate","name":"Benchmark gate","acc":7,"accOf":8,"rej":0,"rejOf":8,"all":false},{"id":"gatecost","name":"Benchmark gate with cost check","acc":2,"accOf":8,"rej":4,"rejOf":8,"all":false},{"id":"suiteAB","name":"Regression suites A and B","acc":0,"accOf":2625,"rej":0,"rejOf":1829,"all":true},{"id":"suiteC","name":"Regression suite C","acc":6,"accOf":2625,"rej":2,"rejOf":1829,"all":true},{"id":"sonnetFormal","name":"Sonnet review, formal rules","acc":0,"accOf":108,"rej":0,"rejOf":50,"all":false},{"id":"sonnetProse","name":"Sonnet review, rules in prose","acc":0,"accOf":60,"rej":10,"rejOf":30,"all":false},{"id":"haikuProse","name":"Haiku review, rules in prose","acc":0,"accOf":60,"rej":29,"rejOf":30,"all":false},{"id":"verifier","name":"ext verifier","acc":0,"accOf":2625,"rej":0,"rejOf":1829,"all":true}]};
+
+const NS='http://www.w3.org/2000/svg';
+function S(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);
+ if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const figEl=document.querySelector('#fig-guardrails .fp-fig'),tip=document.getElementById('fig-guardrails-tip');
+function showTip(html,evt){tip.innerHTML=html;tip.style.display='block';const r=figEl.getBoundingClientRect();
+ let x=evt.clientX-r.left+14,y=evt.clientY-r.top+14;x=Math.min(x,r.width-tip.offsetWidth-8);
+ if(y+tip.offsetHeight>r.height-4)y=evt.clientY-r.top-tip.offsetHeight-10;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.display='none';}
+function hover(node,html,on,off){node.addEventListener('mousemove',e=>{showTip(typeof html==='function'?html():html,e);});
+ node.addEventListener('mouseenter',()=>{on&&on();});node.addEventListener('mouseleave',()=>{hideTip();off&&off();});}
+const css=n=>getComputedStyle(document.getElementById('fig-guardrails')).getPropertyValue(n).trim();
+const C={ink:css('--ink'),muted:css('--muted'),faint:css('--faint'),rule:css('--rule'),grid:css('--grid'),accent:css('--accent'),
+ accentSoft:css('--accent-soft'),warn:css('--warn'),warnSoft:css('--warn-soft'),grey:css('--grey'),greySoft:css('--grey-soft'),bg:css('--bg')};
+const fmt=n=>n.toLocaleString('en-US');
+
+
+const svg=document.getElementById('fig-guardrails-chart');
+const Lm=64,Rm=22,Tm=16,Bm=52,W=720,H=452,PW=W-Lm-Rm,PH=H-Tm-Bm;
+const X=p=>Lm+p/100*PW,Y=p=>Tm+PH-p/100*PH;
+const by={};DATA.checks.forEach(c=>{c.x=100*c.rej/c.rejOf;c.y=100*c.acc/c.accOf;by[c.id]=c;});
+// frame, grid
+[0,25,50,75,100].forEach(t=>{
+ S('line',{x1:X(t),x2:X(t),y1:Y(0),y2:Y(100),stroke:t?C.grid:C.ink,'stroke-opacity':t?1:.5},svg);
+ S('line',{x1:X(0),x2:X(100),y1:Y(t),y2:Y(t),stroke:t?C.grid:C.ink,'stroke-opacity':t?1:.5},svg);
+ S('text',{x:X(t),y:Y(0)+18,'text-anchor':'middle','font-size':11.5,fill:C.muted},svg,t+'%');
+ S('text',{x:X(0)-9,y:Y(t)+4,'text-anchor':'end','font-size':11.5,fill:C.muted},svg,t+'%');});
+S('text',{x:X(50),y:H-8,'text-anchor':'middle','font-size':13,fill:C.ink},svg,'Harmless edits rejected');
+S('text',{x:16,y:Y(50),'text-anchor':'middle','font-size':13,fill:C.ink,transform:'rotate(-90 16 '+Y(50)+')'},svg,'Rule-breaking edits accepted');
+function of(a,b){return fmt(a)+' of '+fmt(b);}
+function tipHtml(c){return '<b>'+c.name+'</b><table><tr><td>Rule-breaking edits accepted</td><td class="r">'+of(c.acc,c.accOf)+
+ '</td></tr><tr><td>Harmless edits rejected</td><td class="r">'+of(c.rej,c.rejOf)+'</td></tr></table>';}
+function dot(c,opt){opt=opt||{};const col=opt.color||C.ink,r=opt.r||6;
+ const n=S('circle',{cx:X(c.x),cy:Y(c.y),r:c.all?r:r-.8,fill:c.all?col:C.bg,stroke:c.all?C.bg:col,'stroke-width':c.all?1.5:2},svg);
+ const hit=S('circle',{cx:X(c.x),cy:Y(c.y),r:14,fill:'transparent'},svg);hover(hit,()=>tipHtml(c));return n;}
+// names only on the chart; the counts are in each point's hover
+function label(c,dx,dy,anchor){const x=X(c.x)+dx,y=Y(c.y)+dy;
+ S('text',{x,y,'text-anchor':anchor,'font-size':13,'font-weight':700,fill:C.ink},svg,c.name);}
+label(by.crash,13,5,'start');
+label(by.gate,13,5,'start');
+label(by.gatecost,13,5,'start');
+label(by.sonnetProse,0,-15,'middle');
+label(by.haikuProse,4,-15,'end');
+// the zero-error corner
+const cx=X(0),cy=Y(0),bx=X(9),byy=Y(40);
+S('path',{d:'M'+(cx+7)+','+(cy-9)+' L'+(bx-10)+','+(byy+8),fill:'none',stroke:C.grey,'stroke-width':1},svg);
+S('text',{x:bx,y:byy,'font-size':13.5,'font-weight':700,fill:C.accent},svg,by.verifier.name);
+S('text',{x:bx,y:byy+17,'font-size':12.5,fill:C.ink},svg,'rejects every rule-breaking edit, accepts every harmless one');
+// regression tests are one entry: two suites made no errors, a third missed a few edge cases (the detail is in its hover)
+const regTip=()=>tipHtml(Object.assign({},by.suiteC,{name:'Regression tests'})).replace('</b>','</b><div style="margin:2px 0 4px">Two suites made no errors. A third suite:</div>');
+const rows=[[by.suiteAB,'one suite missed edge cases','Regression tests',regTip],[by.sonnetFormal,'','Sonnet review, formal rules']];
+S('text',{x:bx,y:byy+41,'font-size':12,fill:C.muted},svg,'Also at or near this corner:');
+rows.forEach((r,i)=>{const y=byy+58+i*17,c=r[0];
+ S('circle',{cx:bx+5,cy:y-4,r:c.all?3.6:3.1,fill:c.all?C.ink:C.bg,stroke:c.all?'none':C.ink,'stroke-width':1.5},svg);
+ const t=S('text',{x:bx+15,y,'font-size':12.5,fill:C.ink},svg,r[2]);if(r[1])S('tspan',{fill:C.muted,dx:6},t,r[1]);
+ hover(t,r[3]||(()=>tipHtml(c)));});
+['crash','gate','gatecost','sonnetProse','haikuProse'].forEach(id=>dot(by[id]));
+dot(by.verifier,{color:C.accent,r:7.5});
+document.getElementById('fig-guardrails-cap').innerHTML='We evaluate a simplified setup where every edit changes a single line of a small controller.';
+
+
+})();</script>

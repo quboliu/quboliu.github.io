@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --paper: #fcfbf8;
+  --ink: #202d39;
+  --muted: #5f666b;
+  --accent: #974c32;
+  --rule: #dddcd5;
+  --rp-line: var(--rule);
+  --rp-muted: var(--muted);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+}
+.rp figure.xf.xf-wide { width: 100%; margin: 0; }
+.xf .xf-box { max-width: 100%; }
+.xf figcaption { display: none; }
+.chart-translation { display: block; font-style: normal; }
+.english .xf [lang="zh-CN"] { display: none; }

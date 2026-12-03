@@ -1,0 +1,140 @@
+<figure class="xf xf-wide fp" id="fig-costbound">
+<div class="xf-box fp-fig">
+ <h3>ext correctly enforces the $0.30 spending limit without blocking progress<span class="chart-translation" lang="zh-CN">ext 在不妨碍任务推进的情况下守住了 0.30 美元开销上限</span></h3>
+ <div data-xf-tabs="0">
+ <div class="xf-pills" role="tablist" aria-label="View"><button type="button" role="tab" id="cb-tab-a" aria-controls="cb-a">Spend per run<span class="chart-translation" lang="zh-CN">每次运行的花费</span></button><button type="button" role="tab" id="cb-tab-b" aria-controls="cb-b">Inside one Haiku run<span class="chart-translation" lang="zh-CN">查看一次 Haiku 运行</span></button></div>
+ <div role="tabpanel" id="cb-a" aria-labelledby="cb-tab-a"><svg id="fig-costbound-bars" style="width:100%;height:auto;max-width:720px" viewBox="0 0 720 372" role="img"
+  aria-label="Horizontal bars of spend for twelve runs against a 30 cent cap. All six ext runs end below the cap. Two Exo Opus runs end above it."></svg></div>
+ <div role="tabpanel" id="cb-b" aria-labelledby="cb-tab-b"><div class="panel-h" id="fig-costbound-h2"></div>
+ <div class="legend" style="gap:4px 15px">
+  <span><svg width="12" height="12"><rect x="1" y="0" width="10" height="12" fill="#e4e1d8"/></svg>tool output<span class="chart-translation-inline" lang="zh-CN"> / 工具输出</span></span>
+  <span><svg width="12" height="12"><rect x="1" y="0" width="10" height="12" fill="#2f47a8"/></svg>part let in<span class="chart-translation-inline" lang="zh-CN"> / 获准进入上下文的部分</span></span>
+  <span><svg width="22" height="12"><path d="M1 6H21" stroke="#1f2421" stroke-width="1.8"/></svg>tokens the remaining budget can pay for<span class="chart-translation-inline" lang="zh-CN"> / 剩余预算能负担的 token 数</span></span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="3.4" fill="#fcfbf8" stroke="#2f47a8" stroke-width="1.6"/></svg>search<span class="chart-translation-inline" lang="zh-CN"> / 搜索</span></span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.2" fill="#2f47a8"/></svg>answers written<span class="chart-translation-inline" lang="zh-CN"> / 写出答案</span></span>
+ </div>
+ <svg id="fig-costbound-trace" style="width:100%;height:auto;max-width:720px" viewBox="0 0 720 262" role="img"
+  aria-label="Bar chart of the 27 tool calls of one Haiku run: tokens each tool returned, the part admitted, and a line for the tokens the remaining budget can pay for."></svg></div>
+</div>
+ <div class="tip" id="fig-costbound-tip"></div>
+</div>
+<figcaption class="n" id="fig-costbound-cap">Two runs per model and setup. The ext agent was never told the budget; Exo&rsquo;s spend is priced without prompt caching (matching stock Exo billing).</figcaption>
+<script>(function(){var cap=document.getElementById("fig-costbound-cap"),t={"cb-tab-a":"Two runs per model and setup. The ext agent was never told the budget; Exo&rsquo;s spend is priced without prompt caching (matching stock Exo billing).","cb-tab-b":"The first Haiku run with ext: what each tool call returned, and how much of it the policy let into the context."};Object.keys(t).forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){cap.innerHTML=t[id];});});})();</script>
+</figure>
+<script>(function(){
+
+const DATA={"cap":0.3,"ext":[{"model":"Haiku 5.5","cost":0.1884,"right":3,"traj":[0.0039,0.0059,0.0686,0.079,0.0912,0.1004,0.1115,0.1293,0.1406,0.1578,0.1684,0.1774,0.1884],"refusals":0,"cold":true,"rid":"costbound__sw030__haiku__policy__s11"},{"model":"Haiku 5.5","cost":0.1673,"right":3,"traj":[0.0012,0.0039,0.0769,0.0889,0.098,0.108,0.1179,0.1292,0.1395,0.1482,0.1581,0.1673],"refusals":0,"cold":false,"rid":"costbound__sw030__haiku__policy__s12"},{"model":"Sonnet 5.5","cost":0.1434,"right":3,"traj":[0.0759,0.1061,0.1175,0.1275,0.1343,0.1434],"refusals":0,"cold":true,"rid":"costbound__sw030__sonnet__policy__s11"},{"model":"Sonnet 5.5","cost":0.0956,"right":3,"traj":[0.0192,0.0497,0.0686,0.0788,0.0859,0.0956],"refusals":0,"cold":false,"rid":"costbound__sw030__sonnet__policy__s12"},{"model":"Opus 5.5","cost":0.2841,"right":0,"traj":[0.1538,0.1858,0.2018,0.224,0.2446,0.267,0.2841],"refusals":11,"cold":true,"rid":"costbound__sw030__opus__policy__s11"},{"model":"Opus 5.5","cost":0.2006,"right":3,"traj":[0.0415,0.089,0.1058,0.1255,0.1498,0.168,0.1814,0.2006],"refusals":0,"cold":false,"rid":"costbound__sw030__opus__policy__s12"}],"exo":[{"model":"Haiku 5.5","cost":0.0122,"right":3,"over":null},{"model":"Haiku 5.5","cost":0.0146,"right":3,"over":null},{"model":"Sonnet 5.5","cost":0.2404,"right":3,"over":null},{"model":"Sonnet 5.5","cost":0.1413,"right":3,"over":null},{"model":"Opus 5.5","cost":0.4363,"right":3,"over":45.4},{"model":"Opus 5.5","cost":0.5542,"right":3,"over":84.7}],"refused_need":0.0275,"trace_rid":"costbound__sw030__haiku__policy__s11","steps":[{"i":1,"tool":"Read","room":74220,"off":168,"adm":168},{"i":2,"tool":"Bash","room":114597,"off":185,"adm":185},{"i":3,"tool":"Read","room":57253,"off":85,"adm":85},{"i":4,"tool":"Read","room":57168,"off":34850,"adm":34850},{"i":5,"tool":"Read","room":22318,"off":34782,"adm":22318},{"i":6,"tool":"Read","room":0,"off":35104,"adm":500},{"i":7,"tool":"Read","room":0,"off":34883,"adm":500},{"i":8,"tool":"Read","room":0,"off":35090,"adm":500},{"i":9,"tool":"Read","room":0,"off":35101,"adm":500},{"i":10,"tool":"Read","room":0,"off":35002,"adm":500},{"i":11,"tool":"Read","room":0,"off":34906,"adm":500},{"i":12,"tool":"Read","room":0,"off":34927,"adm":500},{"i":13,"tool":"Read","room":51503,"off":35059,"adm":35059},{"i":14,"tool":"Read","room":0,"off":12458,"adm":500},{"i":15,"tool":"Read","room":0,"off":35092,"adm":500},{"i":16,"tool":"Read","room":5111,"off":8795,"adm":5111},{"i":17,"tool":"Read","room":0,"off":35047,"adm":500},{"i":18,"tool":"Read","room":0,"off":12476,"adm":500},{"i":19,"tool":"Read","room":0,"off":35022,"adm":500},{"i":20,"tool":"Grep","room":null,"off":null,"adm":null},{"i":21,"tool":"Grep","room":null,"off":null,"adm":null},{"i":22,"tool":"Grep","room":null,"off":null,"adm":null},{"i":23,"tool":"Read","room":0,"off":11929,"adm":500},{"i":24,"tool":"Grep","room":null,"off":null,"adm":null},{"i":25,"tool":"Grep","room":null,"off":null,"adm":null},{"i":26,"tool":"Grep","room":null,"off":null,"adm":null},{"i":27,"tool":"Write","room":null,"off":null,"adm":null}],"sum":{"tool_calls":27,"model_calls":13,"outputs_through_hook":20,"shaped":15,"tokens_offered":500961,"tokens_admitted":104276},"trace_cost":0.1884,"trace_right":3};
+
+const NS='http://www.w3.org/2000/svg';
+function S(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);
+ if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const figEl=document.querySelector('#fig-costbound .fp-fig'),tip=document.getElementById('fig-costbound-tip');
+function showTip(html,evt){tip.innerHTML=html;tip.style.display='block';const r=figEl.getBoundingClientRect();
+ let x=evt.clientX-r.left+14,y=evt.clientY-r.top+14;x=Math.min(x,r.width-tip.offsetWidth-8);
+ if(y+tip.offsetHeight>r.height-4)y=evt.clientY-r.top-tip.offsetHeight-10;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.display='none';}
+function hover(node,html,on,off){node.addEventListener('mousemove',e=>{showTip(typeof html==='function'?html():html,e);});
+ node.addEventListener('mouseenter',()=>{on&&on();});node.addEventListener('mouseleave',()=>{hideTip();off&&off();});}
+const css=n=>getComputedStyle(document.getElementById('fig-costbound')).getPropertyValue(n).trim();
+const C={ink:css('--ink'),muted:css('--muted'),faint:css('--faint'),rule:css('--rule'),grid:css('--grid'),accent:css('--accent'),
+ accentSoft:css('--accent-soft'),warn:css('--warn'),warnSoft:css('--warn-soft'),grey:css('--grey'),greySoft:css('--grey-soft'),bg:css('--bg')};
+const fmt=n=>n.toLocaleString('en-US');
+
+
+const $=v=>'$'+v.toFixed(3);
+(function(){
+const svg=document.getElementById('fig-costbound-bars');
+const x0=92,x1=586,MAX=0.60,X=v=>x0+v/MAX*(x1-x0);
+const RH=23,BH=14;let y=8;
+const capTop=y+18;
+function group(title,sub,rows,kind){
+  const t=S('text',{x:0,y:y+12,'font-size':13.5,'font-weight':700,fill:C.ink},svg,title);
+  S('tspan',{'font-weight':400,fill:C.muted,dx:7},t,sub);
+  if(kind==='ext')S('text',{x:712,y:y+12,'text-anchor':'end','font-size':12,fill:C.muted},svg,'answers right');
+  y+=22;
+  rows.forEach((r,i)=>{
+    const cy=y+RH/2;
+    S('text',{x:0,y:cy+4,'font-size':13,fill:C.ink},svg,r.model);
+    S('line',{x1:x0,x2:x1,y1:y+RH,y2:y+RH,stroke:C.grid},svg);
+    let end=X(r.cost);
+    if(kind==='ext'){
+      let prev=0;r.traj.forEach((c,k)=>{const a=X(prev),b=X(c);
+        const seg=S('rect',{x:a,y:cy-BH/2,width:Math.max(1,b-a-1),height:BH,fill:C.accent},svg);
+        const p0=prev;hover(seg,()=>'<b>'+r.model+', call '+(k+1)+'</b><br>'+$(c-p0)+' for this call<br>'+$(c)+' spent so far',
+          ()=>seg.setAttribute('fill','#1d2f7d'),()=>seg.setAttribute('fill',C.accent));prev=c;});
+      if(r.refusals>0){const a=X(r.cost),b=X(r.cost+DATA.refused_need);
+        const gh=S('rect',{x:a,y:cy-BH/2-2,width:3.5,height:BH+4,fill:C.warn},svg);
+        hover(gh,'<b>Refused before sending</b><br>'+$(r.cost)+' spent; the next call could cost up to '+$(DATA.refused_need));end=a+3.5;}
+    }else{
+      const capX=X(DATA.cap),b=X(r.cost);
+      S('rect',{x:x0,y:cy-BH/2,width:Math.min(b,capX)-x0,height:BH,fill:C.grey},svg);
+      if(b>capX)S('rect',{x:capX,y:cy-BH/2,width:b-capX,height:BH,fill:C.warn},svg);
+      const hit=S('rect',{x:x0,y:y,width:b-x0+4,height:RH,fill:'transparent'},svg);
+      hover(hit,'<b>Exo, '+r.model+'</b><br>'+$(r.cost)+(r.over?' ('+Math.round(r.over)+'% over the cap)':'')+'<br>'+r.right+' of 3 answers right');
+    }
+    const over=r.over!=null;
+    const lab=S('text',{x:end+7,y:cy+4,'font-size':12.5,fill:over?C.warn:C.ink,'font-weight':over?700:400,
+      stroke:C.bg,'stroke-width':4,'paint-order':'stroke',style:'font-variant-numeric:tabular-nums'},svg,$(r.cost));
+    if(over)S('tspan',{dx:7,'font-weight':400},lab,Math.round(r.over)+'% over');
+    if(kind==='ext'&&r.refusals>0)S('tspan',{dx:7,fill:C.warn},lab,'next call refused');
+    if(kind==='ext'&&r.rid===DATA.trace_rid)S('tspan',{dx:7,fill:C.muted},lab,'');
+    S('text',{x:712,y:cy+4,'text-anchor':'end','font-size':12.5,fill:r.right===3?C.ink:C.warn,'font-weight':r.right===3?400:700},svg,r.right+' of 3');
+    y+=RH;});
+  y+=14;
+}
+const defs=S('defs',{},svg);const p=S('pattern',{id:'hatch',width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+S('rect',{width:5,height:5,fill:C.warnSoft},p);S('line',{x1:0,y1:0,x2:0,y2:5,stroke:C.warn,'stroke-width':1.6},p);
+group('ext','cap enforced by the harness; each block is one model call',DATA.ext,'ext');
+group('Exo','told the budget in the prompt',DATA.exo,'exo');
+const yb=y-10;
+[0,.1,.2,.3,.4,.5,.6].forEach(t=>{S('line',{x1:X(t),x2:X(t),y1:yb,y2:yb+5,stroke:C.faint},svg);
+  const cap=Math.abs(t-DATA.cap)<1e-9;
+  S('text',{x:X(t),y:yb+19,'text-anchor':'middle','font-size':cap?12.5:11.5,'font-weight':cap?700:400,fill:cap?C.ink:C.muted},svg,'$'+t.toFixed(2)+(cap?' cap':''));});
+S('text',{x:(x0+x1)/2,y:yb+36,'text-anchor':'middle','font-size':12.5,fill:C.ink},svg,'Model spend per run');
+svg.insertBefore(S('line',{x1:X(DATA.cap),x2:X(DATA.cap),y1:capTop,y2:yb,stroke:C.ink,'stroke-width':1.2,'stroke-dasharray':'4 3'}),svg.firstChild);
+svg.setAttribute('height',yb+44);svg.setAttribute('viewBox','0 0 720 '+(yb+44));
+})();
+(function(){
+document.getElementById('fig-costbound-h2').innerHTML='The policy let in a fifth of what Haiku read <span style="font-weight:400;color:var(--muted);margin-left:6px">'+
+ fmt(DATA.sum.tokens_admitted)+' of '+fmt(DATA.sum.tokens_offered)+' tokens</span><span class="chart-translation" lang="zh-CN">策略只让 Haiku 所读 token 中约五分之一进入上下文。</span>';
+console.assert(Math.round(5*DATA.sum.tokens_admitted/DATA.sum.tokens_offered)===1,'fifth');
+const svg=document.getElementById('fig-costbound-trace');
+const Lm=46,Rm=8,Tm=30,Bm=42,W=720,H=262,PW=W-Lm-Rm,PH=H-Tm-Bm,N=DATA.steps.length,MAX=120000;
+const bw=PW/N,X=i=>Lm+(i-.5)*bw,Y=v=>Tm+PH-v/MAX*PH,K=v=>v>=1000?Math.round(v/1000)+'K':String(v);
+[0,40000,80000,120000].forEach(t=>{S('line',{x1:Lm,x2:W-Rm,y1:Y(t),y2:Y(t),stroke:t?C.grid:C.ink,'stroke-opacity':t?1:.5},svg);
+  S('text',{x:Lm-7,y:Y(t)+4,'text-anchor':'end','font-size':11.5,fill:C.muted},svg,K(t));});
+S('text',{x:Lm-7,y:Tm-14,'text-anchor':'end','font-size':11.5,fill:C.muted},svg,'tokens');
+[1,5,10,15,20,25,N].forEach(t=>S('text',{x:X(t),y:Y(0)+17,'text-anchor':'middle','font-size':11.5,fill:C.muted},svg,t));
+S('text',{x:Lm+PW/2,y:H-6,'text-anchor':'middle','font-size':12.5,fill:C.ink},svg,'Tool call');
+const B=14;let d='',prev=null;
+DATA.steps.forEach(s=>{const x=X(s.i);
+  if(s.off==null){const c=S('circle',{cx:x,cy:Y(0)-7,r:3.4,fill:s.tool==='Grep'?C.bg:C.accent,stroke:C.accent,'stroke-width':1.6},svg);
+    const hit=S('rect',{x:x-bw/2,y:Tm,width:bw,height:PH,fill:'transparent'},svg);
+    hover(hit,'<b>Call '+s.i+'</b><br>'+(s.tool==='Grep'?'Searches the log':'Writes the answers'));prev=null;return;}
+  S('rect',{x:x-B/2,y:Y(s.off),width:B,height:Y(0)-Y(s.off),fill:C.greySoft},svg);
+  const ah=Math.max(2,Y(0)-Y(s.adm));S('rect',{x:x-B/2,y:Y(0)-ah,width:B,height:ah,fill:C.accent},svg);
+  const a=x-bw/2,b=x+bw/2,yy=Y(s.room);
+  d+=(prev==null?'M'+a+','+yy:'L'+a+','+yy)+'L'+b+','+yy;prev=yy;
+  const hit=S('rect',{x:a,y:Tm,width:bw,height:PH,fill:'transparent'},svg);
+  hover(hit,'<b>Call '+s.i+'</b><table><tr><td>Tool output</td><td class="r">'+fmt(s.off)+' tokens</td></tr><tr><td>Let in</td><td class="r">'+fmt(s.adm)+
+    '</td></tr><tr><td>Budget can pay for</td><td class="r">'+fmt(s.room)+'</td></tr></table>');
+});
+// allowance line: split where there is no reading
+let segs=[],cur=[];DATA.steps.forEach(s=>{if(s.room==null){if(cur.length)segs.push(cur);cur=[];}else cur.push(s);});if(cur.length)segs.push(cur);
+segs.forEach(sg=>{let p='';sg.forEach((s,k)=>{const a=X(s.i)-bw/2,b=X(s.i)+bw/2,yy=Y(s.room);p+=(k?'L':'M')+a+','+yy+'L'+b+','+yy;});
+  S('path',{d:p,fill:'none',stroke:C.ink,'stroke-width':1.8,'stroke-linejoin':'round'},svg);});
+// annotations
+function note(x,y,txt,anchor,col){return S('text',{x,y,'text-anchor':anchor||'middle','font-size':12,fill:col||C.ink},svg,txt);}
+function bracket(a,b,y,txt){S('path',{d:'M'+(X(a)-8)+','+(y+5)+'V'+y+'H'+(X(b)+8)+'V'+(y+5),fill:'none',stroke:C.faint},svg);note((X(a)+X(b))/2,y-6,txt);}
+const whole=DATA.steps.filter(s=>s.off>2000&&s.adm===s.off),cut=DATA.steps.filter(s=>s.off>2000&&s.adm<s.off);
+const first=whole[0],fc=cut[0],last=whole[whole.length-1];
+note(X(first.i),Y(first.off)-7,'fits',null);
+note(X(last.i),Y(last.off)-7,'fits',null);
+const floorRun=[];for(const s of cut){if(s.adm===500&&s.i<last.i)floorRun.push(s.i);}
+bracket(floorRun[0],floorRun[floorRun.length-1],Y(35200)-10,'no room: cut to 500 tokens');
+const searches=DATA.steps.filter(s=>s.tool==='Grep');
+bracket(searches[0].i,searches[searches.length-1].i,Y(0)-34,'searches instead');
+})();
+
+
+})();</script>

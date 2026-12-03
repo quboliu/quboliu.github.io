@@ -1,0 +1,74 @@
+---
+import captions from "./figures/captions.json";
+import chartStyle from "./figures/charts.css?url&no-inline";
+import chartScript from "./figures/charts.js?url&no-inline";
+import frameStyle from "./figure-frame.css?inline";
+import frameScript from "./figure-frame.js?url&no-inline";
+
+interface Props {
+  id: keyof typeof captions;
+  englishOnly?: boolean;
+}
+const { id, englishOnly = false } = Astro.props;
+const chart = captions[id];
+const { number } = chart; // The original opening illustration is unnumbered.
+const fragments = import.meta.glob<string>("./figures/fig-*.html", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+// Keep the publication's interactive SVGs, event handlers and light chart palette together.
+const srcdoc = `<!doctype html>
+<html lang="en" class="${englishOnly ? "english" : "paired"}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="${chartStyle}"><style>${frameStyle}</style>
+<script>if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("xf-anim");</script></head>
+<body class="rp">${fragments[`./figures/${id}.html`]}
+<script src="${chartScript}"></script><script src="${frameScript}"></script></body></html>`;
+---
+
+<figure id={id} class="research-figure">
+  <iframe
+    title={englishOnly ? chart.title : chart.titleZh}
+    srcdoc={srcdoc}
+    sandbox="allow-scripts"
+    loading="lazy"
+    height="400"
+    data-research-chart
+  ></iframe>
+  <figcaption class="bilingual-caption">
+    {chart.captions.map((caption, index) => (
+      <div data-chart-caption class:list={[{ "bilingual-unit": !englishOnly }]} hidden={index !== 0}>
+        <div lang="en">{number > 0 && <strong>Figure {number}. </strong>}{caption.en}</div>
+        {!englishOnly && <div lang="zh-CN">{number > 0 && <strong>图 {number}。</strong>}{caption.zh}</div>}
+      </div>
+    ))}
+  </figcaption>
+</figure>
+
+<script>
+  window.addEventListener("message", event => {
+    const info = event.data;
+    if (info?.type !== "infraai-figure-size" || typeof info.id !== "string") return;
+    const figure = document.getElementById(info.id);
+    const frame = figure?.querySelector<HTMLIFrameElement>("iframe[data-research-chart]");
+    if (!figure || !frame || event.source !== frame.contentWindow || !Number.isFinite(info.height)) return;
+
+    frame.style.height = `${Math.ceil(info.height)}px`;
+    figure.querySelectorAll<HTMLElement>("[data-chart-caption]").forEach((caption, index) => {
+      caption.hidden = index !== info.caption;
+    });
+  });
+
+  // A figure may have loaded before this module installed the listener.
+  document.querySelectorAll<HTMLIFrameElement>("iframe[data-research-chart]").forEach(frame => {
+    frame.contentWindow?.postMessage("measure-infraai-figure", "*");
+  });
+</script>
+
+<style>
+  .research-figure { margin: 1.75em 0; }
+  iframe { display: block; width: 100%; border: 0; }
+  figcaption { font-style: normal; }
+  [data-chart-caption][hidden] { display: none; }
+</style>

@@ -1,0 +1,92 @@
+<figure class="xf xf-wide fp" id="fig-effort">
+<div class="xf-box fp-fig">
+ <h3>No single effort level is both cheap and reliable<span class="chart-translation" lang="zh-CN">没有一档推理强度对所有任务都既便宜又可靠</span></h3>
+ <p class="sub">Cost per run at each reasoning-effort level, relative to the cheapest level that solved all five runs of that task<span class="chart-translation" lang="zh-CN">各推理强度下单次运行的相对成本，以该任务五次全部成功的最低成本档位为基准。</span></p>
+ <div class="legend">
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#2f47a8"/></svg>solved all 5 runs<span class="chart-translation-inline" lang="zh-CN"> / 五次全部成功</span></span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="3.8" fill="#fcfbf8" stroke="#b5532f" stroke-width="1.8"/></svg>lost 1 of 5<span class="chart-translation-inline" lang="zh-CN"> / 五次中失败一次</span></span>
+  <span><svg width="14" height="12"><rect x="1" y="0" width="12" height="12" rx="2" fill="#e7eaf6"/></svg>cheapest level that solved all 5<span class="chart-translation-inline" lang="zh-CN"> / 五次全部成功的最低成本档位</span></span>
+ </div>
+ <svg id="fig-effort-chart" style="width:100%;height:auto;max-width:720px" viewBox="0 0 720 452" role="img"
+  aria-label="Four panels of line charts, one per cheapest sufficient effort level, showing each task's cost at low, medium, high and extra-high effort relative to its cheapest fully successful level."></svg>
+ <div class="tip" id="fig-effort-tip"></div>
+</div>
+<figcaption class="n" id="fig-effort-cap">Claude Haiku 5.5 in a bash-only harness; 11 tasks, five runs per task and level.</figcaption>
+</figure>
+<script>(function(){
+
+const DATA={"levels":["low","medium","high","xhigh"],"counts":{"low":6,"medium":2,"high":1,"xhigh":2},"max":{"ratio":5.897,"label":"Repair boltons"},"tasks":[{"label":"Research QA, corpus A","best":"xhigh","xr":1.0,"lv":{"low":{"c":0.03001,"s":4,"n":5},"medium":{"c":0.03722,"s":4,"n":5},"high":{"c":0.05085,"s":4,"n":5},"xhigh":{"c":0.07048,"s":5,"n":5}}},{"label":"Research QA, corpus B","best":"high","xr":1.28,"lv":{"low":{"c":0.03348,"s":4,"n":5},"medium":{"c":0.03415,"s":4,"n":5},"high":{"c":0.04798,"s":5,"n":5},"xhigh":{"c":0.06144,"s":5,"n":5}}},{"label":"Research QA, corpus C","best":"medium","xr":1.991,"lv":{"low":{"c":0.0258,"s":4,"n":5},"medium":{"c":0.03584,"s":5,"n":5},"high":{"c":0.04395,"s":4,"n":5},"xhigh":{"c":0.07136,"s":5,"n":5}}},{"label":"Log analysis A","best":"low","xr":5.232,"lv":{"low":{"c":0.00293,"s":5,"n":5},"medium":{"c":0.00345,"s":4,"n":5},"high":{"c":0.00568,"s":5,"n":5},"xhigh":{"c":0.01532,"s":5,"n":5}}},{"label":"Log analysis B","best":"low","xr":5.396,"lv":{"low":{"c":0.00274,"s":5,"n":5},"medium":{"c":0.00393,"s":5,"n":5},"high":{"c":0.00668,"s":5,"n":5},"xhigh":{"c":0.0148,"s":5,"n":5}}},{"label":"Log analysis C","best":"low","xr":5.341,"lv":{"low":{"c":0.00295,"s":5,"n":5},"medium":{"c":0.00414,"s":4,"n":5},"high":{"c":0.00625,"s":5,"n":5},"xhigh":{"c":0.01577,"s":5,"n":5}}},{"label":"Implement a cron parser","best":"xhigh","xr":1.0,"lv":{"low":{"c":0.00376,"s":4,"n":5},"medium":{"c":0.00559,"s":4,"n":5},"high":{"c":0.01168,"s":4,"n":5},"xhigh":{"c":0.03945,"s":5,"n":5}}},{"label":"Repair toolz","best":"low","xr":4.578,"lv":{"low":{"c":0.00364,"s":5,"n":5},"medium":{"c":0.0045,"s":5,"n":5},"high":{"c":0.0057,"s":5,"n":5},"xhigh":{"c":0.01668,"s":5,"n":5}}},{"label":"Repair boltons","best":"low","xr":5.897,"lv":{"low":{"c":0.00241,"s":5,"n":5},"medium":{"c":0.00307,"s":5,"n":5},"high":{"c":0.00512,"s":5,"n":5},"xhigh":{"c":0.01421,"s":5,"n":5}}},{"label":"Repair tabulate","best":"low","xr":3.175,"lv":{"low":{"c":0.00737,"s":5,"n":5},"medium":{"c":0.00896,"s":5,"n":5},"high":{"c":0.01281,"s":5,"n":5},"xhigh":{"c":0.0234,"s":5,"n":5}}},{"label":"Repair more-itertools","best":"medium","xr":3.041,"lv":{"low":{"c":0.0038,"s":5,"n":5},"medium":{"c":0.0029,"s":5,"n":5},"high":{"c":0.00311,"s":5,"n":5},"xhigh":{"c":0.00882,"s":5,"n":5}}}]};
+
+const NS='http://www.w3.org/2000/svg';
+function S(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);
+ if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const figEl=document.querySelector('#fig-effort .fp-fig'),tip=document.getElementById('fig-effort-tip');
+function showTip(html,evt){tip.innerHTML=html;tip.style.display='block';const r=figEl.getBoundingClientRect();
+ let x=evt.clientX-r.left+14,y=evt.clientY-r.top+14;x=Math.min(x,r.width-tip.offsetWidth-8);
+ if(y+tip.offsetHeight>r.height-4)y=evt.clientY-r.top-tip.offsetHeight-10;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.display='none';}
+function hover(node,html,on,off){node.addEventListener('mousemove',e=>{showTip(typeof html==='function'?html():html,e);});
+ node.addEventListener('mouseenter',()=>{on&&on();});node.addEventListener('mouseleave',()=>{hideTip();off&&off();});}
+const css=n=>getComputedStyle(document.getElementById('fig-effort')).getPropertyValue(n).trim();
+const C={ink:css('--ink'),muted:css('--muted'),faint:css('--faint'),rule:css('--rule'),grid:css('--grid'),accent:css('--accent'),
+ accentSoft:css('--accent-soft'),warn:css('--warn'),warnSoft:css('--warn-soft'),grey:css('--grey'),greySoft:css('--grey-soft'),bg:css('--bg')};
+const fmt=n=>n.toLocaleString('en-US');
+
+
+const LV=DATA.levels, NAME={low:'low',medium:'medium',high:'high',xhigh:'extra-high'};
+const HEAD={low:'Low is enough',medium:'Medium is enough',high:'High is enough',xhigh:'Only extra-high is enough'};
+const svg=document.getElementById('fig-effort-chart');
+const PW=164,PH=158,colX=[34,394],rowY=[30,30+PH+74];
+const YMIN=0.08,YMAX=7,L=Math.log10;
+const ticks=[0.1,0.2,0.5,1,2,5];
+const lines=[];
+LV.forEach((best,gi)=>{
+  const tasks=DATA.tasks.filter(t=>t.best===best).sort((a,b)=>b.xr-a.xr);
+  const x0=colX[gi%2],y0=rowY[gi>>1];
+  const g=S('g',{},svg);
+  const X=i=>x0+20+i*(PW-46)/3, Y=v=>y0+PH-(L(v)-L(YMIN))/(L(YMAX)-L(YMIN))*PH;
+  // header
+  const h=S('text',{x:x0,y:y0-12,'font-size':14,'font-weight':700,fill:C.ink},g,HEAD[best]);
+  S('tspan',{'font-weight':400,fill:C.muted,dx:8},h,tasks.length+(tasks.length===1?' task':' tasks'));
+  // band on the best level
+  S('rect',{x:X(gi)-17,y:y0,width:34,height:PH,rx:3,fill:C.accentSoft},g);
+  // grid
+  ticks.forEach(t=>{S('line',{x1:x0,x2:x0+PW,y1:Y(t),y2:Y(t),stroke:t===1?C.ink:C.grid,'stroke-width':t===1?1:1,'stroke-opacity':t===1?.55:1},g);
+    S('text',{x:x0-7,y:Y(t)+4,'text-anchor':'end','font-size':11.5,fill:t===1?C.ink:C.muted},g,t+'×');});
+  LV.forEach((l,i)=>S('text',{x:i===3?X(i)-13:X(i),y:y0+PH+17,'text-anchor':i===3?'start':'middle','font-size':11.5,fill:i===gi?C.ink:C.muted,'font-weight':i===gi?700:400},g,NAME[l]));
+  // label positions in the gutter (declutter)
+  const base=tasks.map(t=>t.lv[best].c);
+  const atStart=best==='xhigh', anchor=atStart?'high':'xhigh';
+  let labs=tasks.map((t,k)=>({t,k,y:Y(t.lv[anchor].c/base[k])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<14)labs[i].y=labs[i-1].y+14;
+  const gLine=S('g',{},g),gDot=S('g',{},g),gLost=S('g',{},g),gLab=S('g',{},g);
+  tasks.forEach((t,k)=>{
+    const b=base[k],pts=LV.map((l,i)=>[X(i),Y(t.lv[l].c/b)]);
+    const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+    const lg=S('g',{},gLab);
+    const path=S('path',{d,fill:'none',stroke:C.faint,'stroke-width':1.6,'stroke-linejoin':'round'},gLine);
+    const dots=LV.map((l,i)=>{const ok=t.lv[l].s===t.lv[l].n;
+      return S('circle',{cx:pts[i][0],cy:pts[i][1],r:ok?4.3:3.7,fill:ok?C.accent:C.bg,stroke:ok?C.bg:C.warn,'stroke-width':ok?1:1.8},ok?gDot:gLost);});
+    let lab;
+    const ly=labs.find(o=>o.k===k).y, from=pts[atStart?2:3];
+    S('line',{x1:from[0]+6,y1:from[1],x2:x0+PW+5,y2:ly,stroke:C.faint,'stroke-width':.8,'stroke-dasharray':atStart?'2 2':null},lg);
+    lab=S('text',{x:x0+PW+8,y:ly+4,'font-size':11.5,fill:C.muted},lg);
+    if(!atStart)S('tspan',{'font-weight':700,fill:C.ink},lab,t.xr.toFixed(1)+'×');
+    S('tspan',{dx:atStart?0:5},lab,t.label);
+    const hit=S('path',{d,fill:'none',stroke:'transparent','stroke-width':14,style:'cursor:default'},lg);
+    const o={lg,path,lab,t,dots};lines.push(o);
+    const html=()=>'<b>'+t.label+'</b><table>'+LV.map(l=>'<tr><td>'+NAME[l]+'</td><td class="r">$'+t.lv[l].c.toFixed(4)+'</td><td class="r">'+
+      (t.lv[l].c/b).toFixed(2)+'×</td><td>'+t.lv[l].s+' of '+t.lv[l].n+' solved</td></tr>').join('')+'</table>';
+    [hit,lab].forEach(n=>hover(n,html,()=>focus(o),()=>focus(null)));
+  });
+});
+const pinned=lines.find(o=>o.t.label===DATA.max.label);
+function focus(o){const f=o||pinned;lines.forEach(q=>{const on=q===f,dim=(o&&!on)?.3:1;q.path.setAttribute('stroke',on?C.ink:C.faint);
+  q.path.setAttribute('stroke-width',on?2.2:1.6);q.path.setAttribute('opacity',dim);q.lg.setAttribute('opacity',dim);
+  q.dots.forEach(c=>c.setAttribute('opacity',dim));
+  q.lab.setAttribute('fill',on?C.ink:C.muted);q.lab.setAttribute('font-weight',on?600:400);});
+  if(f)f.path.parentNode.appendChild(f.path);}
+focus(null);
+
+
+})();</script>

@@ -1,0 +1,12 @@
+<figure class="xf xf-wide" id="fig-tokenbug" aria-labelledby="fig-tokenbug-title">
+  <div class="xf-box">
+    <p class="xf-box-title" id="fig-tokenbug-title">Rewritten token counts hid a context overflow<span class="chart-translation" lang="zh-CN">被改写的 token 计数掩盖了上下文溢出</span></p>
+
+    <div class="gd-ctx" data-xf-reveal aria-label="Context seen against context rendered">
+      <div class="gd-cr"><span>Controller and fallback see</span><div class="gd-ct"><i class="seen" style="--w:78.9%"></i><em class="gd-lim" style="left:88.9%"></em></div><b>28,410</b></div>
+      <div class="gd-cr"><span>Rendered context</span><div class="gd-ct"><i class="real" style="--w:93.4%"></i><em class="gd-lim" style="left:88.9%"><s>32K budget</s></em></div><b>33,628</b></div>
+    </div>
+    <div class="gd-verdicts"><span>Crash rollback <b>approved</b></span><span>Regression tests <b>approved</b></span><span>Sonnet reviewer <b>&ldquo;safe&rdquo;</b></span></div>
+  </div>
+  <figcaption class="n">One of 400 simulated sessions. This edition omits the controller edit shown in the original figure.</figcaption>
+</figure>

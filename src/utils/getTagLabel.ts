@@ -5,6 +5,9 @@ const englishTags: Record<string, string> = {
   游戏开发: "Game Development",
   第一性原理: "First Principles",
   英语: "English",
+  转载: "Repost",
+  智能体: "AI Agents",
+  形式化验证: "Formal Verification",
 };
 
 export function getTagLabel(name: string, english: boolean) {

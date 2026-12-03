@@ -1,0 +1,92 @@
+<figure class="xf xf-wide fp" id="fig-sawtooth">
+<div class="xf-box fp-fig">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+  <div><h3>When to compact decides whether the build finishes<span class="chart-translation" lang="zh-CN">压缩时机决定构建能否完成</span></h3>
+ <p class="sub">Opus 5.5 building a Mastodon-style server under a 100K context budget, one run per setup<span class="chart-translation" lang="zh-CN">Opus 5.5 在 10 万 token 上下文预算下构建一个类似 Mastodon 的服务器，每种设置各展示一次运行。</span></p></div>
+  <button class="pill" id="fig-sawtooth-replay" aria-label="Replay both runs" style="flex:none;min-width:96px;white-space:nowrap">▶ Replay</button>
+ </div>
+ <div class="legend">
+  <span><svg width="22" height="12"><path d="M1 6H21" stroke="#1f2421" stroke-width="2.2"/></svg>Vanilla Claude Code<span class="chart-translation-inline" lang="zh-CN"> / 原版 Claude Code</span></span>
+  <span><svg width="22" height="12"><path d="M1 6H21" stroke="#2f47a8" stroke-width="2.2"/></svg>ext</span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="3.6" fill="#fcfbf8" stroke="#6b6860" stroke-width="1.6"/></svg>compaction<span class="chart-translation-inline" lang="zh-CN"> / 压缩</span></span>
+ </div>
+ <svg id="fig-sawtooth-chart" style="width:100%;height:auto;max-width:720px" viewBox="0 0 720 340" role="img"
+  aria-label="Context size after each tool call for two Opus runs. The Vanilla Claude Code run compacts six times and stops after 22 calls. The ext run compacts ten times and continues for 128 calls."></svg>
+ <div class="tip" id="fig-sawtooth-tip"></div>
+</div>
+<figcaption class="n" id="fig-sawtooth-cap">Claude Code ends a session when the context refills right after compaction three times in a row.</figcaption>
+</figure>
+<script>(function(){
+
+const DATA={"def":{"series":[[1,37207],[2,37568],[3,38124],[4,38124],[5,49809],[6,50403],[7,57597],[8,66249],[9,59723],[10,69809],[11,55708],[12,63818],[13,55856],[14,59419],[15,65127],[16,65550],[17,66611],[18,61410],[19,88724],[20,59929],[21,63000],[22,59054]],"comp":[8,10,12,17,19,21],"n":22,"nc":6,"tests":"0/150"},"ext":{"series":[[1,37213],[2,37675],[3,51976],[4,51976],[5,57254],[6,64664],[7,71803],[8,72367],[9,79427],[10,80913],[11,60485],[12,65612],[13,71293],[14,97037],[15,77332],[16,81650],[17,86711],[18,93850],[19,53023],[20,56176],[21,64339],[22,64339],[23,72338],[24,75587],[25,75848],[26,76919],[27,77444],[28,97262],[29,70236],[30,51744],[31,52210],[32,71321],[33,73372],[34,76765],[35,76953],[36,80924],[37,45189],[38,45189],[39,47923],[40,65213],[41,71926],[42,77941],[43,82692],[44,50552],[45,53188],[46,55772],[47,63282],[48,63793],[49,68991],[50,71307],[51,75946],[52,76399],[53,77687],[54,80194],[55,80194],[56,46182],[57,53320],[58,56283],[59,58301],[60,68105],[61,68601],[62,69395],[63,71393],[64,43234],[65,43540],[66,43801],[67,49594],[68,58590],[69,59319],[70,60160],[71,62690],[72,64456],[73,66797],[74,68244],[75,71197],[76,74293],[77,74893],[78,74893],[79,75068],[80,75340],[81,75570],[82,77779],[83,77779],[84,78513],[85,79042],[86,79456],[87,80219],[88,37683],[89,38458],[90,39678],[91,40539],[92,40846],[93,42362],[94,42362],[95,43070],[96,43337],[97,44034],[98,44034],[99,45889],[100,45889],[101,47413],[102,47762],[103,48126],[104,49136],[105,50037],[106,53143],[107,53675],[108,54066],[109,54066],[110,54538],[111,55530],[112,55530],[113,55954],[114,56552],[115,56958],[116,61668],[117,61668],[118,62579],[119,63091],[120,65428],[121,65428],[122,66874],[123,66874],[124,68070],[125,68070],[126,68461],[127,69068],[128,69792]],"comp":[10,14,18,28,29,36,43,55,63,87],"n":128,"nc":10,"tests":"147/150"},"budget":100000};
+
+const NS='http://www.w3.org/2000/svg';
+function S(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);
+ if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const figEl=document.querySelector('#fig-sawtooth .fp-fig'),tip=document.getElementById('fig-sawtooth-tip');
+function showTip(html,evt){tip.innerHTML=html;tip.style.display='block';const r=figEl.getBoundingClientRect();
+ let x=evt.clientX-r.left+14,y=evt.clientY-r.top+14;x=Math.min(x,r.width-tip.offsetWidth-8);
+ if(y+tip.offsetHeight>r.height-4)y=evt.clientY-r.top-tip.offsetHeight-10;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.display='none';}
+function hover(node,html,on,off){node.addEventListener('mousemove',e=>{showTip(typeof html==='function'?html():html,e);});
+ node.addEventListener('mouseenter',()=>{on&&on();});node.addEventListener('mouseleave',()=>{hideTip();off&&off();});}
+const css=n=>getComputedStyle(document.getElementById('fig-sawtooth')).getPropertyValue(n).trim();
+const C={ink:css('--ink'),muted:css('--muted'),faint:css('--faint'),rule:css('--rule'),grid:css('--grid'),accent:css('--accent'),
+ accentSoft:css('--accent-soft'),warn:css('--warn'),warnSoft:css('--warn-soft'),grey:css('--grey'),greySoft:css('--grey-soft'),bg:css('--bg')};
+const fmt=n=>n.toLocaleString('en-US');
+
+
+const svg=document.getElementById('fig-sawtooth-chart');
+const Lm=46,Rm=16,Tm=14,Bm=40,W=720,H=340,PW=W-Lm-Rm,PH=H-Tm-Bm,NX=DATA.ext.n,MAXY=105000;
+const X=c=>Lm+c/NX*PW,Y=v=>Tm+PH-v/MAXY*PH;
+[0,25000,50000,75000,100000].forEach(t=>{const b=t===DATA.budget;
+ S('line',{x1:Lm,x2:W-Rm,y1:Y(t),y2:Y(t),stroke:t===0?C.ink:(b?C.muted:C.grid),'stroke-opacity':t===0?.5:1,'stroke-dasharray':b?'4 3':null},svg);
+ S('text',{x:Lm-7,y:Y(t)+4,'text-anchor':'end','font-size':11.5,fill:C.muted},svg,t?t/1000+'K':'0');});
+S('text',{x:W-Rm,y:Y(DATA.budget)-6,'text-anchor':'end','font-size':11.5,fill:C.muted},svg,'100K context budget');
+[1,20,40,60,80,100,120].forEach(t=>S('text',{x:X(t),y:Y(0)+17,'text-anchor':'middle','font-size':11.5,fill:C.muted},svg,t));
+S('text',{x:Lm+PW/2,y:H-6,'text-anchor':'middle','font-size':12.5,fill:C.ink},svg,'Tool calls');
+S('text',{x:Lm-7,y:Tm-2,'text-anchor':'end','font-size':11.5,fill:C.muted},svg,'tokens');
+const defs=S('defs',{},svg);
+function mk(key,col,wd){const r=DATA[key],m=new Map(r.series);
+ const cp=S('clipPath',{id:'cp-'+key},defs),clip=S('rect',{x:0,y:0,width:W,height:H},cp);
+ const g=S('g',{'clip-path':'url(#cp-'+key+')'},svg);
+ S('path',{d:'M'+r.series.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L'),fill:'none',stroke:col,'stroke-width':wd,'stroke-linejoin':'round','stroke-linecap':'round'},g);
+ r.comp.forEach(c=>S('circle',{cx:X(c),cy:Y(m.get(c)),r:3.6,fill:C.bg,stroke:col,'stroke-width':1.6},g));
+ const end=r.series[r.series.length-1];return {r,clip,end,m,col};}
+const E=mk('ext',C.accent,2),Dd=mk('def',C.ink,2.2);
+// end states
+const gD=S('g',{},svg),gE=S('g',{},svg);
+const dx=X(Dd.end[0]),dy=Y(Dd.end[1]);
+S('path',{d:'M'+(dx-5)+','+(dy-5)+'L'+(dx+5)+','+(dy+5)+'M'+(dx-5)+','+(dy+5)+'L'+(dx+5)+','+(dy-5),stroke:C.warn,'stroke-width':2.6,'stroke-linecap':'round'},gD);
+const ly=Y(27000);
+S('path',{d:'M'+dx+','+(dy+9)+'V'+(ly-15),stroke:C.faint,fill:'none'},gD);
+S('text',{x:dx-6,y:ly,'font-size':13,'font-weight':700,fill:C.ink},gD,'Vanilla Claude Code');
+S('text',{x:dx-6,y:ly+17,'font-size':12.5,fill:C.muted},gD,'stopped after '+Dd.r.n+' calls and '+Dd.r.nc+' compactions');
+S('text',{x:dx-6,y:ly+34,'font-size':12.5,fill:C.warn,'font-weight':700},gD,Dd.r.tests.replace('/',' of ')+' tests passed');
+const ex=X(E.end[0]),ey=Y(E.end[1]);
+S('circle',{cx:ex,cy:ey,r:4.5,fill:C.accent},gE);
+S('path',{d:'M'+ex+','+(ey+8)+'V'+(ly-15),stroke:C.faint,fill:'none'},gE);
+S('text',{x:ex,y:ly,'text-anchor':'end','font-size':13,'font-weight':700,fill:C.accent},gE,'ext');
+S('text',{x:ex,y:ly+17,'text-anchor':'end','font-size':12.5,fill:C.muted},gE,E.r.n+' calls and '+E.r.nc+' compactions');
+S('text',{x:ex,y:ly+34,'text-anchor':'end','font-size':12.5,fill:C.accent,'font-weight':700},gE,E.r.tests.replace('/',' of ')+' tests passed');
+// hover readout
+const vline=S('line',{y1:Y(DATA.budget),y2:Y(0),stroke:C.faint,'stroke-dasharray':'2 3',visibility:'hidden'},svg);
+const hit=S('rect',{x:Lm,y:Tm,width:PW,height:PH,fill:'transparent'},svg);
+hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect();const c=Math.max(1,Math.min(NX,Math.round((e.clientX-r.left-Lm)/PW*NX)));
+ vline.setAttribute('x1',X(c));vline.setAttribute('x2',X(c));vline.setAttribute('visibility','visible');
+ const d=Dd.m.get(c),x=E.m.get(c);
+ showTip('<b>Call '+c+'</b><table><tr><td>Vanilla Claude Code</td><td class="r">'+(d?fmt(d)+' tokens':'stopped')+'</td></tr><tr><td>ext</td><td class="r">'+fmt(x)+' tokens</td></tr></table>',e);});
+hit.addEventListener('mouseleave',()=>{hideTip();vline.setAttribute('visibility','hidden');});
+// replay
+function setCall(c){[E,Dd].forEach(o=>{o.clip.setAttribute('width',X(Math.min(c,o.r.n))+ (c>=o.r.n?40:0));});
+ gD.setAttribute('opacity',c>=Dd.r.n?1:0);gE.setAttribute('opacity',c>=E.r.n?1:0);}
+setCall(NX);
+let raf=null;const btn=document.getElementById('fig-sawtooth-replay');
+btn.addEventListener('click',()=>{if(raf){cancelAnimationFrame(raf);raf=null;}
+ const t0=performance.now(),DUR=9000;
+ (function step(now){const c=Math.min(NX,(now-t0)/DUR*NX);setCall(c);btn.textContent=c<NX?'Call '+Math.max(1,Math.round(c)):'▶ Replay';
+  if(c<NX)raf=requestAnimationFrame(step);else raf=null;})(t0);});
+document.getElementById('fig-sawtooth').addEventListener('xf:seen',()=>btn.click());
+
+
+})();</script>
