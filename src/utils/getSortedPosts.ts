@@ -1,15 +1,18 @@
 import type { CollectionEntry } from "astro:content";
-import { postFilter } from "./postFilter";
+import { isPublishedPost, postFilter } from "./postFilter";
 
 /**
  * Returns posts that are eligible to be shown to users, sorted by
  * `pubDatetime` descending, so list order always matches the displayed date.
  *
- * Note: filtering respects drafts and scheduled posts via `postFilter()`.
+ * Listings omit individual book chapters. Article routes include them.
  */
-export function getSortedPosts(posts: CollectionEntry<"posts">[]) {
+export function getSortedPosts(
+  posts: CollectionEntry<"posts">[],
+  { includeBookChapters = false } = {}
+) {
   return posts
-    .filter(postFilter)
+    .filter(includeBookChapters ? isPublishedPost : postFilter)
     .sort(
       (a, b) =>
         Math.floor(new Date(b.data.pubDatetime).getTime() / 1000) -

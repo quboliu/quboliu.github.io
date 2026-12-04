@@ -188,7 +188,10 @@ function tocLink(name: string) {
         </details>
       )
     }
-    <main id="main-content" data-pagefind-body>
+    <main
+      id="main-content"
+      data-pagefind-body={chapter.section === 0 ? "" : undefined}
+    >
       <div class="book-title">
         <h1 class:list={[{ "bilingual-heading": !english }]}>
           <BilingualTitle {title} bilingual={!english} />

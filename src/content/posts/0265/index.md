@@ -26,6 +26,298 @@ tags: ["转载", "模型扩展", "TPU", "JAX"]
 
 </aside>
 
+## Links to Sections｜章节目录
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+[Introduction](#introduction)
+
+</div>
+
+<div lang="zh-CN">
+
+[导论](#introduction)
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+*This series is probably longer than it needs to be, but we hope that won't deter you. The first three chapters are preliminaries and can be skipped if you're already familiar with the material, although they introduce notation used later. The final three parts might be the most practically useful, since they explain how to work with real models.*
+
+</div>
+
+<div lang="zh-CN">
+
+本书或许比实际需要的稍长，希望你别因此却步。前三章是预备知识，熟悉内容的读者可以跳过，但其中引入了后面会用到的一些记号。最后三个部分可能最实用，因为那里会讨论如何处理实际的模型。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Part 1: Preliminaries**
+
+</div>
+
+<div lang="zh-CN">
+
+**第一部分：预备知识**
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 1: A Brief Intro to Roofline Analysis**](/posts/0266/). Algorithms are bounded by three things: compute, communication, and memory. We can use these to approximate how fast our algorithms will run.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 1 章：屋顶线分析简介**](/posts/0266/)。算力、通信和内存共同限制算法的性能。我们可以据此估算算法的运行速度。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 2: How to Think About TPUs**](/posts/0267/). How do TPUs work? How does that affect what models we can train and serve?
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 2 章：认识 TPU**](/posts/0267/)。TPU 如何工作？它的工作原理怎样影响我们能训练和部署哪些模型？
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 3: Sharded Matrices and How to Multiply Them**](/posts/0268/). Here we explain model sharding and multi-TPU parallelism by way of our favorite operation: (sharded) matrix multiplications.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 3 章：分片矩阵及其乘法**](/posts/0268/)。我们以分片矩阵乘法为例，讲解模型分片和多 TPU 并行。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Part 2: Transformers**
+
+</div>
+
+<div lang="zh-CN">
+
+**第二部分：Transformer**
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 4: All the Transformer Math You Need to Know**](/posts/0269/). How many FLOPs does a Transformer use in its forward and backward pass? Can you calculate the number of parameters? The size of its KV caches? We work through this math here.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 4 章：Transformer 的计算与参数**](/posts/0269/)。Transformer 的前向传播和反向传播各需要多少 FLOPs？有多少参数？KV 缓存有多大？这一章逐一推算。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 5: How to Parallelize a Transformer for Training**](/posts/0270/). FSDP. Megatron sharding. Pipeline parallelism. Given some number of chips, how do I train a model of a given size with a given batch size as efficiently as possible?
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 5 章：如何并行训练 Transformer**](/posts/0270/)。FSDP、Megatron 分片和流水线并行。如果芯片数量、模型规模和批次大小都已确定，怎样才能尽可能高效地完成训练？
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 6: Training LLaMA 3 on TPUs**](/posts/0271/). How would we train LLaMA 3 on TPUs? How long would it take? How much would it cost?
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 6 章：在 TPU 上训练 LLaMA 3**](/posts/0271/)。如何在 TPU 上训练 LLaMA 3？需要多久？成本是多少？
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 7: All About Transformer Inference**](/posts/0272/). Once we've trained a model, we have to serve it. Inference adds a new consideration — latency — and changes up the memory landscape. We'll talk about how disaggregated serving works and how to think about KV caches.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 7 章：详解 Transformer 推理**](/posts/0272/)。模型训练完就要部署。推理还需要考虑延迟，内存用量的构成也会变。我们将解释分离式推理服务如何工作，以及如何估算 KV 缓存。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 8: Serving LLaMA 3 on TPUs**](/posts/0273/). How much would it cost to serve LLaMA 3 on TPU v5e? What are the latency/throughput tradeoffs?
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 8 章：在 TPU 上部署 LLaMA 3**](/posts/0273/)。用 TPU v5e 部署 LLaMA 3 需要多少钱？延迟与吞吐量之间如何取舍？
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Part 3: Practical Tutorials**
+
+</div>
+
+<div lang="zh-CN">
+
+**第三部分：实践教程**
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 9: How to Profile TPU Code**](/posts/0274/). Real LLMs are never as simple as the theory above. Here we explain the JAX + XLA stack and how to use the JAX/TensorBoard profiler to debug and fix real issues.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 9 章：TPU 代码的性能剖析**](/posts/0274/)。真实的大语言模型比上面的理论复杂得多。我们会介绍 JAX 和 XLA 软件栈，并用 JAX/TensorBoard 性能分析器定位和修复实际问题。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 10: Programming TPUs in JAX**](/posts/0275/). JAX provides a bunch of magical APIs for parallelizing computation, but you need to know how to use them. Fun examples and worked problems.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 10 章：用 JAX 编写 TPU 程序**](/posts/0275/)。JAX 提供了一系列用于并行计算的 API，前提是知道如何用。这一章包含一些有趣的示例和带解答的练习。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Part 4: Conclusions and Bonus Content**
+
+</div>
+
+<div lang="zh-CN">
+
+**第四部分：结语和补充内容**
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 11: Conclusions and Further Reading**](/posts/0276/). Closing thoughts and further reading on TPUs and LLMs.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 11 章：结语和延伸阅读**](/posts/0276/)。关于 TPU 和大语言模型的总结及延伸阅读。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+* [**Chapter 12: How to Think About GPUs**](/posts/0277/). A bonus section about GPUs, how they work, how they're networked, and how their rooflines differ from TPUs.
+
+</div>
+
+<div lang="zh-CN">
+
+* [**第 12 章：认识 GPU**](/posts/0277/)。这一补充章节介绍 GPU 如何工作、怎样互连，以及 GPU 和 TPU 的屋顶线有何差异。
+
+</div>
+
+</div>
+
+<span id="introduction"></span>
+
 <figure>
 <img src="/scaling-book-assets/assets/img/dragon.png" alt="dragon" loading="lazy" class="img-fluid">
 </figure>
@@ -389,280 +681,6 @@ Without further ado, [here is Section 1](/posts/0266/) about TPU rooflines.
 </div>
 
 </h3>
-
-## Links to Sections｜章节目录
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-*This series is probably longer than it needs to be, but we hope that won't deter you. The first three chapters are preliminaries and can be skipped if you're already familiar with the material, although they introduce notation used later. The final three parts might be the most practically useful, since they explain how to work with real models.*
-
-</div>
-
-<div lang="zh-CN">
-
-本书或许比实际需要的稍长，希望你别因此却步。前三章是预备知识，熟悉内容的读者可以跳过，但其中引入了后面会用到的一些记号。最后三个部分可能最实用，因为那里会讨论如何处理实际的模型。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-**Part 1: Preliminaries**
-
-</div>
-
-<div lang="zh-CN">
-
-**第一部分：预备知识**
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 1: A Brief Intro to Roofline Analysis**](/posts/0266/). Algorithms are bounded by three things: compute, communication, and memory. We can use these to approximate how fast our algorithms will run.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 1 章：屋顶线分析简介**](/posts/0266/)。算力、通信和内存共同限制算法的性能。我们可以据此估算算法的运行速度。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 2: How to Think About TPUs**](/posts/0267/). How do TPUs work? How does that affect what models we can train and serve?
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 2 章：认识 TPU**](/posts/0267/)。TPU 如何工作？它的工作原理怎样影响我们能训练和部署哪些模型？
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 3: Sharded Matrices and How to Multiply Them**](/posts/0268/). Here we explain model sharding and multi-TPU parallelism by way of our favorite operation: (sharded) matrix multiplications.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 3 章：分片矩阵及其乘法**](/posts/0268/)。我们以分片矩阵乘法为例，讲解模型分片和多 TPU 并行。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-**Part 2: Transformers**
-
-</div>
-
-<div lang="zh-CN">
-
-**第二部分：Transformer**
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 4: All the Transformer Math You Need to Know**](/posts/0269/). How many FLOPs does a Transformer use in its forward and backward pass? Can you calculate the number of parameters? The size of its KV caches? We work through this math here.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 4 章：Transformer 的计算与参数**](/posts/0269/)。Transformer 的前向传播和反向传播各需要多少 FLOPs？有多少参数？KV 缓存有多大？这一章逐一推算。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 5: How to Parallelize a Transformer for Training**](/posts/0270/). FSDP. Megatron sharding. Pipeline parallelism. Given some number of chips, how do I train a model of a given size with a given batch size as efficiently as possible?
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 5 章：如何并行训练 Transformer**](/posts/0270/)。FSDP、Megatron 分片和流水线并行。如果芯片数量、模型规模和批次大小都已确定，怎样才能尽可能高效地完成训练？
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 6: Training LLaMA 3 on TPUs**](/posts/0271/). How would we train LLaMA 3 on TPUs? How long would it take? How much would it cost?
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 6 章：在 TPU 上训练 LLaMA 3**](/posts/0271/)。如何在 TPU 上训练 LLaMA 3？需要多久？成本是多少？
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 7: All About Transformer Inference**](/posts/0272/). Once we've trained a model, we have to serve it. Inference adds a new consideration — latency — and changes up the memory landscape. We'll talk about how disaggregated serving works and how to think about KV caches.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 7 章：详解 Transformer 推理**](/posts/0272/)。模型训练完就要部署。推理还需要考虑延迟，内存用量的构成也会变。我们将解释分离式推理服务如何工作，以及如何估算 KV 缓存。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 8: Serving LLaMA 3 on TPUs**](/posts/0273/). How much would it cost to serve LLaMA 3 on TPU v5e? What are the latency/throughput tradeoffs?
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 8 章：在 TPU 上部署 LLaMA 3**](/posts/0273/)。用 TPU v5e 部署 LLaMA 3 需要多少钱？延迟与吞吐量之间如何取舍？
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-**Part 3: Practical Tutorials**
-
-</div>
-
-<div lang="zh-CN">
-
-**第三部分：实践教程**
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 9: How to Profile TPU Code**](/posts/0274/). Real LLMs are never as simple as the theory above. Here we explain the JAX + XLA stack and how to use the JAX/TensorBoard profiler to debug and fix real issues.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 9 章：TPU 代码的性能剖析**](/posts/0274/)。真实的大语言模型比上面的理论复杂得多。我们会介绍 JAX 和 XLA 软件栈，并用 JAX/TensorBoard 性能分析器定位和修复实际问题。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 10: Programming TPUs in JAX**](/posts/0275/). JAX provides a bunch of magical APIs for parallelizing computation, but you need to know how to use them. Fun examples and worked problems.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 10 章：用 JAX 编写 TPU 程序**](/posts/0275/)。JAX 提供了一系列用于并行计算的 API，前提是知道如何用。这一章包含一些有趣的示例和带解答的练习。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-**Part 4: Conclusions and Bonus Content**
-
-</div>
-
-<div lang="zh-CN">
-
-**第四部分：结语和补充内容**
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 11: Conclusions and Further Reading**](/posts/0276/). Closing thoughts and further reading on TPUs and LLMs.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 11 章：结语和延伸阅读**](/posts/0276/)。关于 TPU 和大语言模型的总结及延伸阅读。
-
-</div>
-
-</div>
-
-<div class="bilingual-unit">
-
-<div lang="en">
-
-* [**Chapter 12: How to Think About GPUs**](/posts/0277/). A bonus section about GPUs, how they work, how they're networked, and how their rooflines differ from TPUs.
-
-</div>
-
-<div lang="zh-CN">
-
-* [**第 12 章：认识 GPU**](/posts/0277/)。这一补充章节介绍 GPU 如何工作、怎样互连，以及 GPU 和 TPU 的屋顶线有何差异。
-
-</div>
-
-</div>
 
 ## References｜参考文献
 

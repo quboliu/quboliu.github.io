@@ -9,7 +9,7 @@ type Tag = {
 /**
  * Builds a de-duplicated, sorted tag list from posts.
  *
- * - Drafts and scheduled posts are excluded via `postFilter()`
+ * - Drafts, scheduled posts, and individual book chapters are excluded
  * - `tag` is the slug used in URLs; `tagName` is the original label for display
  * - Uniqueness is based on the slug (so differently-cased labels collapse)
  */

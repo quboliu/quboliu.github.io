@@ -10,7 +10,7 @@ lang: "en"
 title: "How to Scale Your Model"
 description: "Training LLMs often feels like alchemy, but understanding and optimizing the performance of your models doesn't have to. This book aims to demystify the science of scaling language models: how TPUs (and GPUs) work and how they communicate with each other, how LLMs run on real hardware, and how to parallelize your models during training and inference so they run efficiently at massive scale. If you've ever wondered \"how expensive should this LLM be to train\" or \"how much memory do I need to serve this model myself\" or \"what's an AllGather\", we hope this will be useful to you."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "21d220eb23b87fc6ef60973b53578f46d81239297bf555f93f84d5a192d64eea"
+sourceDigest: "929dcf50a9ef5bacefaaf05d9815e802f42029c29e560b0e05eef231c28ca27c"
 ---
 
 <aside class="source-note">
@@ -19,6 +19,46 @@ sourceDigest: "21d220eb23b87fc6ef60973b53578f46d81239297bf555f93f84d5a192d64eea"
 - © 2025 Google LLC · [MIT License](/scaling-book-assets/LICENSE.txt)
 
 </aside>
+
+## Links to Sections
+
+[Introduction](#introduction)
+
+*This series is probably longer than it needs to be, but we hope that won't deter you. The first three chapters are preliminaries and can be skipped if you're already familiar with the material, although they introduce notation used later. The final three parts might be the most practically useful, since they explain how to work with real models.*
+
+**Part 1: Preliminaries**
+
+* [**Chapter 1: A Brief Intro to Roofline Analysis**](/en/posts/0266/). Algorithms are bounded by three things: compute, communication, and memory. We can use these to approximate how fast our algorithms will run.
+
+* [**Chapter 2: How to Think About TPUs**](/en/posts/0267/). How do TPUs work? How does that affect what models we can train and serve?
+
+* [**Chapter 3: Sharded Matrices and How to Multiply Them**](/en/posts/0268/). Here we explain model sharding and multi-TPU parallelism by way of our favorite operation: (sharded) matrix multiplications.
+
+**Part 2: Transformers**
+
+* [**Chapter 4: All the Transformer Math You Need to Know**](/en/posts/0269/). How many FLOPs does a Transformer use in its forward and backward pass? Can you calculate the number of parameters? The size of its KV caches? We work through this math here.
+
+* [**Chapter 5: How to Parallelize a Transformer for Training**](/en/posts/0270/). FSDP. Megatron sharding. Pipeline parallelism. Given some number of chips, how do I train a model of a given size with a given batch size as efficiently as possible?
+
+* [**Chapter 6: Training LLaMA 3 on TPUs**](/en/posts/0271/). How would we train LLaMA 3 on TPUs? How long would it take? How much would it cost?
+
+* [**Chapter 7: All About Transformer Inference**](/en/posts/0272/). Once we've trained a model, we have to serve it. Inference adds a new consideration — latency — and changes up the memory landscape. We'll talk about how disaggregated serving works and how to think about KV caches.
+
+* [**Chapter 8: Serving LLaMA 3 on TPUs**](/en/posts/0273/). How much would it cost to serve LLaMA 3 on TPU v5e? What are the latency/throughput tradeoffs?
+
+**Part 3: Practical Tutorials**
+
+* [**Chapter 9: How to Profile TPU Code**](/en/posts/0274/). Real LLMs are never as simple as the theory above. Here we explain the JAX + XLA stack and how to use the JAX/TensorBoard profiler to debug and fix real issues.
+
+* [**Chapter 10: Programming TPUs in JAX**](/en/posts/0275/). JAX provides a bunch of magical APIs for parallelizing computation, but you need to know how to use them. Fun examples and worked problems.
+
+**Part 4: Conclusions and Bonus Content**
+
+* [**Chapter 11: Conclusions and Further Reading**](/en/posts/0276/). Closing thoughts and further reading on TPUs and LLMs.
+
+* [**Chapter 12: How to Think About GPUs**](/en/posts/0277/). A bonus section about GPUs, how they work, how they're networked, and how their rooflines differ from TPUs.
+
+<span id="introduction"></span>
 
 <figure>
 <img src="/scaling-book-assets/assets/img/dragon.png" alt="dragon" loading="lazy" class="img-fluid">
@@ -96,42 +136,6 @@ Throughout we try to give you problems to work for yourself. Please feel no pres
 Without further ado, [here is Section 1](/en/posts/0266/) about TPU rooflines.
 
 </h3>
-
-## Links to Sections
-
-*This series is probably longer than it needs to be, but we hope that won't deter you. The first three chapters are preliminaries and can be skipped if you're already familiar with the material, although they introduce notation used later. The final three parts might be the most practically useful, since they explain how to work with real models.*
-
-**Part 1: Preliminaries**
-
-* [**Chapter 1: A Brief Intro to Roofline Analysis**](/en/posts/0266/). Algorithms are bounded by three things: compute, communication, and memory. We can use these to approximate how fast our algorithms will run.
-
-* [**Chapter 2: How to Think About TPUs**](/en/posts/0267/). How do TPUs work? How does that affect what models we can train and serve?
-
-* [**Chapter 3: Sharded Matrices and How to Multiply Them**](/en/posts/0268/). Here we explain model sharding and multi-TPU parallelism by way of our favorite operation: (sharded) matrix multiplications.
-
-**Part 2: Transformers**
-
-* [**Chapter 4: All the Transformer Math You Need to Know**](/en/posts/0269/). How many FLOPs does a Transformer use in its forward and backward pass? Can you calculate the number of parameters? The size of its KV caches? We work through this math here.
-
-* [**Chapter 5: How to Parallelize a Transformer for Training**](/en/posts/0270/). FSDP. Megatron sharding. Pipeline parallelism. Given some number of chips, how do I train a model of a given size with a given batch size as efficiently as possible?
-
-* [**Chapter 6: Training LLaMA 3 on TPUs**](/en/posts/0271/). How would we train LLaMA 3 on TPUs? How long would it take? How much would it cost?
-
-* [**Chapter 7: All About Transformer Inference**](/en/posts/0272/). Once we've trained a model, we have to serve it. Inference adds a new consideration — latency — and changes up the memory landscape. We'll talk about how disaggregated serving works and how to think about KV caches.
-
-* [**Chapter 8: Serving LLaMA 3 on TPUs**](/en/posts/0273/). How much would it cost to serve LLaMA 3 on TPU v5e? What are the latency/throughput tradeoffs?
-
-**Part 3: Practical Tutorials**
-
-* [**Chapter 9: How to Profile TPU Code**](/en/posts/0274/). Real LLMs are never as simple as the theory above. Here we explain the JAX + XLA stack and how to use the JAX/TensorBoard profiler to debug and fix real issues.
-
-* [**Chapter 10: Programming TPUs in JAX**](/en/posts/0275/). JAX provides a bunch of magical APIs for parallelizing computation, but you need to know how to use them. Fun examples and worked problems.
-
-**Part 4: Conclusions and Bonus Content**
-
-* [**Chapter 11: Conclusions and Further Reading**](/en/posts/0276/). Closing thoughts and further reading on TPUs and LLMs.
-
-* [**Chapter 12: How to Think About GPUs**](/en/posts/0277/). A bonus section about GPUs, how they work, how they're networked, and how their rooflines differ from TPUs.
 
 ## References
 
