@@ -1,10 +1,22 @@
 ---
+import ScalingBookPage from "@/components/ScalingBookPage.astro";
+import scalingBook from "@/data/scalingBook.json";
 import PostPage from "./_components/PostPage.astro";
 import { getArticlePages } from "@/utils/getArticlePages";
 
 export async function getStaticPaths() {
   return getArticlePages();
 }
+
+const bookChapter = scalingBook.chapters.find(
+  chapter => chapter.id === Astro.props.post.id
+);
 ---
 
-<PostPage {...Astro.props} />
+{
+  bookChapter ? (
+    <ScalingBookPage post={Astro.props.post} chapter={bookChapter} />
+  ) : (
+    <PostPage {...Astro.props} />
+  )
+}

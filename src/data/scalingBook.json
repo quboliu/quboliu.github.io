@@ -1,0 +1,832 @@
+{
+  "chapters": [
+    {
+      "id": "0265",
+      "slug": "index",
+      "title": "How to Scale Your Model",
+      "titleZh": "如何扩展你的模型",
+      "date": "2025-02-04",
+      "section": 0,
+      "subtitle": "A Systems View of LLMs on TPUs",
+      "descriptionZh": "训练大语言模型常常像在炼金，但理解和优化模型性能有章可循。本书解释 TPU 和 GPU 如何工作、相互通信，模型如何在实际硬件上运行，以及如何通过并行化提高大规模训练和推理的效率。如果你想估算训练成本、计算部署所需的内存，或弄懂 AllGather，本书可以帮上忙。",
+      "description": "Training LLMs often feels like alchemy, but understanding and optimizing the performance of your models doesn't have to. This book aims to demystify the science of scaling language models: how TPUs (and GPUs) work and how they communicate with each other, how LLMs run on real hardware, and how to parallelize your models during training and inference so they run efficiently at massive scale. If you've ever wondered \"how expensive should this LLM be to train\" or \"how much memory do I need to serve this model myself\" or \"what's an AllGather\", we hope this will be useful to you.",
+      "descriptionEn": "Training LLMs often feels like alchemy, but understanding and optimizing the performance of your models doesn't have to. This book aims to demystify the science of scaling language models: how TPUs (and GPUs) work and how they communicate with each other, how LLMs run on real hardware, and how to parallelize your models during training and inference so they run efficiently at massive scale. If you've ever wondered \"how expensive should this LLM be to train\" or \"how much memory do I need to serve this model myself\" or \"what's an AllGather\", we hope this will be useful to you.",
+      "subtitleZh": "从系统角度理解 TPU 上的大语言模型",
+      "toc": [
+        {
+          "name": "High-Level Outline"
+        },
+        {
+          "name": "Links to Sections"
+        }
+      ],
+      "previous": "Part 0: Intro",
+      "next": "Part 1: Rooflines",
+      "byline": 0
+    },
+    {
+      "id": "0266",
+      "slug": "roofline",
+      "title": "All About Rooflines",
+      "titleZh": "详解屋顶线模型",
+      "date": "2025-02-04",
+      "section": 1,
+      "subtitle": null,
+      "descriptionZh": "在硬件上运行算法时，运算速度（操作／秒）、数据传输带宽（字节／秒）和可用内存容量（字节）都会限制算法的性能。这些屋顶线约束让我们可以估算给定计算的耗时上限和下限。",
+      "description": "When we run algorithms on hardware, we're bounded by three things: how fast our computer can do math (OPs/second), the bandwidth available for moving data around (bytes/second), and the total memory available to store data (bytes). These \"roofline\" constraints let us upper and lower bound the time of a given computation.",
+      "descriptionEn": "When we run algorithms on hardware, we're bounded by three things: how fast our computer can do math (OPs/second), the bandwidth available for moving data around (bytes/second), and the total memory available to store data (bytes). These \"roofline\" constraints let us upper and lower bound the time of a given computation.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "Where Does the Time Go?"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Visualizing rooflines"
+            },
+            {
+              "name": "Matrix multiplication"
+            },
+            {
+              "name": "Network communication rooflines"
+            }
+          ]
+        },
+        {
+          "name": "A Few Problems to Work"
+        }
+      ],
+      "previous": "Part 0: Introduction",
+      "next": "Part 2: TPUs",
+      "byline": 0
+    },
+    {
+      "id": "0267",
+      "slug": "tpus",
+      "title": "How to Think About TPUs",
+      "titleZh": "如何看待 TPU",
+      "date": "2025-02-04",
+      "section": 2,
+      "subtitle": null,
+      "descriptionZh": "本节全部关于 TPU 的工作原理, 它们如何联网以实现多芯片训练和推理, 以及这如何影响我们最喜欢的算法的性能. 对于 GPU 用户来说, 这里也有一些好东西!",
+      "description": "This section is all about how TPUs work, how they're networked together to enable multi-chip training and inference, and how this affects the performance of our favorite algorithms. There's even some good stuff for GPU users too!",
+      "descriptionEn": "This section is all about how TPUs work, how they're networked together to enable multi-chip training and inference, and how this affects the performance of our favorite algorithms. There's even some good stuff for GPU users too!",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "What Is a TPU?"
+        },
+        {
+          "name": "TPU Networking"
+        },
+        {
+          "name": "Key Takeaways"
+        },
+        {
+          "subsections": [
+            {
+              "name": "TPU specs"
+            }
+          ]
+        },
+        {
+          "name": "Worked Problems"
+        },
+        {
+          "name": "Appendix"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Appendix A: More on TPU internals"
+            },
+            {
+              "name": "Appendix B: How does a systolic array work?"
+            }
+          ]
+        }
+      ],
+      "previous": "Part 1: Rooflines",
+      "next": "Part 3: Sharding",
+      "byline": 0
+    },
+    {
+      "id": "0268",
+      "slug": "sharding",
+      "title": "Sharded Matrices and How to Multiply Them",
+      "titleZh": "分片矩阵及其乘法",
+      "date": "2025-02-04",
+      "section": 3,
+      "subtitle": null,
+      "descriptionZh": "训练大型机器学习模型时，需要将参数或输入分片到多个加速器上。由于 LLM 的计算主要是矩阵乘法，本章讨论如何让分布在不同设备上的矩阵相乘，并根据 TPU 通信原语的成本建立一个简单的分析模型。",
+      "description": "When we train large ML models, we have to split (or \"shard\") their parameters or inputs across many accelerators. Since LLMs are mostly made up of matrix multiplications, understanding this boils down to understanding how to multiply matrices when they're split across devices. We develop a simple theory of sharded matrix multiplication based on the cost of TPU communication primitives.",
+      "descriptionEn": "When we train large ML models, we have to split (or \"shard\") their parameters or inputs across many accelerators. Since LLMs are mostly made up of matrix multiplications, understanding this boils down to understanding how to multiply matrices when they're split across devices. We develop a simple theory of sharded matrix multiplication based on the cost of TPU communication primitives.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "Partitioning Notation and Collective Operations"
+        },
+        {
+          "subsections": [
+            {
+              "name": "A unified notation for sharding"
+            },
+            {
+              "name": "How do we describe this in code?"
+            }
+          ]
+        },
+        {
+          "name": "Computation With Sharded Arrays"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Case 1: neither multiplicand has a sharded contracting dimension"
+            },
+            {
+              "name": "Case 2: one multiplicand has a sharded contracting dimension"
+            },
+            {
+              "name": "Case 3: both multiplicands have sharded contracting dimensions"
+            },
+            {
+              "name": "Case 4: both multiplicands have a non-contracting dimension sharded along the same axis"
+            }
+          ]
+        },
+        {
+          "name": "A Deeper Dive into TPU Communication Primitives"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Our final communication primitive: the AllToAll"
+            },
+            {
+              "name": "More about the ReduceScatter"
+            },
+            {
+              "name": "How to overlap matmul communication with compute"
+            }
+          ]
+        },
+        {
+          "name": "What Have We Learned?"
+        },
+        {
+          "name": "Some Problems to Work"
+        }
+      ],
+      "previous": "Part 2: TPUs",
+      "next": "Part 4: Transformer Math",
+      "byline": 0
+    },
+    {
+      "id": "0269",
+      "slug": "transformers",
+      "title": "All the Transformer Math You Need to Know",
+      "titleZh": "你需要知道的所有 Transformer 数学",
+      "date": "2025-02-04",
+      "section": 4,
+      "subtitle": null,
+      "descriptionZh": "在这里, 我们将快速回顾 Transformer 架构, 特别是如何计算 FLOPs, 字节和其他感兴趣的数量.",
+      "description": "Here we'll do a quick review of the Transformer architecture, specifically how to calculate FLOPs, bytes, and other quantities of interest.",
+      "descriptionEn": "Here we'll do a quick review of the Transformer architecture, specifically how to calculate FLOPs, bytes, and other quantities of interest.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "Counting Dots"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Forward and reverse FLOPs"
+            }
+          ]
+        },
+        {
+          "name": "Transformer Accounting"
+        },
+        {
+          "name": "Global FLOPs and Params Calculation"
+        },
+        {
+          "name": "Miscellaneous Math"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Sparsity and Mixture-of-Experts"
+            },
+            {
+              "name": "Gradient checkpointing"
+            },
+            {
+              "name": "Key-Value (KV) caching"
+            }
+          ]
+        },
+        {
+          "name": "What Should You Take Away from this Section?"
+        },
+        {
+          "name": "A Few Problems to Work"
+        },
+        {
+          "name": "Appendix"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Appendix A: How does Flash Attention work?"
+            }
+          ]
+        }
+      ],
+      "previous": "Part 3: Sharding",
+      "next": "Part 5: Training",
+      "byline": 0
+    },
+    {
+      "id": "0270",
+      "slug": "training",
+      "title": "How to Parallelize a Transformer for Training",
+      "titleZh": "如何并行训练 Transformer",
+      "date": "2025-02-04",
+      "section": 5,
+      "subtitle": null,
+      "descriptionZh": "本章分析 LLM 训练中的数据并行、完全分片数据并行（FSDP）、张量并行和流水线并行。我们将分别计算每种方案何时受通信限制，并讨论如何组合这些策略。",
+      "description": "Here we discuss four main parallelism schemes used during LLM training: data parallelism, fully-sharded data parallelism (FSDP), tensor parallelism, and pipeline parallelism. For each, we calculate at what point we become bottlenecked by communication.",
+      "descriptionEn": "Here we discuss four main parallelism schemes used during LLM training: data parallelism, fully-sharded data parallelism (FSDP), tensor parallelism, and pipeline parallelism. For each, we calculate at what point we become bottlenecked by communication.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "What Do We Mean By Scaling?"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Data Parallelism"
+            },
+            {
+              "name": "Fully-Sharded Data Parallelism (FSDP)"
+            },
+            {
+              "name": "Tensor Parallelism"
+            },
+            {
+              "name": "Combining FSDP and Tensor Parallelism"
+            },
+            {
+              "name": "Pipelining"
+            },
+            {
+              "name": "Scaling Across Pods"
+            }
+          ]
+        },
+        {
+          "name": "Takeaways from LLM Training on TPUs"
+        },
+        {
+          "name": "Some Problems to Work"
+        },
+        {
+          "name": "Appendix"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Appendix A: Deriving the backward pass comms"
+            }
+          ]
+        }
+      ],
+      "previous": "Part 4: Transformers",
+      "next": "Part 6: Training LLaMA",
+      "byline": 0
+    },
+    {
+      "id": "0271",
+      "slug": "applied-training",
+      "title": "Training LLaMA 3 on TPUs",
+      "titleZh": "在 TPU 上训练 LLaMA 3",
+      "date": "2025-02-04",
+      "section": 6,
+      "subtitle": null,
+      "descriptionZh": "让我们仔细看看如何使用我们在上一节中学到的知识在 TPU v5p 上训练 LLaMA 3 模型. 它们有多大? 不同配置的训练有多昂贵? 它们是如何分片的? 让我们通过一些粗略的估算, 看看前面的章节如何映射到真实模型上.",
+      "description": "Let's take a close look at how we'd train LLaMA 3 models on TPU v5p using what we've learned in the previous section. How big are they? How expensive is training in different configurations? How are they sharded? Let's work through some back-of-the-envelope estimates for how the previous sections map onto real models.",
+      "descriptionEn": "Let's take a close look at how we'd train LLaMA 3 models on TPU v5p using what we've learned in the previous section. How big are they? How expensive is training in different configurations? How are they sharded? Let's work through some back-of-the-envelope estimates for how the previous sections map onto real models.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "What does LLaMA 3 look like?"
+        },
+        {
+          "name": "Counting parameters and FLOPs"
+        },
+        {
+          "name": "How to shard LLaMA 3-70B for training"
+        },
+        {
+          "name": "Worked Problems"
+        }
+      ],
+      "previous": "Part 5: Training",
+      "next": "Part 7: Inference",
+      "byline": 0
+    },
+    {
+      "id": "0272",
+      "slug": "inference",
+      "title": "All About Transformer Inference",
+      "titleZh": "Transformer 推理详解",
+      "date": "2025-02-04",
+      "section": 7,
+      "subtitle": null,
+      "descriptionZh": "本章从计算、带宽和内存出发分析 Transformer 推理，解释预填充和生成的不同瓶颈，讨论 KV 缓存如何影响延迟、吞吐量、并行设计和推理引擎。",
+      "description": "Performing inference on a Transformer can be very different from training. Partly this is because inference adds a new factor to consider: latency. In this section, we will go all the way from sampling a single new token from a model to efficiently scaling a large Transformer across many slices of accelerators as part of an inference engine.",
+      "descriptionEn": "Performing inference on a Transformer can be very different from training. Partly this is because inference adds a new factor to consider: latency. In this section, we will go all the way from sampling a single new token from a model to efficiently scaling a large Transformer across many slices of accelerators as part of an inference engine.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "The Basics of Transformer Inference"
+        },
+        {
+          "subsections": [
+            {
+              "name": "What do we actually want to optimize?"
+            },
+            {
+              "name": "Linear operations: what bottlenecks us?"
+            },
+            {
+              "name": "What about attention?"
+            },
+            {
+              "name": "Theoretical estimates for LLM latency and throughput"
+            },
+            {
+              "name": "What about memory?"
+            },
+            {
+              "name": "Modeling throughput and latency for LLaMA 2-13B"
+            }
+          ]
+        },
+        {
+          "name": "Tricks for Improving Generation Throughput and Latency"
+        },
+        {
+          "name": "Distributing Inference Over Multiple Accelerators"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Prefill"
+            },
+            {
+              "name": "Generation"
+            },
+            {
+              "name": "Sharding the KV cache"
+            }
+          ]
+        },
+        {
+          "name": "Designing an Effective Inference Engine"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Continuous batching"
+            },
+            {
+              "name": "Prefix caching"
+            },
+            {
+              "name": "Let's look at an implementation: JetStream"
+            }
+          ]
+        },
+        {
+          "name": "Worked Problems"
+        },
+        {
+          "name": "Appendix"
+        }
+      ],
+      "previous": "Part 6: Training LLaMA",
+      "next": "Part 8: Serving LLaMA",
+      "byline": 0
+    },
+    {
+      "id": "0273",
+      "slug": "applied-inference",
+      "title": "Serving LLaMA 3-70B on TPUs",
+      "titleZh": "在 TPU 上部署 LLaMA 3-70B 推理服务",
+      "date": "2025-02-04",
+      "section": 8,
+      "subtitle": null,
+      "descriptionZh": "以 TPU v5e 上的 LLaMA 3-70B 为例，估算参数和 KV 缓存的内存需求，比较不同精度、并行配置与批次大小的延迟和吞吐量。",
+      "description": "Let's take a close look at how we'd serve LLaMA 3-70B models on TPU v5e. How expensive are different models to serve at roofline? How large are their KV caches? What batch sizes should we use? How are the parameters and activations sharded during inference? Let's work through some back-of-the-envelope estimates for latency and throughput in production.",
+      "descriptionEn": "Let's take a close look at how we'd serve LLaMA 3-70B models on TPU v5e. How expensive are different models to serve at roofline? How large are their KV caches? What batch sizes should we use? How are the parameters and activations sharded during inference? Let's work through some back-of-the-envelope estimates for latency and throughput in production.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "What's the LLaMA Serving Story?"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Thinking about throughput"
+            },
+            {
+              "name": "What about prefill?"
+            }
+          ]
+        },
+        {
+          "name": "Visualizing the Latency Throughput Tradeoff"
+        },
+        {
+          "name": "Worked Problems"
+        }
+      ],
+      "previous": "Part 7: Inference",
+      "next": "Part 9: Profiling",
+      "byline": 0
+    },
+    {
+      "id": "0274",
+      "slug": "profiling",
+      "title": "How to Profile TPU Programs",
+      "titleZh": "如何对 TPU 程序做性能分析",
+      "date": "2025-02-04",
+      "section": 9,
+      "subtitle": null,
+      "descriptionZh": "到目前为止，本系列都在讨论理论，用硬件屋顶线做粗略估算。掌握理论能解决不少问题，但很多优化取决于实际细节。本章介绍 XLA 编译器如何工作，以及当编译器无法达到预期性能时，如何用 JAX 和 TensorBoard 的性能分析工具找出下一步怎么做。",
+      "description": "So far this series has been entirely theoretical: back-of-the-envelope calculations based on hardware rooflines. That understanding gets you far but a lot of optimization comes down to practical details: how the XLA compiler works and how to use profiling tools like the JAX/TensorBoard Profiler to figure out what to do when it fails. We discuss this here.",
+      "descriptionEn": "So far this series has been entirely theoretical: back-of-the-envelope calculations based on hardware rooflines. That understanding gets you far but a lot of optimization comes down to practical details: how the XLA compiler works and how to use profiling tools like the JAX/TensorBoard Profiler to figure out what to do when it fails. We discuss this here.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "A Thousand-Foot View of the TPU Software Stack"
+        },
+        {
+          "name": "The JAX Profiler: A Multi-Purpose TPU Profiler"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Trace Viewer"
+            },
+            {
+              "name": "How to read an XLA op"
+            },
+            {
+              "name": "Graph Viewer"
+            },
+            {
+              "name": "Looking at a real(ish) example profile"
+            },
+            {
+              "name": "Memory Profile"
+            }
+          ]
+        },
+        {
+          "name": "Worked Problems"
+        }
+      ],
+      "previous": "Part 8: Serving LLaMA",
+      "next": "Part 10: JAX",
+      "byline": 0
+    },
+    {
+      "id": "0275",
+      "slug": "jax-stuff",
+      "title": "Programming TPUs in JAX",
+      "titleZh": "在 JAX 中编程 TPU",
+      "date": "2025-02-04",
+      "section": 10,
+      "subtitle": null,
+      "descriptionZh": "如何用 JAX 为 TPU 编写高效的程序？本章有不少内容参考了 <a href='https://jax.readthedocs.io/en/latest/jep/14273-shard-map.html'>JAX 的 shard_map 提案</a>。你可以在 <a href='https://colab.sandbox.google.com/'>Google Colab</a> 上用免费的 TPU 运行本章的代码示例。",
+      "description": "How to use JAX to program TPUs efficiently! Much of this section is taken from <a href='https://jax.readthedocs.io/en/latest/jep/14273-shard-map.html'>here</a>. You can run the code examples in this section with free TPUs on <a href='https://colab.sandbox.google.com/'>Google Colab</a>.",
+      "descriptionEn": "How to use JAX to program TPUs efficiently! Much of this section is taken from <a href='https://jax.readthedocs.io/en/latest/jep/14273-shard-map.html'>here</a>. You can run the code examples in this section with free TPUs on <a href='https://colab.sandbox.google.com/'>Google Colab</a>.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "How Does Parallelism Work in JAX?"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Auto sharding mode"
+            },
+            {
+              "name": "Explicit sharding mode"
+            },
+            {
+              "name": "Manual sharding mode via shard_map"
+            }
+          ]
+        },
+        {
+          "name": "Worked Problems"
+        }
+      ],
+      "previous": "Part 9: Profiling",
+      "next": "Part 11: Conclusions",
+      "byline": 1
+    },
+    {
+      "id": "0276",
+      "slug": "conclusion",
+      "title": "Conclusions and Further Reading",
+      "titleZh": "结论与延伸阅读",
+      "date": "2025-02-04",
+      "section": 11,
+      "subtitle": null,
+      "descriptionZh": "感谢阅读！这里还有几份资料，供你继续学习。",
+      "description": "Thank you for reading! Here we'll include a few more references for further study.",
+      "descriptionEn": "Thank you for reading! Here we'll include a few more references for further study.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "Acknowledgments"
+        },
+        {
+          "name": "Further Reading"
+        },
+        {
+          "name": "Feedback"
+        }
+      ],
+      "previous": "Part 10: JAX",
+      "next": "Part 12: GPUs",
+      "byline": 0
+    },
+    {
+      "id": "0277",
+      "slug": "gpus",
+      "title": "How to Think About GPUs",
+      "titleZh": "如何理解 GPU",
+      "date": "2025-08-18",
+      "section": 12,
+      "subtitle": null,
+      "descriptionZh": "我们在 Google 很喜欢 TPU，也同样欣赏 GPU。这一章探讨 GPU 的方方面面，包括单芯片的工作方式、芯片如何互连，以及这些硬件特性对大语言模型有什么影响，尤其是与 TPU 相比。NVIDIA、AMD、Intel 等厂商都有多种 GPU 架构，本章聚焦 NVIDIA GPU。阅读前建议先完成 <a href='/posts/0267/'>第 2 章</a>和<a href='/posts/0270/'>第 5 章</a>。",
+      "description": "We love TPUs at Google, but GPUs are great too. This chapter takes a deep dive into the world of GPUs – how each chip works, how they're networked together, and what that means for LLMs, especially compared to TPUs. While there are a multitude of GPU architectures from NVIDIA, AMD, Intel, and others, here we will focus on NVIDIA GPUs. This section builds on <a href='/posts/0267/'>Chapter 2</a> and <a href='/posts/0270/'>Chapter 5</a>, so you are encouraged to read them first.",
+      "descriptionEn": "We love TPUs at Google, but GPUs are great too. This chapter takes a deep dive into the world of GPUs – how each chip works, how they're networked together, and what that means for LLMs, especially compared to TPUs. While there are a multitude of GPU architectures from NVIDIA, AMD, Intel, and others, here we will focus on NVIDIA GPUs. This section builds on <a href='/en/posts/0267/'>Chapter 2</a> and <a href='/en/posts/0270/'>Chapter 5</a>, so you are encouraged to read them first.",
+      "subtitleZh": null,
+      "toc": [
+        {
+          "name": "What Is a GPU?"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Memory"
+            },
+            {
+              "name": "Summary of GPU specs"
+            },
+            {
+              "name": "GPUs vs. TPUs at the chip level"
+            },
+            {
+              "name": "Quiz 1: GPU hardware"
+            }
+          ]
+        },
+        {
+          "name": "Networking"
+        },
+        {
+          "subsections": [
+            {
+              "name": "At the node level"
+            },
+            {
+              "name": "Quiz 2: GPU nodes"
+            },
+            {
+              "name": "Beyond the node level"
+            },
+            {
+              "name": "Quiz 3: Beyond the node level"
+            }
+          ]
+        },
+        {
+          "name": "How Do Collectives Work on GPUs?"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Intra-node collectives"
+            },
+            {
+              "name": "Cross-node collectives"
+            },
+            {
+              "name": "Quiz 4: Collectives"
+            }
+          ]
+        },
+        {
+          "name": "Rooflines for LLM Scaling on GPUs"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Data Parallelism"
+            },
+            {
+              "name": "Tensor Parallelism"
+            },
+            {
+              "name": "Expert Parallelism"
+            },
+            {
+              "name": "Pipeline Parallelism"
+            },
+            {
+              "name": "Examples"
+            },
+            {
+              "name": "TLDR of LLM scaling on GPUs"
+            },
+            {
+              "name": "Quiz 5: LLM rooflines"
+            }
+          ]
+        },
+        {
+          "name": "Acknowledgements and Further Reading"
+        },
+        {
+          "name": "Appendix"
+        },
+        {
+          "subsections": [
+            {
+              "name": "Appendix A: How does this change with GB200?"
+            },
+            {
+              "name": "Appendix B: More networking details"
+            }
+          ]
+        }
+      ],
+      "previous": "Part 11: Conclusion",
+      "next": "The End",
+      "byline": 2
+    }
+  ],
+  "bylines": [
+    [
+      {
+        "name": "Jacob Austin",
+        "url": "https://www.jacobaustin.org/",
+        "affiliation": "Google DeepMind"
+      },
+      {
+        "name": "Sholto Douglas",
+        "url": "https://x.com/_sholtodouglas",
+        "affiliation": null
+      },
+      {
+        "name": "Roy Frostig",
+        "url": "https://cs.stanford.edu/~rfrostig/",
+        "affiliation": null
+      },
+      {
+        "name": "Anselm Levskaya",
+        "url": "https://anselmlevskaya.com/",
+        "affiliation": null
+      },
+      {
+        "name": "Charlie Chen",
+        "url": "https://x.com/charliexychen",
+        "affiliation": null
+      },
+      {
+        "name": "Sharad Vikram",
+        "url": "https://sharadvikram.com/",
+        "affiliation": null
+      },
+      {
+        "name": "Federico Lebron",
+        "url": "https://fedelebron.com/",
+        "affiliation": null
+      },
+      {
+        "name": "Peter Choy",
+        "url": "https://x.com/pchoy95",
+        "affiliation": null
+      },
+      {
+        "name": "Vinay Ramasesh",
+        "url": "https://x.com/vinayramasesh",
+        "affiliation": null
+      },
+      {
+        "name": "Albert Webson",
+        "url": "https://representation.ai/",
+        "affiliation": null
+      },
+      {
+        "name": "Reiner Pope*",
+        "url": "https://x.com/reinerpope",
+        "affiliation": null
+      }
+    ],
+    [
+      {
+        "name": "Jacob Austin",
+        "url": "https://www.jacobaustin.org/",
+        "affiliation": "Google DeepMind"
+      },
+      {
+        "name": "Sholto Douglas",
+        "url": "https://x.com/_sholtodouglas",
+        "affiliation": null
+      },
+      {
+        "name": "Roy Frostig",
+        "url": "https://cs.stanford.edu/~rfrostig/",
+        "affiliation": null
+      },
+      {
+        "name": "Anselm Levskaya",
+        "url": "https://anselmlevskaya.com/",
+        "affiliation": null
+      },
+      {
+        "name": "Charlie Chen",
+        "url": "https://x.com/charliexychen",
+        "affiliation": null
+      },
+      {
+        "name": "Sharad Vikram",
+        "url": "https://sharadvikram.com/",
+        "affiliation": null
+      },
+      {
+        "name": "Federico Lebron",
+        "url": "https://fedelebron.com/",
+        "affiliation": null
+      },
+      {
+        "name": "Peter Choy",
+        "url": "https://x.com/pchoy95",
+        "affiliation": null
+      },
+      {
+        "name": "Vinay Ramasesh",
+        "url": "https://x.com/vinayramasesh",
+        "affiliation": null
+      },
+      {
+        "name": "Albert Webson",
+        "url": "https://representation.ai/",
+        "affiliation": null
+      },
+      {
+        "name": "Yash Katariya",
+        "url": "https://x.com/yashk2810",
+        "affiliation": null
+      },
+      {
+        "name": "Reiner Pope*",
+        "url": "https://x.com/reinerpope",
+        "affiliation": null
+      }
+    ],
+    [
+      {
+        "name": "Jacob Austin†",
+        "url": "https://www.jacobaustin.org/",
+        "affiliation": "<sup>†</sup>Google DeepMind"
+      },
+      {
+        "name": "Swapnil Patil†",
+        "url": "https://www.linkedin.com/in/swapnil-patil-5b47a068",
+        "affiliation": null
+      },
+      {
+        "name": "Adam Paszke†",
+        "url": "https://x.com/apaszke",
+        "affiliation": null
+      },
+      {
+        "name": "Reiner Pope*",
+        "url": "https://x.com/reinerpope",
+        "affiliation": "<sup>*</sup>MatX"
+      }
+    ]
+  ]
+}

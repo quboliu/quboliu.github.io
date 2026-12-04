@@ -165,7 +165,7 @@ for (const file of postFiles) {
       checkLocalAsset(file, absoluteLine, src);
     }
 
-    if (/\{:\s*[^}]+}/.test(scanLine)) {
+    if (/(?<!\S)\{:\s*[^}]+}/.test(scanLine)) {
       report(file, absoluteLine, "contains an unrendered migration style attribute");
     }
     if (

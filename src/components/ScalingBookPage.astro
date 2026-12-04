@@ -1,0 +1,509 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import PostLayout from "@/layouts/PostLayout.astro";
+import { getEnglishPost } from "@/utils/getEnglishPost";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { slug } from "github-slugger";
+import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import IconMoon from "@/assets/icons/IconMoon.svg";
+import BilingualTitle from "@/components/BilingualTitle.astro";
+import book from "@/data/scalingBook.json";
+import { editionRoutes, getEditionLocale } from "@/utils/contentEdition";
+import "@/styles/scaling-book.css";
+
+type Chapter = (typeof book.chapters)[number];
+type TocEntry = { name?: string; subsections?: { name: string }[] };
+type Props = { chapter: Chapter; post: CollectionEntry<"posts"> };
+
+const { chapter, post } = Astro.props;
+const locale = getEditionLocale(Astro.url.pathname);
+const english = locale === "en";
+const englishEdition = await getEnglishPost(post.id);
+const { Content, headings } = await render(
+  english && englishEdition ? englishEdition : post
+);
+const originalDescription = chapter.descriptionZh;
+const description = english ? chapter.descriptionEn : chapter.description;
+const editions = editionRoutes(Astro.url.pathname);
+const chapters = book.chapters;
+const prev = chapters[chapter.section - 1];
+const next = chapters[chapter.section + 1];
+const authors = book.bylines[chapter.byline];
+const authorRows = Math.ceil(authors.length / 2);
+const title = chapter.title + (english ? "" : "｜" + chapter.titleZh);
+const titleOf = (entry: Chapter) => (english ? entry.title : entry.titleZh);
+const url = (entry: Chapter) =>
+  getRelativeLocaleUrl(locale, `posts/${entry.id}/`);
+const originalDate = new Date(chapter.date + "T00:00:00Z");
+const officialPage = new URL(
+  chapter.slug === "index" ? "./" : chapter.slug + "/",
+  "https://jax-ml.github.io/scaling-book/"
+);
+const citation =
+  'Austin et al., "How to Scale Your Model", Google DeepMind, online, 2025.';
+const bibtex = `@article{scaling-book,
+  title = {How to Scale Your Model},
+  author = {Austin, Jacob and Douglas, Sholto and Frostig, Roy and Levskaya, Anselm and Chen, Charlie and Vikram, Sharad
+    and Lebron, Federico and Choy, Peter and Ramasesh, Vinay and Webson, Albert and Pope, Reiner},
+  publisher = {Google DeepMind},
+  howpublished = {Online},
+  note = {Retrieved from https://jax-ml.github.io/scaling-book/},
+  year = {2025}
+}`;
+const date = new Intl.DateTimeFormat(english ? "en-US" : "zh-CN", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(originalDate);
+
+function tocLink(name: string) {
+  const heading = headings.find(h => h.text.split("｜")[0].trim() === name);
+  const chinese = heading?.text.split("｜")[1]?.trim();
+  const anchor =
+    name === "Manual sharding mode via shard_map"
+      ? "manual-sharding-mode-via-shard-map"
+      : heading
+        ? english
+          ? heading.slug
+          : slug(heading.text.split("｜")[0].trim())
+        : undefined;
+  return {
+    url:
+      "#" +
+      (anchor ??
+        (name === "Appendix" && chapter.slug === "gpus"
+          ? "appendix-a-how-does-this-change-with-gb200"
+          : slug(name))),
+    chinese,
+  };
+}
+---
+
+<PostLayout
+  title={title}
+  description={english
+    ? englishEdition.data.description
+    : post.data.description}
+  pubDatetime={post.data.pubDatetime}
+  headline={title}
+>
+  <div class="scaling-book">
+    <a class="book-skip" href="#main-content"
+      >{english ? "Skip to content" : "跳到正文"}</a
+    >
+    <header class="book-navbar">
+      <div>
+        <a class="book-brand" href={url(chapters[0])}>How To Scale Your Model</a
+        >
+        <nav aria-label={english ? "Book navigation" : "本书导航"}>
+          {
+            prev && (
+              <a
+                class="book-part-nav"
+                href={url(prev)}
+                aria-label={english ? "Previous Part" : "上一章"}
+              >
+                <>
+                  <span>{english ? "Previous Part" : "上一章"}</span>
+                  <span aria-hidden="true">‹</span>
+                </>
+              </a>
+            )
+          }
+          {
+            next && (
+              <a
+                class="book-part-nav"
+                href={url(next)}
+                aria-label={english ? "Next Part" : "下一章"}
+              >
+                <>
+                  <span>{english ? "Next Part" : "下一章"}</span>
+                  <span aria-hidden="true">›</span>
+                </>
+              </a>
+            )
+          }
+          <details class="book-menu">
+            <summary aria-label={english ? "Sections" : "章节"}>
+              <span>{english ? "Sections" : "章节"}</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"
+                ><path
+                  fill="currentColor"
+                  d="M1 3h2v2H1zm4 0h10v2H5zM1 7h2v2H1zm4 0h10v2H5zm-4 4h2v2H1zm4 0h10v2H5z"
+                ></path></svg
+              >
+            </summary>
+            <ul>
+              {
+                chapters.map(entry => (
+                  <li>
+                    <a
+                      href={url(entry)}
+                      aria-current={
+                        entry.id === chapter.id ? "page" : undefined
+                      }
+                    >
+                      {entry.section}. {titleOf(entry)}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
+          <button
+            id="theme-btn"
+            type="button"
+            title={english ? "Change theme" : "切换主题"}
+          >
+            <IconMoon class="book-moon" />
+            <IconSunHigh class="book-sun" />
+          </button>
+          <a
+            href={english ? editions.original : editions.english}
+            hreflang={english ? "zh-CN" : "en"}
+            lang={english ? "zh-CN" : "en"}
+            data-edition-switch
+          >
+            {english ? "中文" : "English"}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    {
+      post.body?.includes("[^book-") && (
+        <details class="book-note-settings">
+          <summary
+            aria-label={english ? "Display settings" : "显示设置"}
+            title={english ? "Display settings" : "显示设置"}
+          >
+            ⚙
+          </summary>
+          <label>
+            <input type="checkbox" data-book-sidenotes />
+            {english ? "Tufte footnotes" : "页边脚注"}
+          </label>
+        </details>
+      )
+    }
+    <main id="main-content" data-pagefind-body>
+      <div class="book-title">
+        <h1 class:list={[{ "bilingual-heading": !english }]}>
+          <BilingualTitle {title} bilingual={!english} />
+        </h1>
+        {
+          chapter.subtitle ? (
+            <div class="book-subtitle">
+              <p lang="en">{chapter.subtitle}</p>
+              {!english && <p lang="zh-CN">{chapter.subtitleZh}</p>}
+            </div>
+          ) : (
+            <p class="book-subtitle">
+              {english
+                ? `Part ${chapter.section} of `
+                : `第 ${chapter.section} 章 · `}
+              <a href={url(chapters[0])}>How To Scale Your Model</a>
+              <span class="book-subtitle-links">
+                {" ("}
+                {prev && (
+                  <a href={url(prev)}>
+                    {english ? chapter.previous : titleOf(prev)}
+                  </a>
+                )}
+                {prev && next && " | "}
+                {next && (
+                  <a href={url(next)}>
+                    {english ? chapter.next : titleOf(next)}
+                  </a>
+                )}
+                {")"}
+              </span>
+            </p>
+          )
+        }
+        <p lang="en" set:html={description} />
+        {!english && <p lang="zh-CN" set:html={originalDescription} />}
+      </div>
+
+      <div class="book-byline">
+        <div>
+          <section class="book-authors" style={`--author-rows: ${authorRows}`}>
+            <h2>{english ? "Authors" : "作者"}</h2>
+            {
+              authors.map(author => (
+                <a href={author.url}>
+                  {author.name.endsWith("*") ? (
+                    <>
+                      {author.name.slice(0, -1)}
+                      <sup>*</sup>
+                    </>
+                  ) : (
+                    author.name
+                  )}
+                </a>
+              ))
+            }
+          </section>
+          <section>
+            <h2>{english ? "Affiliation" : "机构"}</h2>
+            {
+              authors
+                .filter(author => author.affiliation)
+                .map(author => <p set:html={author.affiliation} />)
+            }
+          </section>
+          <section>
+            <h2>{english ? "Published" : "原作发表"}</h2>
+            <time datetime={chapter.date}>{date}</time>
+          </section>
+        </div>
+      </div>
+
+      <div class="book-body">
+        <nav
+          class="book-contents"
+          aria-label={english ? "Contents" : "本章目录"}
+        >
+          <h2>{english ? "Contents" : "本章目录"}</h2>
+          {
+            chapter.toc.map((item: TocEntry) => (
+              <>
+                {item.name && (
+                  <a class="book-toc-section" href={tocLink(item.name).url}>
+                    {item.name}
+                    {!english && tocLink(item.name).chinese && (
+                      <span lang="zh-CN">{tocLink(item.name).chinese}</span>
+                    )}
+                  </a>
+                )}
+                {item.subsections && (
+                  <ul>
+                    {item.subsections.map(entry => (
+                      <li>
+                        <a href={tocLink(entry.name).url}>
+                          {entry.name}
+                          {!english && tocLink(entry.name).chinese && (
+                            <span lang="zh-CN">
+                              {tocLink(entry.name).chinese}
+                            </span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            ))
+          }
+        </nav>
+        <article
+          id="article"
+          class="book-article"
+          lang={english ? "en" : "zh-CN"}
+        >
+          <Content />
+        </article>
+        <aside
+          class="book-sidenotes"
+          aria-label={english ? "Footnotes" : "页边脚注"}
+          hidden
+        >
+        </aside>
+      </div>
+      <div class="book-appendix">
+        {
+          authors.some(author => author.name.endsWith("*")) && (
+            <section>
+              <h2>{english ? "Miscellaneous" : "补充说明"}</h2>
+              <p lang="en">
+                <sup>*</sup>Work done at Google DeepMind, now at MatX.
+              </p>
+              {!english && (
+                <p lang="zh-CN">
+                  <sup>*</sup>这项工作完成于 Google DeepMind，现任职于 MatX。
+                </p>
+              )}
+            </section>
+          )
+        }
+        <section>
+          <h2>{english ? "Citation" : "引用"}</h2>
+          <p lang="en">
+            For attribution in academic contexts, please cite this work as:
+          </p>
+          {!english && <p lang="zh-CN">学术写作中请按以下格式引用本书。</p>}
+          <pre><code>{citation}</code></pre>
+          <p lang="en">or as a BibTeX entry:</p>
+          {!english && <p lang="zh-CN">也可使用以下 BibTeX 条目。</p>}
+          <pre><code>{bibtex}</code></pre>
+          <a href={officialPage.href}
+            >{english ? "Original chapter and discussion" : "原版章节与讨论"}</a
+          >
+        </section>
+      </div>
+    </main>
+
+    <div class="book-footnote-popup" popover="auto"></div>
+
+    <footer class="book-footer">
+      <a href={getRelativeLocaleUrl(locale, "reposts/")}
+        >{english ? "Reposts" : "转载"}</a
+      >
+      <span> · </span>
+      <a href="/scaling-book-assets/LICENSE.txt">MIT License</a>
+    </footer>
+  </div>
+</PostLayout>
+
+<script>
+  document.addEventListener(
+    "click",
+    event => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>(
+        ".scaling-book [data-edition-switch]"
+      );
+      if (!link) return;
+      const url = new URL(link.href);
+      const current = Array.from(
+        document.querySelectorAll<HTMLElement>(".book-article [id]")
+      ).find(
+        element =>
+          new URL("#" + element.id, location.href).hash === location.hash
+      );
+      url.hash =
+        current?.querySelector<HTMLElement>(".bilingual-anchor-alias")?.id ??
+        location.hash;
+      url.search = location.search;
+      link.href = url.href;
+    },
+    { capture: true }
+  );
+
+  document.addEventListener("astro:page-load", () => {
+    const book = document.querySelector(".scaling-book");
+    if (!book) return;
+    const chinese = document.documentElement.lang !== "en";
+
+    for (const code of book.querySelectorAll<HTMLElement>(
+      ".book-article pre > code"
+    )) {
+      const pre = code.parentElement!;
+      if (pre.parentElement?.classList.contains("book-code")) continue;
+      const wrapper = document.createElement("div");
+      wrapper.className = "book-code";
+      pre.before(wrapper);
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = chinese ? "复制" : "Copy";
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        button.textContent = chinese ? "已复制" : "Copied";
+        setTimeout(
+          () => (button.textContent = chinese ? "复制" : "Copy"),
+          1500
+        );
+      });
+      wrapper.append(pre, button);
+    }
+
+    function copyNote(note: HTMLElement) {
+      const clone = note.cloneNode(true) as HTMLElement;
+      clone
+        .querySelectorAll("[data-footnote-backref]")
+        .forEach(link => link.remove());
+      clone
+        .querySelectorAll("[id]")
+        .forEach(child => child.removeAttribute("id"));
+      return clone;
+    }
+
+    const article = book.querySelector<HTMLElement>(".book-article");
+    const gutter = book.querySelector<HTMLElement>(".book-sidenotes");
+    const toggle = book.querySelector<HTMLInputElement>(
+      "[data-book-sidenotes]"
+    );
+    if (article && gutter && toggle) {
+      const breakpoint = matchMedia("(min-width: 1000px)");
+      const preference = "scaling-book-sidenotes";
+      toggle.checked = localStorage.getItem(preference) === "true";
+      const placeNotes = () => {
+        const active = toggle.checked && breakpoint.matches;
+        gutter.hidden = !active;
+        book.classList.toggle("book-with-sidenotes", active);
+        gutter.replaceChildren();
+        if (!active) return;
+        const top = gutter.getBoundingClientRect().top;
+        let offset = 0;
+        for (const reference of article.querySelectorAll<HTMLAnchorElement>(
+          "a[data-footnote-ref]"
+        )) {
+          if (!reference.getClientRects().length) continue;
+          const note = document.getElementById(reference.hash.slice(1));
+          if (!note) continue;
+          const entry = document.createElement("div");
+          entry.className = "book-sidenote";
+          const number = document.createElement("sup");
+          number.textContent = reference.textContent;
+          entry.append(number, ...copyNote(note).childNodes);
+          offset = Math.max(
+            offset,
+            reference.getBoundingClientRect().top - top
+          );
+          entry.style.top = offset + "px";
+          gutter.append(entry);
+          offset += entry.offsetHeight + 12;
+        }
+      };
+      toggle.addEventListener("change", () => {
+        localStorage.setItem(preference, String(toggle.checked));
+        placeNotes();
+      });
+      const observer = new ResizeObserver(placeNotes);
+      observer.observe(article);
+      breakpoint.addEventListener("change", placeNotes);
+      document.addEventListener(
+        "astro:before-swap",
+        () => {
+          breakpoint.removeEventListener("change", placeNotes);
+          observer.disconnect();
+        },
+        { once: true }
+      );
+      placeNotes();
+    }
+
+    const popup = book.querySelector<HTMLElement>(".book-footnote-popup");
+    if (!popup?.showPopover || popup.dataset.ready) return;
+    popup.dataset.ready = "true";
+    book.querySelector(".book-article")?.addEventListener("click", event => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>(
+        'a[href^="#user-content-fn-book-"]'
+      );
+      if (!link) return;
+      const note = document.getElementById(link.hash.slice(1));
+      if (!note) return;
+      event.preventDefault();
+
+      popup.replaceChildren(...copyNote(note).childNodes);
+      popup.showPopover();
+
+      const marker = link.getBoundingClientRect();
+      const left = Math.max(
+        16,
+        Math.min(marker.left, innerWidth - popup.offsetWidth - 16)
+      );
+      const below = marker.bottom + 8;
+      const top =
+        below + popup.offsetHeight < innerHeight
+          ? below
+          : Math.max(16, marker.top - popup.offsetHeight - 8);
+      popup.style.left = left + "px";
+      popup.style.top = top + "px";
+    });
+  });
+</script>
