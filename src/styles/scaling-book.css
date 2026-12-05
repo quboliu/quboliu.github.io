@@ -34,8 +34,8 @@
   --book-takeaway: #d2e7fd;
   --book-announce: #fdf8d2;
   --book-width: 704px;
-  min-height: 100svh;
-  padding-top: 57px;
+  position: relative;
+  flex: 1;
   background: var(--book-bg);
   color: var(--book-text);
   font-synthesis-style: auto;
@@ -75,53 +75,31 @@
   hyphens: auto;
 }
 
-.scaling-book .book-skip {
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: 51;
-  transform: translateY(-200%);
-  background: var(--book-bg);
+.scaling-book [lang|="zh"]:not(.book-article),
+.scaling-book .book-article .translator-note {
+  font-family: var(--font-bilingual-zh);
+  font-synthesis-style: none;
 }
 
-.scaling-book .book-skip:focus {
-  transform: none;
-}
-
-.scaling-book .book-navbar {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 40;
-  background: var(--book-bg);
+.scaling-book .book-chapter-nav {
+  width: min(calc(100% - 32px), var(--book-width));
+  margin-inline: auto;
+  padding-block: 0.75em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25em 1em;
   border-bottom: 1px solid var(--book-divider);
 }
-
-.scaling-book .book-navbar > div {
-  width: min(100%, 930px);
-  min-height: 56px;
-  margin-inline: auto;
-  padding-inline: 15px;
+.scaling-book .book-chapter-nav > div {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25em 1em;
+  margin-inline-start: auto;
 }
 
-.scaling-book .book-navbar a {
-  color: inherit;
-}
-.scaling-book .book-brand {
-  font-size: 20px;
-  white-space: nowrap;
-}
-.scaling-book .book-navbar nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.scaling-book .book-part-nav span + span {
-  display: none;
-}
 .scaling-book .book-menu {
   position: relative;
 }
@@ -159,21 +137,6 @@
 .scaling-book .book-menu [aria-current="page"] {
   color: var(--book-accent);
 }
-.scaling-book #theme-btn {
-  cursor: pointer;
-}
-.scaling-book #theme-btn svg {
-  width: 14px;
-  height: 14px;
-}
-.scaling-book .book-sun,
-:root[data-theme="dark"] .scaling-book .book-moon {
-  display: none;
-}
-:root[data-theme="dark"] .scaling-book .book-sun {
-  display: block;
-}
-
 .scaling-book .book-title,
 .scaling-book .book-byline > div,
 .scaling-book .book-article {
@@ -550,23 +513,6 @@
   .scaling-book .book-authors {
     column-gap: 8px;
   }
-  .scaling-book .book-navbar > div {
-    min-height: 42px;
-    column-gap: 8px;
-    flex-wrap: nowrap;
-  }
-  .scaling-book .book-navbar nav {
-    gap: 0.65em;
-    min-height: 30px;
-    margin-inline-start: auto;
-  }
-  .scaling-book .book-part-nav span:first-child {
-    display: none;
-  }
-  .scaling-book .book-part-nav span + span {
-    display: inline;
-    font-size: 1.3em;
-  }
 }
 
 .scaling-book .book-article figure img {
@@ -603,12 +549,8 @@
   margin-block-start: 0.2em;
 }
 
-/* Match the Distill byline grid and keep the book controls on one row on phones. */
 .scaling-book :is(h1, h2, h3, h4, h5, h6, strong, th) {
   color: var(--book-text);
-}
-.scaling-book .book-menu svg {
-  display: none;
 }
 .scaling-book .book-article .astro-code,
 .scaling-book .book-article .astro-code span {
@@ -617,27 +559,6 @@
 :root[data-theme="dark"] .scaling-book .book-article .astro-code,
 :root[data-theme="dark"] .scaling-book .book-article .astro-code span {
   color: var(--shiki-dark, var(--book-text));
-}
-
-@media (max-width: 575px) {
-  .scaling-book .book-brand {
-    font-size: 17.5px;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .scaling-book .book-navbar nav {
-    flex: none;
-  }
-  .scaling-book .book-menu svg {
-    display: inline-block;
-    width: 13px;
-    height: 13px;
-    vertical-align: middle;
-  }
-  .scaling-book .book-menu summary span {
-    display: none;
-  }
 }
 
 .scaling-book .book-code {
@@ -689,7 +610,7 @@
 .scaling-book .book-note-settings {
   display: none;
   position: absolute;
-  top: 76px;
+  top: 12px;
   right: 26px;
   z-index: 2;
   color: var(--book-muted);

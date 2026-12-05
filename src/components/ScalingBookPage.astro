@@ -4,11 +4,10 @@ import PostLayout from "@/layouts/PostLayout.astro";
 import { getEnglishPost } from "@/utils/getEnglishPost";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { slug } from "github-slugger";
-import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
-import IconMoon from "@/assets/icons/IconMoon.svg";
+import Header from "@/components/Header.astro";
 import BilingualTitle from "@/components/BilingualTitle.astro";
 import book from "@/data/scalingBook.json";
-import { editionRoutes, getEditionLocale } from "@/utils/contentEdition";
+import { getEditionLocale } from "@/utils/contentEdition";
 import "@/styles/scaling-book.css";
 
 type Chapter = (typeof book.chapters)[number];
@@ -24,7 +23,6 @@ const { Content, headings } = await render(
 );
 const originalDescription = chapter.descriptionZh;
 const description = english ? chapter.descriptionEn : chapter.description;
-const editions = editionRoutes(Astro.url.pathname);
 const chapters = book.chapters;
 const prev = chapters[chapter.section - 1];
 const next = chapters[chapter.section + 1];
@@ -88,93 +86,42 @@ function tocLink(name: string) {
   pubDatetime={post.data.pubDatetime}
   headline={title}
 >
+  <Header activeSection="reposts" preservePostAnchor />
   <div class="scaling-book">
-    <a class="book-skip" href="#main-content"
-      >{english ? "Skip to content" : "跳到正文"}</a
+    <nav
+      class="book-chapter-nav"
+      lang={locale}
+      aria-label={english ? "Book navigation" : "本书导航"}
     >
-    <header class="book-navbar">
+      <a href={url(chapters[0]) + "#links-to-sections"}
+        >{english ? "Book contents" : "全书目录"}</a
+      >
       <div>
-        <a class="book-brand" href={url(chapters[0])}>How To Scale Your Model</a
-        >
-        <nav aria-label={english ? "Book navigation" : "本书导航"}>
-          {
-            prev && (
-              <a
-                class="book-part-nav"
-                href={url(prev)}
-                aria-label={english ? "Previous Part" : "上一章"}
-              >
-                <>
-                  <span>{english ? "Previous Part" : "上一章"}</span>
-                  <span aria-hidden="true">‹</span>
-                </>
-              </a>
-            )
-          }
-          {
-            next && (
-              <a
-                class="book-part-nav"
-                href={url(next)}
-                aria-label={english ? "Next Part" : "下一章"}
-              >
-                <>
-                  <span>{english ? "Next Part" : "下一章"}</span>
-                  <span aria-hidden="true">›</span>
-                </>
-              </a>
-            )
-          }
-          <details class="book-menu">
-            <summary aria-label={english ? "Sections" : "章节"}>
-              <span>{english ? "Sections" : "章节"}</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true"
-                ><path
-                  fill="currentColor"
-                  d="M1 3h2v2H1zm4 0h10v2H5zM1 7h2v2H1zm4 0h10v2H5zm-4 4h2v2H1zm4 0h10v2H5z"
-                ></path></svg
-              >
-            </summary>
-            <ul>
-              {
-                chapters.map(entry => (
-                  <li>
-                    <a
-                      href={url(entry)}
-                      aria-current={
-                        entry.id === chapter.id ? "page" : undefined
-                      }
-                    >
-                      {entry.section}. {titleOf(entry)}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </details>
-          <button
-            id="theme-btn"
-            type="button"
-            title={english ? "Change theme" : "切换主题"}
-          >
-            <IconMoon class="book-moon" />
-            <IconSunHigh class="book-sun" />
-          </button>
-          <a
-            href={english ? editions.original : editions.english}
-            hreflang={english ? "zh-CN" : "en"}
-            lang={english ? "zh-CN" : "en"}
-            data-edition-switch
-          >
-            {english ? "中文" : "English"}
-          </a>
-        </nav>
+        {prev && <a href={url(prev)}>{english ? "Previous Part" : "上一章"}</a>}
+        {next && <a href={url(next)}>{english ? "Next Part" : "下一章"}</a>}
+        <details class="book-menu">
+          <summary>{english ? "Sections" : "章节"}</summary>
+          <ul>
+            {
+              chapters.map(entry => (
+                <li>
+                  <a
+                    href={url(entry)}
+                    aria-current={entry.id === chapter.id ? "page" : undefined}
+                  >
+                    {entry.section}. {titleOf(entry)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
       </div>
-    </header>
+    </nav>
 
     {
       post.body?.includes("[^book-") && (
-        <details class="book-note-settings">
+        <details class="book-note-settings" lang={locale}>
           <summary
             aria-label={english ? "Display settings" : "显示设置"}
             title={english ? "Display settings" : "显示设置"}
@@ -233,7 +180,7 @@ function tocLink(name: string) {
       <div class="book-byline">
         <div>
           <section class="book-authors" style={`--author-rows: ${authorRows}`}>
-            <h2>{english ? "Authors" : "作者"}</h2>
+            <h2 lang={locale}>{english ? "Authors" : "作者"}</h2>
             {
               authors.map(author => (
                 <a href={author.url}>
@@ -250,7 +197,7 @@ function tocLink(name: string) {
             }
           </section>
           <section>
-            <h2>{english ? "Affiliation" : "机构"}</h2>
+            <h2 lang={locale}>{english ? "Affiliation" : "机构"}</h2>
             {
               authors
                 .filter(author => author.affiliation)
@@ -258,7 +205,7 @@ function tocLink(name: string) {
             }
           </section>
           <section>
-            <h2>{english ? "Published" : "原作发表"}</h2>
+            <h2 lang={locale}>{english ? "Published" : "原作发表"}</h2>
             <time datetime={chapter.date}>{date}</time>
           </section>
         </div>
@@ -269,7 +216,7 @@ function tocLink(name: string) {
           class="book-contents"
           aria-label={english ? "Contents" : "本章目录"}
         >
-          <h2>{english ? "Contents" : "本章目录"}</h2>
+          <h2 lang={locale}>{english ? "Contents" : "本章目录"}</h2>
           {
             chapter.toc.map((item: TocEntry) => (
               <>
@@ -319,7 +266,7 @@ function tocLink(name: string) {
         {
           authors.some(author => author.name.endsWith("*")) && (
             <section>
-              <h2>{english ? "Miscellaneous" : "补充说明"}</h2>
+              <h2 lang={locale}>{english ? "Miscellaneous" : "补充说明"}</h2>
               <p lang="en">
                 <sup>*</sup>Work done at Google DeepMind, now at MatX.
               </p>
@@ -332,7 +279,7 @@ function tocLink(name: string) {
           )
         }
         <section>
-          <h2>{english ? "Citation" : "引用"}</h2>
+          <h2 lang={locale}>{english ? "Citation" : "引用"}</h2>
           <p lang="en">
             For attribution in academic contexts, please cite this work as:
           </p>
@@ -341,7 +288,7 @@ function tocLink(name: string) {
           <p lang="en">or as a BibTeX entry:</p>
           {!english && <p lang="zh-CN">也可使用以下 BibTeX 条目。</p>}
           <pre><code>{bibtex}</code></pre>
-          <a href={officialPage.href}
+          <a lang={locale} href={officialPage.href}
             >{english ? "Original chapter and discussion" : "原版章节与讨论"}</a
           >
         </section>
@@ -351,7 +298,7 @@ function tocLink(name: string) {
     <div class="book-footnote-popup" popover="auto"></div>
 
     <footer class="book-footer">
-      <a href={getRelativeLocaleUrl(locale, "reposts/")}
+      <a lang={locale} href={getRelativeLocaleUrl(locale, "reposts/")}
         >{english ? "Reposts" : "转载"}</a
       >
       <span> · </span>
@@ -361,30 +308,6 @@ function tocLink(name: string) {
 </PostLayout>
 
 <script>
-  document.addEventListener(
-    "click",
-    event => {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest<HTMLAnchorElement>(
-        ".scaling-book [data-edition-switch]"
-      );
-      if (!link) return;
-      const url = new URL(link.href);
-      const current = Array.from(
-        document.querySelectorAll<HTMLElement>(".book-article [id]")
-      ).find(
-        element =>
-          new URL("#" + element.id, location.href).hash === location.hash
-      );
-      url.hash =
-        current?.querySelector<HTMLElement>(".bilingual-anchor-alias")?.id ??
-        location.hash;
-      url.search = location.search;
-      link.href = url.href;
-    },
-    { capture: true }
-  );
-
   document.addEventListener("astro:page-load", () => {
     const book = document.querySelector(".scaling-book");
     if (!book) return;

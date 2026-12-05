@@ -15,9 +15,10 @@ const { site, features } = config;
 
 type Props = {
   activeSection?: "posts" | "reposts";
+  preservePostAnchor?: boolean;
 };
 
-const { activeSection } = Astro.props;
+const { activeSection, preservePostAnchor = false } = Astro.props;
 
 const locale = getEditionLocale(Astro.url.pathname);
 const t = useTranslations(locale);
@@ -103,9 +104,11 @@ const navItems = [
         lang={english ? "zh-CN" : "en"}
         data-edition-switch
         data-astro-reload={currentPath === "/search" ? true : undefined}
-        data-paired-anchor={!/^\/posts\/\d+$/.test(currentPath)
+        data-paired-anchor={preservePostAnchor ||
+        !/^\/posts\/\d+$/.test(currentPath)
           ? ""
           : undefined}
+        data-post-anchor-alias={preservePostAnchor ? "" : undefined}
         data-jottings-switch={currentPath === "/jottings" ? "" : undefined}
         class="text-accent inline-block min-w-17 shrink-0 px-1 text-center whitespace-nowrap no-underline hover:underline"
       >
@@ -153,6 +156,18 @@ const navItems = [
       const url = new URL(link.href);
       url.search = location.search;
       if (link.hasAttribute("data-paired-anchor")) url.hash = location.hash;
+      if (url.hash && link.hasAttribute("data-post-anchor-alias")) {
+        const heading = Array.from(
+          document.querySelectorAll<HTMLElement>(
+            "#article .bilingual-heading[id]"
+          )
+        ).find(
+          element => new URL("#" + element.id, location.href).hash === url.hash
+        );
+        url.hash =
+          heading?.querySelector<HTMLElement>(".bilingual-anchor-alias")?.id ??
+          url.hash;
+      }
 
       if (
         link.hasAttribute("data-jottings-switch") &&
