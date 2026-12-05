@@ -1,0 +1,91 @@
+---
+import plot from "./roofline.svg?raw";
+
+interface Props {
+  bilingual?: boolean;
+}
+
+const { bilingual = false } = Astro.props;
+---
+
+<figure class="inference-roofline" data-inference-roofline>
+  <div class="plot" set:html={plot} />
+  <figcaption>
+    <label for="inference-batch" lang="en">Drag to change the batch size</label>
+    {bilingual && <span lang="zh-CN">拖动滑块调整批大小</span>}
+  </figcaption>
+  <input id="inference-batch" type="range" min="1" max="300" value="8" />
+  <output for="inference-batch" aria-live="polite">
+    <span lang="en" data-output-en
+      >Batch 8 · memory-bound · ≤ 2,400 tokens/s</span
+    >
+    {
+      bilingual && (
+        <span lang="zh-CN" data-output-zh>
+          批大小 8 · 受显存带宽限制 · ≤ 2,400 token/s
+        </span>
+      )
+    }
+  </output>
+</figure>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const figure = document.querySelector<HTMLElement>(
+      "[data-inference-roofline]"
+    );
+    if (!figure || figure.dataset.ready) return;
+    const slider = figure.querySelector<HTMLInputElement>("input");
+    const marker = figure.querySelector("[data-roofline-point]");
+    const english = figure.querySelector("[data-output-en]");
+    const chinese = figure.querySelector("[data-output-zh]");
+    if (!slider || !marker || !english) return;
+    figure.dataset.ready = "true";
+
+    function update() {
+      const batch = Number(slider!.value);
+      const compute = Math.min(batch * 0.36, 51.2);
+      const boundByMemory = batch * 0.36 < 51.2;
+      const throughput = Math.round((compute * 1e12) / 1.2e9).toLocaleString(
+        "en-US"
+      );
+      const limit = boundByMemory ? "memory-bound" : "compute-bound";
+      english!.textContent = `Batch ${batch} · ${limit} · ≤ ${throughput} tokens/s`;
+      if (chinese) {
+        const limitZh = boundByMemory ? "受显存带宽限制" : "受算力限制";
+        chinese.textContent = `批大小 ${batch} · ${limitZh} · ≤ ${throughput} token/s`;
+      }
+      marker!.setAttribute("cx", String(80 + (batch / 300) * 870));
+      marker!.setAttribute("cy", String(560 - (compute / 64) * 450));
+      marker!.setAttribute("fill", boundByMemory ? "#1971c2" : "#e03131");
+      slider!.setAttribute(
+        "aria-valuetext",
+        (chinese ?? english)!.textContent ?? ""
+      );
+    }
+
+    slider.addEventListener("input", update);
+    update();
+  });
+</script>
+
+<style>
+  .plot {
+    background: white;
+    border-radius: 0.5rem;
+  }
+  .plot :global(svg) {
+    display: block;
+    height: auto;
+    width: 100%;
+    font-family: system-ui, sans-serif;
+  }
+  figcaption > *,
+  output > span {
+    display: block;
+  }
+  input {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+</style>
