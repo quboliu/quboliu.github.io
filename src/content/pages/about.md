@@ -15,6 +15,10 @@ Follow new posts through the [RSS feed](/rss.xml).
 
 Leave a note, a thought, or simply say hello in the [guestbook](/guestbook/).
 
+## Contact
+
+Email me at [quboliu@protonmail.com](mailto:quboliu@protonmail.com).
+
 ## Source
 
 The source is available on [GitHub](https://github.com/quboliu/quboliu.github.io).
