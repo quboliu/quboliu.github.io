@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flowchart</title><link rel="stylesheet" href="book-original.css"><style>html,body{margin:0;padding:0;min-height:0;overflow:hidden}article.markdown{display:flow-root;padding:2px;box-sizing:border-box}pre.mermaid{margin:0}</style><script defer src="mermaid.min.js"></script><script defer src="mermaid-init.js"></script><script defer src="frame-size.js"></script></head><body><article class="markdown"><pre class="mermaid">flowchart TD
+    W["Compiler-generated pointer write *slot = ptr"] --&gt; EN{"writeBarrier.enabled?"}
+    EN --&gt;|no| STORE["*slot = ptr"]
+    EN --&gt;|yes, mark or mark termination| GET["gcWriteBarrier2:&lt;br/&gt;reserve two slots in this P's wbBuf"]
+    GET --&gt; FULL{"buffer full?"}
+    FULL --&gt;|no| PUT["buf[0] = ptr, buf[1] = *slot"]
+    FULL --&gt;|yes| FLUSH["wbBufFlush:&lt;br/&gt;mark the objects in the buffer,&lt;br/&gt;enqueue those that contain pointers"]
+    FLUSH --&gt; GET
+    PUT --&gt; STORE</pre></article></body></html>

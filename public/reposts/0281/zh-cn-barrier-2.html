@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流程图</title><link rel="stylesheet" href="book-original.css"><style>html,body{margin:0;padding:0;min-height:0;overflow:hidden}article.markdown{display:flow-root;padding:2px;box-sizing:border-box}pre.mermaid{margin:0}</style><script defer src="mermaid.min.js"></script><script defer src="mermaid-init.js"></script><script defer src="frame-size.js"></script></head><body><article class="markdown"><pre class="mermaid">flowchart TD
+    W["编译器生成的指针写入 *slot = ptr"] --&gt; EN{"writeBarrier.enabled？"}
+    EN --&gt;|否| STORE["*slot = ptr"]
+    EN --&gt;|是，标记或标记终止阶段| GET["gcWriteBarrier2：&lt;br/&gt;在本 P 的 wbBuf 中预留两个槽位"]
+    GET --&gt; FULL{"缓冲已满？"}
+    FULL --&gt;|否| PUT["buf[0] = ptr，buf[1] = *slot"]
+    FULL --&gt;|是| FLUSH["wbBufFlush：&lt;br/&gt;标记缓冲中的对象，&lt;br/&gt;含指针者放入工作队列"]
+    FLUSH --&gt; GET
+    PUT --&gt; STORE</pre></article></body></html>

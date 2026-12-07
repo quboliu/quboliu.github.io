@@ -1,0 +1,57 @@
+
+.gc-guide-graph {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  vertical-align: top;
+  overflow: hidden;
+}
+
+.gc-guide-graph-controls {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.gc-guide-graph-controls div {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding-left: 5px;
+  padding-right: 5px;
+  height: 24px;
+}
+
+.gc-guide-counter {
+  display: block;
+  overflow-x: hidden; /* Prevent automatic resizing, which makes the input jittery. */
+  width: 10em; /* Never contains more than 10 characters. */
+}
+
+.gc-guide-equation {
+  display: block;
+  text-align: center;
+}
+
+.gc-guide-note {
+  margin-left: 3em;
+}
+
+.gc-guide-graph svg{width:100%;height:auto;color:inherit}.gc-guide-graph text{fill:currentColor}.gc-guide-equation{overflow-wrap:anywhere}.gc-guide-graph-controls input{max-width:38vw}.gc-guide-note{margin-inline-start:min(3em,5vw)}
+@media (max-width: 36rem) {
+  .gc-guide-graph-controls > div {
+    display: grid;
+    grid-template-columns: auto minmax(3em, 1fr) auto;
+    gap: .3em;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+  }
+  .gc-guide-graph-controls input[type="range"] { width: 100%; max-width: 100%; min-width: 0; }
+  .gc-guide-graph-controls .gc-guide-counter { width: auto; min-width: 4ch; }
+}

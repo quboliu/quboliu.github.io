@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flowchart</title><link rel="stylesheet" href="book-original.css"><style>html,body{margin:0;padding:0;min-height:0;overflow:hidden}article.markdown{display:flow-root;padding:2px;box-sizing:border-box}pre.mermaid{margin:0}</style><script defer src="mermaid.min.js"></script><script defer src="mermaid-init.js"></script><script defer src="frame-size.js"></script></head><body><article class="markdown"><pre class="mermaid">flowchart LR
+    ST["Sweep termination&lt;br/&gt;(stop the world)"] --&gt; MK["Concurrent mark&lt;br/&gt;_GCmark, write barrier on&lt;br/&gt;13.4"]
+    MK --&gt; MT["Mark termination&lt;br/&gt;(stop the world)&lt;br/&gt;13.6"]
+    MT --&gt; SW["Concurrent sweep&lt;br/&gt;_GCoff, write barrier off&lt;br/&gt;13.5"]
+    SW --&gt;|"heap grows to the goal&lt;br/&gt;13.3"| ST</pre></article></body></html>

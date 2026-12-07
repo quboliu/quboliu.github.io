@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流程图</title><link rel="stylesheet" href="book-original.css"><style>html,body{margin:0;padding:0;min-height:0;overflow:hidden}article.markdown{display:flow-root;padding:2px;box-sizing:border-box}pre.mermaid{margin:0}</style><script defer src="mermaid.min.js"></script><script defer src="mermaid-init.js"></script><script defer src="frame-size.js"></script></head><body><article class="markdown"><pre class="mermaid">flowchart LR
+    ST["清扫终止&lt;br/&gt;（停止一切）"] --&gt; MK["并发标记&lt;br/&gt;_GCmark，写屏障开启&lt;br/&gt;13.4"]
+    MK --&gt; MT["标记终止&lt;br/&gt;（停止一切）&lt;br/&gt;13.6"]
+    MT --&gt; SW["并发清扫&lt;br/&gt;_GCoff，写屏障关闭&lt;br/&gt;13.5"]
+    SW --&gt;|"堆增长到目标值&lt;br/&gt;13.3"| ST</pre></article></body></html>

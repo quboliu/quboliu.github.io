@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流程图</title><link rel="stylesheet" href="book-original.css"><style>html,body{margin:0;padding:0;min-height:0;overflow:hidden}article.markdown{display:flow-root;padding:2px;box-sizing:border-box}pre.mermaid{margin:0}</style><script defer src="mermaid.min.js"></script><script defer src="mermaid-init.js"></script><script defer src="frame-size.js"></script></head><body><article class="markdown"><pre class="mermaid">flowchart LR
+    W["白色&lt;br/&gt;尚未访问"] --&gt;|"被灰色对象引用，置灰"| G["灰色&lt;br/&gt;已访问，指针尚未扫完"]
+    G --&gt;|"指针全部扫描完毕，置黑"| B["黑色&lt;br/&gt;已访问，指针已扫完"]
+    W -.-&gt;|"标记结束时仍为白色"| F["由清扫回收"]</pre></article></body></html>
