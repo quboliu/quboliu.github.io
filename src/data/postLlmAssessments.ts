@@ -28,6 +28,16 @@ const NO_EVIDENCE: PostLlmAssessment = {
 };
 
 export const POST_LLM_ASSESSMENTS: Record<string, PostLlmAssessment> = {
+  "0280": {
+    basisEn: "The author wrote the Chinese original and reports 5% LLM involvement in editing it.",
+    kind: "estimated",
+    estimate: 5,
+    low: 5,
+    high: 5,
+    roles: ["修改"],
+    scope: "中文原稿的正文",
+    basis: "作者本人撰写中文原稿，按作者提供的比例，LLM 参与修改占 5%。",
+  },
   "0257": {
     basisEn:
       "The author confirms that they typed the entire Chinese original by hand and that its LLM content is 0%.",

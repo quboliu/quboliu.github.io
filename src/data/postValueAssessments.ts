@@ -8,6 +8,13 @@ export type PostValueAssessment = {
 };
 
 export const POST_VALUE_ASSESSMENTS: Record<string, PostValueAssessment> = {
+  "0280": {
+    reasonEn:
+      "Groups ten channel behaviors by when they occur and connects them to the language specification and runtime. The reference table supports quick lookup.",
+    score: 75,
+    reason:
+      "按发生阶段归纳十种 channel 行为，并与语言规范和运行时实现对照。附表便于快速查阅。",
+  },
   "0071": {
     reasonEn:
       "Collects classic statements on first principles alongside their sources for easy reference. Offers little original analysis or technical application.",
