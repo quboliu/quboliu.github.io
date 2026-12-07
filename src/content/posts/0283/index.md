@@ -174,8 +174,10 @@ In the context of the Go runtime, <em>objects</em> are Go values whose underlyin
 
 </div>
 
-<pre><code class="language-go">var x = make([]*int, 10) // global
-</code></pre>
+```go
+var x = make([]*int, 10) // global
+
+```
 
 <div class="bilingual-unit">
 
@@ -209,8 +211,10 @@ Go 编译器只能在堆上分配切片的底层存储，因为它很难、甚�
 
 </div>
 
-<pre><code class="language-go">&amp;x[0] // 0xc000104000
-</code></pre>
+```go
+&x[0] // 0xc000104000
+
+```
 
 ### The mark-sweep algorithm｜标记-清扫算法
 
@@ -356,15 +360,284 @@ Let’s walk through an example. Navigate through the slideshow below to follow 
 
 <div lang="zh-CN">
 
-我们来看一个例子。浏览下方的幻灯片，跟着示例一起看。
+我们来看一个例子。沿着下面的图示往下看，就能一步步跟上整个过程。
 
 </div>
 
 </div>
 
-<div><noscript><div class="bilingual-unit"><div lang="en"> <i>Scroll horizontally through the slideshow!</i> <br/> <br/> Consider viewing with JavaScript enabled, which will add "Previous" and "Next" buttons. This will let you click through the slideshow without the scrolling motion, which will better highlight differences between the diagrams. <br/> <br/> </div><div lang="zh-CN"><strong>横向滚动浏览幻灯片！</strong> <br/> <br/> 可以考虑在启用 JavaScript 的情况下查看，这样页面会显示“Previous”和“Next”按钮。这样你就能点击切换幻灯片，而无需滚动；这有助于更清楚地看出各图之间的差异。 <br/> <br/></div></div></noscript></div>
-
-<div class="centered"> <button class="scroll-button scroll-button-left" disabled="" hidden="" id="marksweep-prev" type="button">← Prev</button> <button class="scroll-button scroll-button-right" hidden="" id="marksweep-next" type="button">Next →</button> <div class="carousel" id="marksweep"> <figure class="carouselitem"> <img alt="Here we have a diagram of some global variables and Go heap. Let's break it down, piece by piece." src="/reposts/0283/marksweep-007.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Here we have a diagram of some global variables and Go heap. Let's break it down, piece by piece. </div><div lang="zh-CN">这里有一张展示若干全局变量和 Go 堆的图。我们来逐一拆解。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="On the left here we have our roots. These are global variables x and y. They will be the starting point of our graph walk. Since they're marked blue, according to our handy legend in the bottom left, they're currently on our work list." src="/reposts/0283/marksweep-008.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> On the left here we have our roots. These are global variables x and y. They will be the starting point of our graph walk. Since they're marked blue, according to our handy legend in the bottom left, they're currently on our work list. </div><div lang="zh-CN">左侧是根，即全局变量 x 和 y。它们将作为图遍历的起点。根据左下角的图例，它们现在显示为蓝色，表示它们当前位于工作列表中。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="On the right side, we have our heap. Currently, everything in our heap is grayed out because we haven't visited any of it yet." src="/reposts/0283/marksweep-009.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> On the right side, we have our heap. Currently, everything in our heap is grayed out because we haven't visited any of it yet. </div><div lang="zh-CN">右侧是堆。目前堆中的所有内容都呈灰色，因为我们还没有访问其中任何内容。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Each one of these rectangles represents an object. Each object is labeled with its type. This object in particular is an object of type T, whose type definition is on the top left. It's got a pointer to an array of children, and some value. We can surmise that this is some kind of recursive tree data structure." src="/reposts/0283/marksweep-010.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Each one of these rectangles represents an object. Each object is labeled with its type. This object in particular is an object of type T, whose type definition is on the top left. It's got a pointer to an array of children, and some value. We can surmise that this is some kind of recursive tree data structure. </div><div lang="zh-CN">每个矩形代表一个对象，每个对象都标注了它的类型。这里这个对象的类型是 T，其类型定义位于左上方。它包含一个指向子节点数组的指针，以及一个值。由此可以推断，这是某种递归树形数据结构。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="In addition to the objects of type T, you'll also notice that we have array objects containing *Ts. These are pointed to by the &quot;children&quot; field of objects of type T." src="/reposts/0283/marksweep-011.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> In addition to the objects of type T, you'll also notice that we have array objects containing *Ts. These are pointed to by the "children" field of objects of type T. </div><div lang="zh-CN">除了类型为 T 的对象外，你还会注意到包含 *Ts 的数组对象。它们由类型为 T 的对象的 "children" 字段指向。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Each square inside of the rectangle represents 8 bytes of memory. A square with a dot is a pointer. If it has an arrow, it is a non-nil pointer pointing to some other object." src="/reposts/0283/marksweep-012.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Each square inside of the rectangle represents 8 bytes of memory. A square with a dot is a pointer. If it has an arrow, it is a non-nil pointer pointing to some other object. </div><div lang="zh-CN">矩形内的每个方格表示 8 字节内存。带点的方格表示指针。如果它带有箭头，则表示这是一个非 nil 指针，指向某个其他对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="And if it doesn't have a corresponding arrow, then it's a nil pointer." src="/reposts/0283/marksweep-013.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> And if it doesn't have a corresponding arrow, then it's a nil pointer. </div><div lang="zh-CN">如果没有对应的箭头，那么它就是一个 nil 指针。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Next, these dotted rectangles represents free space, what I'll call a free &quot;slot.&quot; We could put an object there, but there currently isn't one." src="/reposts/0283/marksweep-014.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Next, these dotted rectangles represents free space, what I'll call a free "slot." We could put an object there, but there currently isn't one. </div><div lang="zh-CN">接下来，这些点状矩形表示空闲空间，我称之为一个空闲 "slot"。我们可以在那里放置一个对象，但目前那里还没有对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="You'll also notice that objects are grouped together by these labeled, dotted rounded rectangles. Each of these represents a page , which is a contiguous block of fixed-size, aligned memory. In Go, pages are 8 KiB (regardless of the hardware virtual memory page size). These pages are labeled A, B, C, and D, and I'll refer to them that way." src="/reposts/0283/marksweep-015.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> You'll also notice that objects are grouped together by these labeled, dotted rounded rectangles. Each of these represents a <i>page</i>, which is a contiguous block of fixed-size, aligned memory. In Go, pages are 8 KiB (regardless of the hardware virtual memory page size). These pages are labeled A, B, C, and D, and I'll refer to them that way. </div><div lang="zh-CN">你还会注意到，对象被这些带标签的点状圆角矩形分组在一起。每个矩形表示一个<strong>页</strong>，也就是一块连续、大小固定且对齐的内存。在 Go 中，页大小为 8 KiB（无论硬件虚拟内存页的大小是多少）。这些页标记为 A、B、C 和 D，我会用这些名称来指代它们。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="In this diagram, each object is allocated as part of some page. Like in the real implementation, each page here only contains objects of a certain size. This is just how the Go heap is organized." src="/reposts/0283/marksweep-015.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> In this diagram, each object is allocated as part of some page. Like in the real implementation, each page here only contains objects of a certain size. This is just how the Go heap is organized. </div><div lang="zh-CN">在这张图中，每个对象都分配在某个页中。与实际实现一样，这里的每个页也只包含特定大小的对象。这就是 Go 堆的组织方式。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Pages are also how we organize per-object metadata. Here you can see seven boxes, each corresponding to one of the seven object slots in page A." src="/reposts/0283/marksweep-016.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Pages are also how we organize per-object metadata. Here you can see seven boxes, each corresponding to one of the seven object slots in page A. </div><div lang="zh-CN">页也是我们组织每个对象元数据的方式。这里可以看到七个方框，分别对应 A 页中的七个对象槽位。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Each box represents one bit of information: whether or not we have seen the object before. This is actually how the real runtime manages whether an object has been visited, and it'll be an important detail later." src="/reposts/0283/marksweep-016.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Each box represents one bit of information: whether or not we have seen the object before. This is actually how the real runtime manages whether an object has been visited, and it'll be an important detail later. </div><div lang="zh-CN">每个方框表示一位信息：我们之前是否见过该对象。这实际上就是运行时管理对象是否已被访问的方式，稍后这会成为一个重要细节。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="That was a lot of detail, so thanks for reading along. This will all come into play later. For now, let's just see how our graph flood applies to this picture." src="/reposts/0283/marksweep-017.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> That was a lot of detail, so thanks for reading along. This will all come into play later. For now, let's just see how our graph flood applies to this picture. </div><div lang="zh-CN">细节很多，感谢你读到这里。这些内容稍后都会派上用场。现在，我们先看看逐对象的图遍历如何应用于这张图。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We start by taking a root off of the work list. We mark it red to indicate that it's now active." src="/reposts/0283/marksweep-018.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We start by taking a root off of the work list. We mark it red to indicate that it's now active. </div><div lang="zh-CN">我们先从工作列表中取出一个根。将它标为红色，表示它现在处于活动状态。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Following that root's pointer, we find an object of type T, which we add to our work list. Following our legend, we draw the object in blue to indicate that it's on our work list. Note also that we set the seen bit corresponding to this object in our metadata." src="/reposts/0283/marksweep-019.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Following that root's pointer, we find an object of type T, which we add to our work list. Following our legend, we draw the object in blue to indicate that it's on our work list. Note also that we set the seen bit corresponding to this object in our metadata. </div><div lang="zh-CN">沿着该根的指针，我们找到一个类型为 T 的对象，并将其加入工作列表。按照图例，我们把该对象画成蓝色，表示它在工作列表中。还要注意，我们在元数据中设置了与该对象对应的 seen 位。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Same goes for the next root." src="/reposts/0283/marksweep-020.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Same goes for the next root. </div><div lang="zh-CN">下一个根也是如此。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Now that we've taken care of all the roots, we're left with two objects on our work list. Let's take an object off the work list." src="/reposts/0283/marksweep-021.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Now that we've taken care of all the roots, we're left with two objects on our work list. Let's take an object off the work list. </div><div lang="zh-CN">现在所有根都已处理完毕，工作列表中还剩两个对象。我们从工作列表中取出一个对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="What we're going to do now is walk the pointers of the objects, to find more objects. By the way, we call walking the pointers of an object &quot;scanning&quot; the object." src="/reposts/0283/marksweep-022.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> What we're going to do now is walk the pointers of the objects, to find more objects. By the way, we call walking the pointers of an object "scanning" the object. </div><div lang="zh-CN">接下来，我们要遍历对象的指针，以查找更多对象。顺便说一下，遍历对象的指针称为对该对象进行“扫描”。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We find this valid array object…" src="/reposts/0283/marksweep-023.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We find this valid array object… </div><div lang="zh-CN">我们找到了这个有效的数组对象……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="… and add it to our work list." src="/reposts/0283/marksweep-024.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> … and add it to our work list. </div><div lang="zh-CN">……并将它加入工作列表。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="From here, we proceed recursively." src="/reposts/0283/marksweep-025.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> From here, we proceed recursively. </div><div lang="zh-CN">接下来，我们递归地继续处理。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We walk the array's pointers." src="/reposts/0283/marksweep-026.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We walk the array's pointers. </div><div lang="zh-CN">我们遍历数组的指针。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 27" src="/reposts/0283/marksweep-027.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 28" src="/reposts/0283/marksweep-028.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Find some more objects…" src="/reposts/0283/marksweep-029.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Find some more objects… </div><div lang="zh-CN">找到更多对象……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 30" src="/reposts/0283/marksweep-030.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 31" src="/reposts/0283/marksweep-031.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Then we walk the objects that the array object referred to!" src="/reposts/0283/marksweep-032.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Then we walk the objects that the array object referred to! </div><div lang="zh-CN">然后遍历数组对象所引用的对象！</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="And note that we still have to walk over all pointers, even if they're nil. We don't know ahead of time if they will be." src="/reposts/0283/marksweep-033.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> And note that we still have to walk over all pointers, even if they're nil. We don't know ahead of time if they will be. </div><div lang="zh-CN">注意，即使指针是 nil，我们仍然必须遍历所有指针。我们无法提前知道它们是否为 nil。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="One more object down this branch…" src="/reposts/0283/marksweep-034.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> One more object down this branch… </div><div lang="zh-CN">沿着这条分支又处理完一个对象……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 35" src="/reposts/0283/marksweep-035.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="And now we've reached the other branch, starting from that object in page A we found much earlier from one of the roots." src="/reposts/0283/marksweep-036.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> And now we've reached the other branch, starting from that object in page A we found much earlier from one of the roots. </div><div lang="zh-CN">现在我们到达了另一条分支，它从 A 页中的那个对象开始；那个对象很早之前就由其中一个根指向并被我们找到。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="You may be noticing a last-in-first-out discipline for our work list here, indicating that our work list is a stack, and hence our graph flood is approximately depth-first. This is intentional, and reflects the actual graph flood algorithm in the Go runtime." src="/reposts/0283/marksweep-036.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> You may be noticing a last-in-first-out discipline for our work list here, indicating that our work list is a stack, and hence our graph flood is approximately depth-first. This is intentional, and reflects the actual graph flood algorithm in the Go runtime. </div><div lang="zh-CN">你可能注意到了，工作列表遵循后进先出原则，这说明工作列表是一个栈，因此我们的逐对象的图遍历近似于深度优先遍历。这是有意为之，也反映了 Go 运行时实际采用的逐对象的图遍历算法。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Let's keep going…" src="/reposts/0283/marksweep-037.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Let's keep going… </div><div lang="zh-CN">继续……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Next we find another array object…" src="/reposts/0283/marksweep-038.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Next we find another array object… </div><div lang="zh-CN">接下来我们找到另一个数组对象……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="And walk it…" src="/reposts/0283/marksweep-039.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> And walk it… </div><div lang="zh-CN">并遍历它……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 40" src="/reposts/0283/marksweep-040.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 41" src="/reposts/0283/marksweep-041.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 42" src="/reposts/0283/marksweep-042.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 43" src="/reposts/0283/marksweep-043.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Just one more object left on our work list…" src="/reposts/0283/marksweep-044.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Just one more object left on our work list… </div><div lang="zh-CN">工作列表中只剩最后一个对象了……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Let's scan it…" src="/reposts/0283/marksweep-045.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Let's scan it… </div><div lang="zh-CN">我们来扫描它……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Mark-sweep simulation, frame 46" src="/reposts/0283/marksweep-046.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="And we're done with the mark phase! There's nothing we're actively working on and there's nothing left on our work list. Every object drawn in black is reachable, and every object drawn in gray is unreachable. Let's sweep the unreachable objects, all in one go." src="/reposts/0283/marksweep-047.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> And we're done with the mark phase! There's nothing we're actively working on and there's nothing left on our work list. Every object drawn in black is reachable, and every object drawn in gray is unreachable. Let's sweep the unreachable objects, all in one go. </div><div lang="zh-CN">标记阶段完成了！当前没有正在处理的任务，工作列表中也没有剩余对象。图中所有黑色对象都可达，所有灰色对象都不可达。我们一次性回收所有不可达对象，进行清扫。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We've converted those objects into free slots, ready to hold new objects." src="/reposts/0283/marksweep-048.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We've converted those objects into free slots, ready to hold new objects. </div><div lang="zh-CN">这些对象已被转换为空闲槽位，可以用来容纳新对象。</div></div></figcaption> </figure> </div> </div>
+<ol class="gc-walkthrough" id="marksweep" aria-label="逐对象的图遍历示例">
+<li id="marksweep-step-1">
+<figure>
+<img alt="Here we have a diagram of some global variables and Go heap. Let's break it down, piece by piece." src="/reposts/0283/marksweep-007.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Here we have a diagram of some global variables and Go heap. Let's break it down, piece by piece. </div><div lang="zh-CN">这里有一张展示若干全局变量和 Go 堆的图。我们来逐一拆解。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-2">
+<figure>
+<img alt="On the left here we have our roots. These are global variables x and y. They will be the starting point of our graph walk. Since they're marked blue, according to our handy legend in the bottom left, they're currently on our work list." src="/reposts/0283/marksweep-008.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> On the left here we have our roots. These are global variables x and y. They will be the starting point of our graph walk. Since they're marked blue, according to our handy legend in the bottom left, they're currently on our work list. </div><div lang="zh-CN">左侧是根，即全局变量 x 和 y。它们将作为图遍历的起点。根据左下角的图例，它们现在显示为蓝色，表示它们当前位于工作列表中。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-3">
+<figure>
+<img alt="On the right side, we have our heap. Currently, everything in our heap is grayed out because we haven't visited any of it yet." src="/reposts/0283/marksweep-009.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> On the right side, we have our heap. Currently, everything in our heap is grayed out because we haven't visited any of it yet. </div><div lang="zh-CN">右侧是堆。目前堆中的所有内容都呈灰色，因为我们还没有访问其中任何内容。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-4">
+<figure>
+<img alt="Each one of these rectangles represents an object. Each object is labeled with its type. This object in particular is an object of type T, whose type definition is on the top left. It's got a pointer to an array of children, and some value. We can surmise that this is some kind of recursive tree data structure." src="/reposts/0283/marksweep-010.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Each one of these rectangles represents an object. Each object is labeled with its type. This object in particular is an object of type T, whose type definition is on the top left. It's got a pointer to an array of children, and some value. We can surmise that this is some kind of recursive tree data structure. </div><div lang="zh-CN">每个矩形代表一个对象，每个对象都标注了它的类型。这里这个对象的类型是 T，其类型定义位于左上方。它包含一个指向子节点数组的指针，以及一个值。由此可以推断，这是某种递归树形数据结构。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-5">
+<figure>
+<img alt="In addition to the objects of type T, you'll also notice that we have array objects containing *Ts. These are pointed to by the &quot;children&quot; field of objects of type T." src="/reposts/0283/marksweep-011.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> In addition to the objects of type T, you'll also notice that we have array objects containing *Ts. These are pointed to by the "children" field of objects of type T. </div><div lang="zh-CN">除了类型为 T 的对象外，你还会注意到包含 *Ts 的数组对象。它们由类型为 T 的对象的 "children" 字段指向。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-6">
+<figure>
+<img alt="Each square inside of the rectangle represents 8 bytes of memory. A square with a dot is a pointer. If it has an arrow, it is a non-nil pointer pointing to some other object." src="/reposts/0283/marksweep-012.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Each square inside of the rectangle represents 8 bytes of memory. A square with a dot is a pointer. If it has an arrow, it is a non-nil pointer pointing to some other object. </div><div lang="zh-CN">矩形内的每个方格表示 8 字节内存。带点的方格表示指针。如果它带有箭头，则表示这是一个非 nil 指针，指向某个其他对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-7">
+<figure>
+<img alt="And if it doesn't have a corresponding arrow, then it's a nil pointer." src="/reposts/0283/marksweep-013.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> And if it doesn't have a corresponding arrow, then it's a nil pointer. </div><div lang="zh-CN">如果没有对应的箭头，那么它就是一个 nil 指针。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-8">
+<figure>
+<img alt="Next, these dotted rectangles represents free space, what I'll call a free &quot;slot.&quot; We could put an object there, but there currently isn't one." src="/reposts/0283/marksweep-014.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Next, these dotted rectangles represents free space, what I'll call a free "slot." We could put an object there, but there currently isn't one. </div><div lang="zh-CN">接下来，这些点状矩形表示空闲空间，我称之为一个空闲 "slot"。我们可以在那里放置一个对象，但目前那里还没有对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-9">
+<figure>
+<img alt="You'll also notice that objects are grouped together by these labeled, dotted rounded rectangles. Each of these represents a page , which is a contiguous block of fixed-size, aligned memory. In Go, pages are 8 KiB (regardless of the hardware virtual memory page size). These pages are labeled A, B, C, and D, and I'll refer to them that way." src="/reposts/0283/marksweep-015.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> You'll also notice that objects are grouped together by these labeled, dotted rounded rectangles. Each of these represents a <i>page</i>, which is a contiguous block of fixed-size, aligned memory. In Go, pages are 8 KiB (regardless of the hardware virtual memory page size). These pages are labeled A, B, C, and D, and I'll refer to them that way. </div><div lang="zh-CN">你还会注意到，对象被这些带标签的点状圆角矩形分组在一起。每个矩形表示一个<strong>页</strong>，也就是一块连续、大小固定且对齐的内存。在 Go 中，页大小为 8 KiB（无论硬件虚拟内存页的大小是多少）。这些页标记为 A、B、C 和 D，我会用这些名称来指代它们。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-10">
+<figure>
+<img alt="In this diagram, each object is allocated as part of some page. Like in the real implementation, each page here only contains objects of a certain size. This is just how the Go heap is organized." src="/reposts/0283/marksweep-015.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> In this diagram, each object is allocated as part of some page. Like in the real implementation, each page here only contains objects of a certain size. This is just how the Go heap is organized. </div><div lang="zh-CN">在这张图中，每个对象都分配在某个页中。与实际实现一样，这里的每个页也只包含特定大小的对象。这就是 Go 堆的组织方式。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-11">
+<figure>
+<img alt="Pages are also how we organize per-object metadata. Here you can see seven boxes, each corresponding to one of the seven object slots in page A." src="/reposts/0283/marksweep-016.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Pages are also how we organize per-object metadata. Here you can see seven boxes, each corresponding to one of the seven object slots in page A. </div><div lang="zh-CN">页也是我们组织每个对象元数据的方式。这里可以看到七个方框，分别对应 A 页中的七个对象槽位。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-12">
+<figure>
+<img alt="Each box represents one bit of information: whether or not we have seen the object before. This is actually how the real runtime manages whether an object has been visited, and it'll be an important detail later." src="/reposts/0283/marksweep-016.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Each box represents one bit of information: whether or not we have seen the object before. This is actually how the real runtime manages whether an object has been visited, and it'll be an important detail later. </div><div lang="zh-CN">每个方框表示一位信息：我们之前是否见过该对象。这实际上就是运行时管理对象是否已被访问的方式，稍后这会成为一个重要细节。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-13">
+<figure>
+<img alt="That was a lot of detail, so thanks for reading along. This will all come into play later. For now, let's just see how our graph flood applies to this picture." src="/reposts/0283/marksweep-017.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> That was a lot of detail, so thanks for reading along. This will all come into play later. For now, let's just see how our graph flood applies to this picture. </div><div lang="zh-CN">细节很多，感谢你读到这里。这些内容稍后都会派上用场。现在，我们先看看逐对象的图遍历如何应用于这张图。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-14">
+<figure>
+<img alt="We start by taking a root off of the work list. We mark it red to indicate that it's now active." src="/reposts/0283/marksweep-018.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We start by taking a root off of the work list. We mark it red to indicate that it's now active. </div><div lang="zh-CN">我们先从工作列表中取出一个根。将它标为红色，表示它现在处于活动状态。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-15">
+<figure>
+<img alt="Following that root's pointer, we find an object of type T, which we add to our work list. Following our legend, we draw the object in blue to indicate that it's on our work list. Note also that we set the seen bit corresponding to this object in our metadata." src="/reposts/0283/marksweep-019.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Following that root's pointer, we find an object of type T, which we add to our work list. Following our legend, we draw the object in blue to indicate that it's on our work list. Note also that we set the seen bit corresponding to this object in our metadata. </div><div lang="zh-CN">沿着该根的指针，我们找到一个类型为 T 的对象，并将其加入工作列表。按照图例，我们把该对象画成蓝色，表示它在工作列表中。还要注意，我们在元数据中设置了与该对象对应的 seen 位。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-16">
+<figure>
+<img alt="Same goes for the next root." src="/reposts/0283/marksweep-020.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Same goes for the next root. </div><div lang="zh-CN">下一个根也是如此。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-17">
+<figure>
+<img alt="Now that we've taken care of all the roots, we're left with two objects on our work list. Let's take an object off the work list." src="/reposts/0283/marksweep-021.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Now that we've taken care of all the roots, we're left with two objects on our work list. Let's take an object off the work list. </div><div lang="zh-CN">现在所有根都已处理完毕，工作列表中还剩两个对象。我们从工作列表中取出一个对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-18">
+<figure>
+<img alt="What we're going to do now is walk the pointers of the objects, to find more objects. By the way, we call walking the pointers of an object &quot;scanning&quot; the object." src="/reposts/0283/marksweep-022.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> What we're going to do now is walk the pointers of the objects, to find more objects. By the way, we call walking the pointers of an object "scanning" the object. </div><div lang="zh-CN">接下来，我们要遍历对象的指针，以查找更多对象。顺便说一下，遍历对象的指针称为对该对象进行“扫描”。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-19">
+<figure>
+<img alt="We find this valid array object…" src="/reposts/0283/marksweep-023.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We find this valid array object… </div><div lang="zh-CN">我们找到了这个有效的数组对象……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-20">
+<figure>
+<img alt="… and add it to our work list." src="/reposts/0283/marksweep-024.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> … and add it to our work list. </div><div lang="zh-CN">……并将它加入工作列表。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-21">
+<figure>
+<img alt="From here, we proceed recursively." src="/reposts/0283/marksweep-025.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> From here, we proceed recursively. </div><div lang="zh-CN">接下来，我们递归地继续处理。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-22">
+<figure>
+<img alt="We walk the array's pointers." src="/reposts/0283/marksweep-026.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We walk the array's pointers. </div><div lang="zh-CN">我们遍历数组的指针。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-23">
+<figure>
+<img alt="Mark-sweep simulation, frame 27" src="/reposts/0283/marksweep-027.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-24">
+<figure>
+<img alt="Mark-sweep simulation, frame 28" src="/reposts/0283/marksweep-028.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-25">
+<figure>
+<img alt="Find some more objects…" src="/reposts/0283/marksweep-029.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Find some more objects… </div><div lang="zh-CN">找到更多对象……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-26">
+<figure>
+<img alt="Mark-sweep simulation, frame 30" src="/reposts/0283/marksweep-030.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-27">
+<figure>
+<img alt="Mark-sweep simulation, frame 31" src="/reposts/0283/marksweep-031.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-28">
+<figure>
+<img alt="Then we walk the objects that the array object referred to!" src="/reposts/0283/marksweep-032.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Then we walk the objects that the array object referred to! </div><div lang="zh-CN">然后遍历数组对象所引用的对象！</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-29">
+<figure>
+<img alt="And note that we still have to walk over all pointers, even if they're nil. We don't know ahead of time if they will be." src="/reposts/0283/marksweep-033.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> And note that we still have to walk over all pointers, even if they're nil. We don't know ahead of time if they will be. </div><div lang="zh-CN">注意，即使指针是 nil，我们仍然必须遍历所有指针。我们无法提前知道它们是否为 nil。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-30">
+<figure>
+<img alt="One more object down this branch…" src="/reposts/0283/marksweep-034.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> One more object down this branch… </div><div lang="zh-CN">沿着这条分支又处理完一个对象……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-31">
+<figure>
+<img alt="Mark-sweep simulation, frame 35" src="/reposts/0283/marksweep-035.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-32">
+<figure>
+<img alt="And now we've reached the other branch, starting from that object in page A we found much earlier from one of the roots." src="/reposts/0283/marksweep-036.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> And now we've reached the other branch, starting from that object in page A we found much earlier from one of the roots. </div><div lang="zh-CN">现在我们到达了另一条分支，它从 A 页中的那个对象开始；那个对象很早之前就由其中一个根指向并被我们找到。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-33">
+<figure>
+<img alt="You may be noticing a last-in-first-out discipline for our work list here, indicating that our work list is a stack, and hence our graph flood is approximately depth-first. This is intentional, and reflects the actual graph flood algorithm in the Go runtime." src="/reposts/0283/marksweep-036.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> You may be noticing a last-in-first-out discipline for our work list here, indicating that our work list is a stack, and hence our graph flood is approximately depth-first. This is intentional, and reflects the actual graph flood algorithm in the Go runtime. </div><div lang="zh-CN">你可能注意到了，工作列表遵循后进先出原则，这说明工作列表是一个栈，因此我们的逐对象的图遍历近似于深度优先遍历。这是有意为之，也反映了 Go 运行时实际采用的逐对象的图遍历算法。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-34">
+<figure>
+<img alt="Let's keep going…" src="/reposts/0283/marksweep-037.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Let's keep going… </div><div lang="zh-CN">继续……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-35">
+<figure>
+<img alt="Next we find another array object…" src="/reposts/0283/marksweep-038.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Next we find another array object… </div><div lang="zh-CN">接下来我们找到另一个数组对象……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-36">
+<figure>
+<img alt="And walk it…" src="/reposts/0283/marksweep-039.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> And walk it… </div><div lang="zh-CN">并遍历它……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-37">
+<figure>
+<img alt="Mark-sweep simulation, frame 40" src="/reposts/0283/marksweep-040.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-38">
+<figure>
+<img alt="Mark-sweep simulation, frame 41" src="/reposts/0283/marksweep-041.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-39">
+<figure>
+<img alt="Mark-sweep simulation, frame 42" src="/reposts/0283/marksweep-042.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-40">
+<figure>
+<img alt="Mark-sweep simulation, frame 43" src="/reposts/0283/marksweep-043.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-41">
+<figure>
+<img alt="Just one more object left on our work list…" src="/reposts/0283/marksweep-044.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Just one more object left on our work list… </div><div lang="zh-CN">工作列表中只剩最后一个对象了……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-42">
+<figure>
+<img alt="Let's scan it…" src="/reposts/0283/marksweep-045.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Let's scan it… </div><div lang="zh-CN">我们来扫描它……</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-43">
+<figure>
+<img alt="Mark-sweep simulation, frame 46" src="/reposts/0283/marksweep-046.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="marksweep-step-44">
+<figure>
+<img alt="And we're done with the mark phase! There's nothing we're actively working on and there's nothing left on our work list. Every object drawn in black is reachable, and every object drawn in gray is unreachable. Let's sweep the unreachable objects, all in one go." src="/reposts/0283/marksweep-047.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> And we're done with the mark phase! There's nothing we're actively working on and there's nothing left on our work list. Every object drawn in black is reachable, and every object drawn in gray is unreachable. Let's sweep the unreachable objects, all in one go. </div><div lang="zh-CN">标记阶段完成了！当前没有正在处理的任务，工作列表中也没有剩余对象。图中所有黑色对象都可达，所有灰色对象都不可达。我们一次性回收所有不可达对象，进行清扫。</div></div></figcaption>
+</figure>
+</li>
+<li id="marksweep-step-45">
+<figure>
+<img alt="We've converted those objects into free slots, ready to hold new objects." src="/reposts/0283/marksweep-048.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We've converted those objects into free slots, ready to hold new objects. </div><div lang="zh-CN">这些对象已被转换为空闲槽位，可以用来容纳新对象。</div></div></figcaption>
+</figure>
+</li>
+</ol>
 
 ## The problem｜问题
 
@@ -808,15 +1081,248 @@ As above, navigate through the annotated slideshow to follow along.
 
 <div lang="zh-CN">
 
-和上面一样，请通过浏览带注释的幻灯片来跟进。
+和前面一样，沿着下面的图示逐步往下看，可以结合图注理解每一步。
 
 </div>
 
 </div>
 
-<div><noscript><div class="bilingual-unit"><div lang="en"> <i>Scroll horizontally through the slideshow!</i> <br/> <br/> Consider viewing with JavaScript enabled, which will add "Previous" and "Next" buttons. This will let you click through the slideshow without the scrolling motion, which will better highlight differences between the diagrams. <br/> <br/> </div><div lang="zh-CN"><strong>请水平滚动浏览幻灯片！</strong> <br/> <br/> 可以考虑启用 JavaScript 查看，这样会显示“Previous”和“Next”按钮。这样你就可以点击翻看幻灯片，而无需滚动；这会更清楚地展现各图之间的差异。 <br/> <br/></div></div></noscript></div>
-
-<div class="centered"> <button class="scroll-button scroll-button-left" disabled="" hidden="" id="greentea-prev" type="button">← Prev</button> <button class="scroll-button scroll-button-right" hidden="" id="greentea-next" type="button">Next →</button> <div class="carousel" id="greentea"> <figure class="carouselitem"> <img alt="This is the same heap as before, but now with two bits of metadata per object rather than one. Again, each bit, or box, corresponds to one of the object slots in the page. In total, we now have fourteen bits that correspond to the seven slots in page A." src="/reposts/0283/greentea-060.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> This is the same heap as before, but now with two bits of metadata per object rather than one. Again, each bit, or box, corresponds to one of the object slots in the page. In total, we now have fourteen bits that correspond to the seven slots in page A. </div><div lang="zh-CN">这与之前是同一个堆，但现在每个对象有两个元数据位，而不是一个。和之前一样，每个位（或方框）都对应页面中的一个对象槽位。总共有十四个位，对应页面 A 中的七个槽位。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="The top bits represent the same thing as before: whether or not we've seen a pointer to the object. I'll call these the &quot;seen&quot; bits. The bottom set of bits are new. These &quot;scanned&quot; bits track whether or not we've scanned the object." src="/reposts/0283/greentea-060.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> The top bits represent the same thing as before: whether or not we've seen a pointer to the object. I'll call these the "seen" bits. The bottom set of bits are new. These "scanned" bits track whether or not we've <i>scanned</i> the object. </div><div lang="zh-CN">上面一组位表示的含义与之前相同：我们是否见过指向该对象的指针。我把这些位称为“seen”位。下面一组位是新增的。这些“scanned”位用于跟踪该对象是否已被<strong>扫描</strong>。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="This new piece of metadata is necessary because, in Green tea, the work list tracks pages, not objects . We still need to track objects at some level, and that's the purpose of these bits." src="/reposts/0283/greentea-060.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> This new piece of metadata is necessary because, in Green tea, <b>the work list tracks pages, not objects</b>. We still need to track objects at some level, and that's the purpose of these bits. </div><div lang="zh-CN">这项新增的元数据是必要的，因为在 Green Tea 中，<b>工作列表跟踪的是页面，而不是对象</b>。我们仍然需要在某个层面跟踪对象，这正是这些位的用途。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We start off the same as before, walking objects from the roots." src="/reposts/0283/greentea-062.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We start off the same as before, walking objects from the roots. </div><div lang="zh-CN">和之前一样，我们从根开始遍历对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 63" src="/reposts/0283/greentea-063.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="But this time, instead of putting an object on the work list, we put a whole page–in this case page A–on the work list, indicated by shading the whole page blue." src="/reposts/0283/greentea-064.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> But this time, instead of putting an object on the work list, we put a whole page–in this case page A–on the work list, indicated by shading the whole page blue. </div><div lang="zh-CN">但这一次，我们不把对象放入工作列表，而是把整个页面——这里是页面 A——放入工作列表，并用整页蓝色阴影表示。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="The object we found is also blue to indicate that when we do take this page off of the work list, we will need to look at that object. Note that the object's blue hue directly reflects the metadata in page A. Its corresponding seen bit is set, but its scanned bit is not." src="/reposts/0283/greentea-066.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> The object we found is also blue to indicate that when we do take this page off of the work list, we will need to look at that object. Note that the object's blue hue directly reflects the metadata in page A. Its corresponding seen bit is set, but its scanned bit is not. </div><div lang="zh-CN">我们找到的对象也显示为蓝色，表示从工作列表中取出该页面时，需要检查这个对象。注意，对象的蓝色深浅直接反映了页面 A 中的元数据。它对应的 seen 位已置位，但 scanned 位尚未置位。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We follow the next root, find another object, and again put the whole page–page C–on the work list and set the object's seen bit." src="/reposts/0283/greentea-069.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We follow the next root, find another object, and again put the whole page–page C–on the work list and set the object's seen bit. </div><div lang="zh-CN">我们沿着下一个根继续，找到另一个对象，再次把整个页面——页面 C——放入工作列表，并置位该对象的 seen 位。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We're done following roots, so we turn to the work list and take page A off the work list." src="/reposts/0283/greentea-071.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We're done following roots, so we turn to the work list and take page A off the work list. </div><div lang="zh-CN">根已经遍历完毕，于是我们转向工作列表，从中取出页面 A。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Using the seen and scanned bits, we can tell there's one object to scan on page A." src="/reposts/0283/greentea-072.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Using the seen and scanned bits, we can tell there's one object to scan on page A. </div><div lang="zh-CN">根据 seen 位和 scanned 位，我们可以判断页面 A 上有一个对象需要扫描。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We scan that object, following its pointers. And as a result, we add page B to the work list, since the first object in page A points to an object in page B." src="/reposts/0283/greentea-074.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We scan that object, following its pointers. And as a result, we add page B to the work list, since the first object in page A points to an object in page B. </div><div lang="zh-CN">我们扫描该对象，沿着它的指针继续遍历。因此，我们把页面 B 加入工作列表，因为页面 A 中的第一个对象指向页面 B 中的一个对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We're done with page A. Next we take page C off the work list." src="/reposts/0283/greentea-075.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We're done with page A. Next we take page C off the work list. </div><div lang="zh-CN">页面 A 已处理完毕。接下来，我们从工作列表中取出页面 C。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Similar to page A, there's a single object on page C to scan." src="/reposts/0283/greentea-076.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Similar to page A, there's a single object on page C to scan. </div><div lang="zh-CN">与页面 A 类似，页面 C 上只有一个对象需要扫描。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We found a pointer to another object in page B. Page B is already on the work list, so we don't need to add anything to the work list. We simply have to set the seen bit for the target object." src="/reposts/0283/greentea-078.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We found a pointer to another object in page B. Page B is already on the work list, so we don't need to add anything to the work list. We simply have to set the seen bit for the target object. </div><div lang="zh-CN">我们发现了一个指向页面 B 中另一个对象的指针。页面 B 已经在工作列表中，因此无需再向工作列表添加内容。我们只需置位目标对象的 seen 位。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Now it's page B's turn. We've accumulated two objects to scan on page B, and we can process both of these objects in a row, in memory order!" src="/reposts/0283/greentea-079.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> Now it's page B's turn. We've accumulated two objects to scan on page B, and we can process both of these objects in a row, in memory order! </div><div lang="zh-CN">轮到页面 B 了。我们已经在页面 B 上累计了两个待扫描对象，可以按内存顺序连续处理这两个对象！</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We walk the pointers of the first object…" src="/reposts/0283/greentea-081.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We walk the pointers of the first object… </div><div lang="zh-CN">我们遍历第一个对象的指针……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 82" src="/reposts/0283/greentea-082.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 83" src="/reposts/0283/greentea-083.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="We find a pointer to an object in page A. Page A was previously on the work list, but isn't at this point, so we put it back on the work list. Unlike the original mark-sweep algorithm, where any given object is only added to the work list at most once per whole mark phase, in Green Tea, a given page can reappear on the work list several times during a mark phase." src="/reposts/0283/greentea-084.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We find a pointer to an object in page A. Page A was previously on the work list, but isn't at this point, so we put it back on the work list. Unlike the original mark-sweep algorithm, where any given object is only added to the work list at most once per whole mark phase, in Green Tea, a given page can reappear on the work list several times during a mark phase. </div><div lang="zh-CN">我们发现一个指向页面 A 中对象的指针。页面 A 之前在工作列表中，但此时已不在，因此我们把它重新放回工作列表。与原始的标记清扫算法不同，在该算法中，每个对象在整个标记阶段最多只会加入工作列表一次；而在 Green Tea 中，同一个页面在一个标记阶段内可以多次重新出现在工作列表中。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 85" src="/reposts/0283/greentea-085.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="We scan the second seen object in the page immediately after the first." src="/reposts/0283/greentea-086.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We scan the second seen object in the page immediately after the first. </div><div lang="zh-CN">紧接着第一个对象，我们扫描页面中第二个已见对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 87" src="/reposts/0283/greentea-087.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 88" src="/reposts/0283/greentea-088.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="We find a few more objects in page A…" src="/reposts/0283/greentea-089.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We find a few more objects in page A… </div><div lang="zh-CN">我们又在页面 A 中发现了几个对象……</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 90" src="/reposts/0283/greentea-090.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 91" src="/reposts/0283/greentea-091.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 92" src="/reposts/0283/greentea-092.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="We're done scanning page B, so we pull page A off the work list." src="/reposts/0283/greentea-093.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We're done scanning page B, so we pull page A off the work list. </div><div lang="zh-CN">页面 B 已扫描完毕，于是我们从工作列表中取出页面 A。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt='This time we only need to scan three objects, not four, since we already scanned the first object. We know which objects to scan by looking at the difference between the "seen" and "scanned" bits.' src="/reposts/0283/greentea-094.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> This time we only need to scan three objects, not four, since we already scanned the first object. We know which objects to scan by looking at the difference between the "seen" and "scanned" bits. </div><div lang="zh-CN">这次只需扫描三个对象，而不是四个，因为第一个对象已经扫描过了。通过查看“seen”位与“scanned”位之间的差异，我们可以知道要扫描哪些对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="We'll scan these objects in sequence." src="/reposts/0283/greentea-095.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We'll scan these objects in sequence. </div><div lang="zh-CN">我们将依次扫描这些对象。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 96" src="/reposts/0283/greentea-096.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 97" src="/reposts/0283/greentea-097.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 98" src="/reposts/0283/greentea-098.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 99" src="/reposts/0283/greentea-099.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="Green Tea simulation, frame 100" src="/reposts/0283/greentea-100.png"/> <figcaption> </figcaption> </figure> <figure class="carouselitem"> <img alt="We're done! There are no more pages on the work list and there's nothing we're actively looking at. Notice that the metadata now all lines up nicely, since all reachable objects were both seen and scanned." src="/reposts/0283/greentea-101.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> We're done! There are no more pages on the work list and there's nothing we're actively looking at. Notice that the metadata now all lines up nicely, since all reachable objects were both seen and scanned. </div><div lang="zh-CN">完成了！工作列表中没有更多页面，也没有正在检查的内容。注意，现在所有元数据都整齐地对应起来了，因为所有可达对象都既已见又已扫描。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="You may have also noticed during our traversal that the work list order is a little different from the graph flood. Where the graph flood had a last-in-first-out, or stack-like, order, here we're using a first-in-first-out, or queue-like, order for the pages on our work list." src="/reposts/0283/greentea-101.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> You may have also noticed during our traversal that the work list order is a little different from the graph flood. Where the graph flood had a last-in-first-out, or stack-like, order, here we're using a first-in-first-out, or queue-like, order for the pages on our work list. </div><div lang="zh-CN">在遍历过程中，你可能还注意到，工作列表的顺序与逐对象的图遍历式洪泛稍有不同。逐对象的图遍历式洪泛采用后进先出（即类似栈）的顺序；这里则对工作列表中的页面采用先进先出（即类似队列）的顺序。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="This is intentional. We let seen objects accumulate on each page while the page sits on the queue, so we can process as many as we can at once. That's how we were able to hit so many objects on page A at once. Sometimes laziness is a virtue." src="/reposts/0283/greentea-101.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> This is intentional. We let seen objects accumulate on each page while the page sits on the queue, so we can process as many as we can at once. That's how we were able to hit so many objects on page A at once. Sometimes laziness is a virtue. </div><div lang="zh-CN">这是有意为之。页面留在队列中时，我们让已见对象在页面上累积起来，以便一次尽可能多地处理它们。这就是我们能够一次处理页面 A 上这么多对象的原因。有时，惰性也是一种美德。</div></div></figcaption> </figure> <figure class="carouselitem"> <img alt="And finally we can sweep away the unvisited objects, as before." src="/reposts/0283/greentea-102.png"/> <figcaption><div class="bilingual-unit"><div lang="en"> And finally we can sweep away the unvisited objects, as before. </div><div lang="zh-CN">最后，和之前一样，我们可以清扫掉未访问的对象。</div></div></figcaption> </figure> </div> </div>
+<ol class="gc-walkthrough" id="greentea" aria-label="Green Tea 示例">
+<li id="greentea-step-1">
+<figure>
+<img alt="This is the same heap as before, but now with two bits of metadata per object rather than one. Again, each bit, or box, corresponds to one of the object slots in the page. In total, we now have fourteen bits that correspond to the seven slots in page A." src="/reposts/0283/greentea-060.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> This is the same heap as before, but now with two bits of metadata per object rather than one. Again, each bit, or box, corresponds to one of the object slots in the page. In total, we now have fourteen bits that correspond to the seven slots in page A. </div><div lang="zh-CN">这与之前是同一个堆，但现在每个对象有两个元数据位，而不是一个。和之前一样，每个位（或方框）都对应页面中的一个对象槽位。总共有十四个位，对应页面 A 中的七个槽位。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-2">
+<figure>
+<img alt="The top bits represent the same thing as before: whether or not we've seen a pointer to the object. I'll call these the &quot;seen&quot; bits. The bottom set of bits are new. These &quot;scanned&quot; bits track whether or not we've scanned the object." src="/reposts/0283/greentea-060.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> The top bits represent the same thing as before: whether or not we've seen a pointer to the object. I'll call these the "seen" bits. The bottom set of bits are new. These "scanned" bits track whether or not we've <i>scanned</i> the object. </div><div lang="zh-CN">上面一组位表示的含义与之前相同：我们是否见过指向该对象的指针。我把这些位称为“seen”位。下面一组位是新增的。这些“scanned”位用于跟踪该对象是否已被<strong>扫描</strong>。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-3">
+<figure>
+<img alt="This new piece of metadata is necessary because, in Green tea, the work list tracks pages, not objects . We still need to track objects at some level, and that's the purpose of these bits." src="/reposts/0283/greentea-060.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> This new piece of metadata is necessary because, in Green tea, <b>the work list tracks pages, not objects</b>. We still need to track objects at some level, and that's the purpose of these bits. </div><div lang="zh-CN">这项新增的元数据是必要的，因为在 Green Tea 中，<b>工作列表跟踪的是页面，而不是对象</b>。我们仍然需要在某个层面跟踪对象，这正是这些位的用途。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-4">
+<figure>
+<img alt="We start off the same as before, walking objects from the roots." src="/reposts/0283/greentea-062.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We start off the same as before, walking objects from the roots. </div><div lang="zh-CN">和之前一样，我们从根开始遍历对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-5">
+<figure>
+<img alt="Green Tea simulation, frame 63" src="/reposts/0283/greentea-063.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-6">
+<figure>
+<img alt="But this time, instead of putting an object on the work list, we put a whole page–in this case page A–on the work list, indicated by shading the whole page blue." src="/reposts/0283/greentea-064.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> But this time, instead of putting an object on the work list, we put a whole page–in this case page A–on the work list, indicated by shading the whole page blue. </div><div lang="zh-CN">但这一次，我们不把对象放入工作列表，而是把整个页面——这里是页面 A——放入工作列表，并用整页蓝色阴影表示。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-7">
+<figure>
+<img alt="The object we found is also blue to indicate that when we do take this page off of the work list, we will need to look at that object. Note that the object's blue hue directly reflects the metadata in page A. Its corresponding seen bit is set, but its scanned bit is not." src="/reposts/0283/greentea-066.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> The object we found is also blue to indicate that when we do take this page off of the work list, we will need to look at that object. Note that the object's blue hue directly reflects the metadata in page A. Its corresponding seen bit is set, but its scanned bit is not. </div><div lang="zh-CN">我们找到的对象也显示为蓝色，表示从工作列表中取出该页面时，需要检查这个对象。注意，对象的蓝色深浅直接反映了页面 A 中的元数据。它对应的 seen 位已置位，但 scanned 位尚未置位。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-8">
+<figure>
+<img alt="We follow the next root, find another object, and again put the whole page–page C–on the work list and set the object's seen bit." src="/reposts/0283/greentea-069.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We follow the next root, find another object, and again put the whole page–page C–on the work list and set the object's seen bit. </div><div lang="zh-CN">我们沿着下一个根继续，找到另一个对象，再次把整个页面——页面 C——放入工作列表，并置位该对象的 seen 位。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-9">
+<figure>
+<img alt="We're done following roots, so we turn to the work list and take page A off the work list." src="/reposts/0283/greentea-071.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We're done following roots, so we turn to the work list and take page A off the work list. </div><div lang="zh-CN">根已经遍历完毕，于是我们转向工作列表，从中取出页面 A。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-10">
+<figure>
+<img alt="Using the seen and scanned bits, we can tell there's one object to scan on page A." src="/reposts/0283/greentea-072.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Using the seen and scanned bits, we can tell there's one object to scan on page A. </div><div lang="zh-CN">根据 seen 位和 scanned 位，我们可以判断页面 A 上有一个对象需要扫描。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-11">
+<figure>
+<img alt="We scan that object, following its pointers. And as a result, we add page B to the work list, since the first object in page A points to an object in page B." src="/reposts/0283/greentea-074.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We scan that object, following its pointers. And as a result, we add page B to the work list, since the first object in page A points to an object in page B. </div><div lang="zh-CN">我们扫描该对象，沿着它的指针继续遍历。因此，我们把页面 B 加入工作列表，因为页面 A 中的第一个对象指向页面 B 中的一个对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-12">
+<figure>
+<img alt="We're done with page A. Next we take page C off the work list." src="/reposts/0283/greentea-075.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We're done with page A. Next we take page C off the work list. </div><div lang="zh-CN">页面 A 已处理完毕。接下来，我们从工作列表中取出页面 C。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-13">
+<figure>
+<img alt="Similar to page A, there's a single object on page C to scan." src="/reposts/0283/greentea-076.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Similar to page A, there's a single object on page C to scan. </div><div lang="zh-CN">与页面 A 类似，页面 C 上只有一个对象需要扫描。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-14">
+<figure>
+<img alt="We found a pointer to another object in page B. Page B is already on the work list, so we don't need to add anything to the work list. We simply have to set the seen bit for the target object." src="/reposts/0283/greentea-078.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We found a pointer to another object in page B. Page B is already on the work list, so we don't need to add anything to the work list. We simply have to set the seen bit for the target object. </div><div lang="zh-CN">我们发现了一个指向页面 B 中另一个对象的指针。页面 B 已经在工作列表中，因此无需再向工作列表添加内容。我们只需置位目标对象的 seen 位。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-15">
+<figure>
+<img alt="Now it's page B's turn. We've accumulated two objects to scan on page B, and we can process both of these objects in a row, in memory order!" src="/reposts/0283/greentea-079.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> Now it's page B's turn. We've accumulated two objects to scan on page B, and we can process both of these objects in a row, in memory order! </div><div lang="zh-CN">轮到页面 B 了。我们已经在页面 B 上累计了两个待扫描对象，可以按内存顺序连续处理这两个对象！</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-16">
+<figure>
+<img alt="We walk the pointers of the first object…" src="/reposts/0283/greentea-081.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We walk the pointers of the first object… </div><div lang="zh-CN">我们遍历第一个对象的指针……</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-17">
+<figure>
+<img alt="Green Tea simulation, frame 82" src="/reposts/0283/greentea-082.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-18">
+<figure>
+<img alt="Green Tea simulation, frame 83" src="/reposts/0283/greentea-083.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-19">
+<figure>
+<img alt="We find a pointer to an object in page A. Page A was previously on the work list, but isn't at this point, so we put it back on the work list. Unlike the original mark-sweep algorithm, where any given object is only added to the work list at most once per whole mark phase, in Green Tea, a given page can reappear on the work list several times during a mark phase." src="/reposts/0283/greentea-084.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We find a pointer to an object in page A. Page A was previously on the work list, but isn't at this point, so we put it back on the work list. Unlike the original mark-sweep algorithm, where any given object is only added to the work list at most once per whole mark phase, in Green Tea, a given page can reappear on the work list several times during a mark phase. </div><div lang="zh-CN">我们发现一个指向页面 A 中对象的指针。页面 A 之前在工作列表中，但此时已不在，因此我们把它重新放回工作列表。与原始的标记清扫算法不同，在该算法中，每个对象在整个标记阶段最多只会加入工作列表一次；而在 Green Tea 中，同一个页面在一个标记阶段内可以多次重新出现在工作列表中。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-20">
+<figure>
+<img alt="Green Tea simulation, frame 85" src="/reposts/0283/greentea-085.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-21">
+<figure>
+<img alt="We scan the second seen object in the page immediately after the first." src="/reposts/0283/greentea-086.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We scan the second seen object in the page immediately after the first. </div><div lang="zh-CN">紧接着第一个对象，我们扫描页面中第二个已见对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-22">
+<figure>
+<img alt="Green Tea simulation, frame 87" src="/reposts/0283/greentea-087.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-23">
+<figure>
+<img alt="Green Tea simulation, frame 88" src="/reposts/0283/greentea-088.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-24">
+<figure>
+<img alt="We find a few more objects in page A…" src="/reposts/0283/greentea-089.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We find a few more objects in page A… </div><div lang="zh-CN">我们又在页面 A 中发现了几个对象……</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-25">
+<figure>
+<img alt="Green Tea simulation, frame 90" src="/reposts/0283/greentea-090.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-26">
+<figure>
+<img alt="Green Tea simulation, frame 91" src="/reposts/0283/greentea-091.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-27">
+<figure>
+<img alt="Green Tea simulation, frame 92" src="/reposts/0283/greentea-092.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-28">
+<figure>
+<img alt="We're done scanning page B, so we pull page A off the work list." src="/reposts/0283/greentea-093.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We're done scanning page B, so we pull page A off the work list. </div><div lang="zh-CN">页面 B 已扫描完毕，于是我们从工作列表中取出页面 A。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-29">
+<figure>
+<img alt='This time we only need to scan three objects, not four, since we already scanned the first object. We know which objects to scan by looking at the difference between the "seen" and "scanned" bits.' src="/reposts/0283/greentea-094.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> This time we only need to scan three objects, not four, since we already scanned the first object. We know which objects to scan by looking at the difference between the "seen" and "scanned" bits. </div><div lang="zh-CN">这次只需扫描三个对象，而不是四个，因为第一个对象已经扫描过了。通过查看“seen”位与“scanned”位之间的差异，我们可以知道要扫描哪些对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-30">
+<figure>
+<img alt="We'll scan these objects in sequence." src="/reposts/0283/greentea-095.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We'll scan these objects in sequence. </div><div lang="zh-CN">我们将依次扫描这些对象。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-31">
+<figure>
+<img alt="Green Tea simulation, frame 96" src="/reposts/0283/greentea-096.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-32">
+<figure>
+<img alt="Green Tea simulation, frame 97" src="/reposts/0283/greentea-097.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-33">
+<figure>
+<img alt="Green Tea simulation, frame 98" src="/reposts/0283/greentea-098.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-34">
+<figure>
+<img alt="Green Tea simulation, frame 99" src="/reposts/0283/greentea-099.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-35">
+<figure>
+<img alt="Green Tea simulation, frame 100" src="/reposts/0283/greentea-100.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption> </figcaption>
+</figure>
+</li>
+<li id="greentea-step-36">
+<figure>
+<img alt="We're done! There are no more pages on the work list and there's nothing we're actively looking at. Notice that the metadata now all lines up nicely, since all reachable objects were both seen and scanned." src="/reposts/0283/greentea-101.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> We're done! There are no more pages on the work list and there's nothing we're actively looking at. Notice that the metadata now all lines up nicely, since all reachable objects were both seen and scanned. </div><div lang="zh-CN">完成了！工作列表中没有更多页面，也没有正在检查的内容。注意，现在所有元数据都整齐地对应起来了，因为所有可达对象都既已见又已扫描。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-37">
+<figure>
+<img alt="You may have also noticed during our traversal that the work list order is a little different from the graph flood. Where the graph flood had a last-in-first-out, or stack-like, order, here we're using a first-in-first-out, or queue-like, order for the pages on our work list." src="/reposts/0283/greentea-101.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> You may have also noticed during our traversal that the work list order is a little different from the graph flood. Where the graph flood had a last-in-first-out, or stack-like, order, here we're using a first-in-first-out, or queue-like, order for the pages on our work list. </div><div lang="zh-CN">在遍历过程中，你可能还注意到，工作列表的顺序与逐对象的图遍历式洪泛稍有不同。逐对象的图遍历式洪泛采用后进先出（即类似栈）的顺序；这里则对工作列表中的页面采用先进先出（即类似队列）的顺序。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-38">
+<figure>
+<img alt="This is intentional. We let seen objects accumulate on each page while the page sits on the queue, so we can process as many as we can at once. That's how we were able to hit so many objects on page A at once. Sometimes laziness is a virtue." src="/reposts/0283/greentea-101.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> This is intentional. We let seen objects accumulate on each page while the page sits on the queue, so we can process as many as we can at once. That's how we were able to hit so many objects on page A at once. Sometimes laziness is a virtue. </div><div lang="zh-CN">这是有意为之。页面留在队列中时，我们让已见对象在页面上累积起来，以便一次尽可能多地处理它们。这就是我们能够一次处理页面 A 上这么多对象的原因。有时，惰性也是一种美德。</div></div></figcaption>
+</figure>
+</li>
+<li id="greentea-step-39">
+<figure>
+<img alt="And finally we can sweep away the unvisited objects, as before." src="/reposts/0283/greentea-102.png" width="1440" height="675" loading="lazy" decoding="async" />
+<figcaption><div class="bilingual-unit"><div lang="en"> And finally we can sweep away the unvisited objects, as before. </div><div lang="zh-CN">最后，和之前一样，我们可以清扫掉未访问的对象。</div></div></figcaption>
+</figure>
+</li>
+</ol>
 
 ### Getting on the highway｜驶上高速公路
 
@@ -1040,7 +1546,7 @@ There’s a lot going on here and we could probably fill an entire blog post jus
 
 <ol> <li> <div><div class="bilingual-unit"><div lang="en">First we fetch the “seen” and “scanned” bits for a page. Recall, these are one bit per object in the page, and all objects in a page have the same size.</div><div lang="zh-CN">首先，我们获取一页的“seen”和“scanned”位。回想一下，每个对象对应一位，而且一页中的所有对象大小都相同。</div></div></div> </li> <li> <div><div class="bilingual-unit"><div lang="en">Next, we compare the two bit sets. Their union becomes the new “scanned” bits, while their difference is the “active objects” bitmap, which tells us which objects we need to scan in this pass over the page (versus previous passes).</div><div lang="zh-CN">接下来，我们比较这两个位集合。它们的并集成为新的“scanned”位，而它们的差集则是“活跃对象”位图，用来指出在这次遍历该页时需要扫描哪些对象（相对于之前遍历时扫描过的对象）。</div></div></div> </li> <li> <div><div class="bilingual-unit"><div lang="en">We take the difference of the bitmaps and “expand” it, so that instead of one bit per object, we have one bit per word (8 bytes) of the page. We call this the “active words” bitmap. For example, if the page stores 6-word (48-byte) objects, each bit in the active objects bitmap will be copied to 6 bits in the active words bitmap. Like so:</div><div lang="zh-CN">我们取这些位图的差集并将其“扩展”，使其从每个对象一位变为该页每个字（8 字节）一位。我们称之为“活跃字”位图。例如，如果该页存储的是 6 字（48 字节）的对象，那么活跃对象位图中的每一位都会复制到活跃字位图中的 6 位上。如下所示：</div></div></div> </li> </ol>
 
-<figure class="captioned"> <div class="row"><pre>0 0 1 1 ...</pre> → <pre>000000 000000 111111 111111 ...</pre></div> </figure>
+<figure class="captioned"> <div class="row"><pre><code>0 0 1 1 ...</code></pre> → <pre><code>000000 000000 111111 111111 ...</code></pre></div> </figure>
 
 <ol start="4"> <li> <div><div class="bilingual-unit"><div lang="en">Next we fetch the pointer/scalar bitmap for the page. Here, too, each bit corresponds to a word (8 bytes) of the page, and it tells us whether that word stores a pointer. This data is managed by the memory allocator.</div><div lang="zh-CN">接下来，我们获取该页的指针/标量位图。这里，每一位也对应该页中的一个字（8 字节），并指明该字是否存储了指针。这些数据由内存分配器管理。</div></div></div> </li> <li> <div><div class="bilingual-unit"><div lang="en">Now, we take the intersection of the pointer/scalar bitmap and the active words bitmap. The result is the “active pointer bitmap”: a bitmap that tells us the location of every pointer in the entire page contained in any live object we haven’t scanned yet.</div><div lang="zh-CN">现在，我们对指针/标量位图与活跃字位图取交集。结果就是“活跃指针位图”：它指出整页中每个尚未扫描的存活对象所包含的指针的位置。</div></div></div> </li> <li> <div><div class="bilingual-unit"><div lang="en">Finally, we can iterate over the memory of the page and collect all the pointers. Logically, we iterate over each set bit in the active pointer bitmap, load the pointer value at that word, and write it back to a buffer that will later be used to mark objects seen and add pages to the work list. Using vector instructions, we’re able to do this 64 bytes at a time, in just a couple instructions.</div><div lang="zh-CN">最后，我们可以遍历该页的内存并收集所有指针。从逻辑上说，我们遍历活跃指针位图中每个置位，加载该字中的指针值，并将其写入一个缓冲区；稍后会用这个缓冲区标记对象为 seen，并将页面加入工作列表。借助向量指令，我们可以一次处理 64 字节，只需几条指令。</div></div></div> </li> </ol>
 
@@ -1419,5 +1925,3 @@ Once again, please try it out by setting `GOEXPERIMENT=greenteagc` and let us kn
 </div>
 
 </div>
-
-<script defer src="/reposts/0283/carousel.js"></script>

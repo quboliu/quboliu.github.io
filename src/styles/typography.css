@@ -197,6 +197,10 @@
   line-height: 1.65;
 }
 
+.app-prose pre:not(.astro-code) {
+  color: var(--heading);
+}
+
 .app-prose pre code {
   background: transparent;
   color: inherit;

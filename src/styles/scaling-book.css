@@ -541,6 +541,7 @@
   margin-top: 0.75em;
 }
 .scaling-book .book-appendix pre {
+  color: var(--book-text);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

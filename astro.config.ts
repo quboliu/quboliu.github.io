@@ -1,4 +1,5 @@
 import { defineConfig, envField, svgoOptimizer } from "astro/config";
+import githubLightHighContrast from "@shikijs/themes/github-light-high-contrast";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -62,7 +63,14 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      themes: { light: "github-light", dark: "github-dark" },
+      themes: {
+        light: {
+          ...githubLightHighContrast,
+          // Keep comments readable on both plain and tinted code backgrounds.
+          colorReplacements: { "#66707b": "#46515f" },
+        },
+        dark: "github-dark-high-contrast",
+      },
       defaultColor: false,
       wrap: false,
       transformers: [

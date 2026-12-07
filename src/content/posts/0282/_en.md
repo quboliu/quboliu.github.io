@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "Go", "garbage-collection", "performance"]
 description: "The Go project’s guide to GC costs, GOGC, memory limits, latency, profiling and allocation behavior."
-sourceDigest: "337c6b525f8ba2b1d4c07d5dd4793def36171a956e19cdd6c4d2b43d79914ba2"
+sourceDigest: "109fb24a6f6c2aac50704118cd293d87c963a1639fd49b6660c7ae72c29171b0"
 ---
 
 <aside class="source-note">
@@ -328,17 +328,29 @@ For the details of each feature, refer to its package documentation ([runtime.Ad
 
 #### Common cleanup issues
 
-<ul> <li> <p> Objects with attached cleanups must not be reachable from the cleanup function (for example, through a captured local variable). This will prevent the object from being reclaimed and the cleanup from ever running. </p> </li> <pre>f := new(myFile)
+<ul> <li> <p> Objects with attached cleanups must not be reachable from the cleanup function (for example, through a captured local variable). This will prevent the object from being reclaimed and the cleanup from ever running. </p> </li>
+
+```go
+f := new(myFile)
 f.fd = syscall.Open(...)
 runtime.AddCleanup(f, func(fd int) {
 	syscall.Close(f.fd) // Mistake: We reference f, so this cleanup won't run!
 }, f.fd)
-</pre> <li> <p> Objects with attached cleanups must not be reachable from the argument to the cleanup function. This will prevent the object from being reclaimed and the cleanup from ever running. </p> </li> <pre>f := new(myFile)
+
+```
+
+ <li> <p> Objects with attached cleanups must not be reachable from the argument to the cleanup function. This will prevent the object from being reclaimed and the cleanup from ever running. </p> </li>
+
+```go
+f := new(myFile)
 f.fd = syscall.Open(...)
 runtime.AddCleanup(f, func(f *myFile) {
 	syscall.Close(f.fd)
 }, f) // Mistake: We reference f, so this cleanup wouldn't ever run. This specific case also panics.
-</pre> <li> <p> Finalizers have a well-defined execution order, but cleanups do not. Cleanups can also run concurrently with one another. </p> </li> <li> <p> Long running cleanups should create a goroutine to avoid blocking the execution of other cleanups. </p> </li> <li> <p> <code>runtime.GC</code> will not wait until cleanups for unreachable objects are executed, only until they are all queued. </p> </li> </ul>
+
+```
+
+ <li> <p> Finalizers have a well-defined execution order, but cleanups do not. Cleanups can also run concurrently with one another. </p> </li> <li> <p> Long running cleanups should create a goroutine to avoid blocking the execution of other cleanups. </p> </li> <li> <p> <code>runtime.GC</code> will not wait until cleanups for unreachable objects are executed, only until they are all queued. </p> </li> </ul>
 
 <span id="Common_weak_pointer_issues"></span>
 
@@ -350,17 +362,32 @@ runtime.AddCleanup(f, func(f *myFile) {
 
 #### Common finalizer issues
 
-<ul> <li> <p> Objects with attached finalizers must not be reachable from themselves by any path (in other words, they cannot be in a reference cycle). This will prevent the object from being reclaimed and the finalizer from ever running. </p> </li> <pre>f := new(myCycle)
+<ul> <li> <p> Objects with attached finalizers must not be reachable from themselves by any path (in other words, they cannot be in a reference cycle). This will prevent the object from being reclaimed and the finalizer from ever running. </p> </li>
+
+```go
+f := new(myCycle)
 f.self = f // Mistake: f is reachable from f, so this finalizer would never run.
 runtime.SetFinalizer(f, func(f *myCycle) {
 	...
 })
-</pre> <li> <p> Objects with attached finalizers must not be reachable from the finalizer function (for example, through a captured local variable). This will prevent the object from being reclaimed and the finalizer from ever running. </p> </li> <pre>f := new(myFile)
+
+```
+
+ <li> <p> Objects with attached finalizers must not be reachable from the finalizer function (for example, through a captured local variable). This will prevent the object from being reclaimed and the finalizer from ever running. </p> </li>
+
+```go
+f := new(myFile)
 f.fd = syscall.Open(...)
 runtime.SetFinalizer(f, func(_ *myFile) {
 	syscall.Close(f.fd) // Mistake: We reference the outer f, so this cleanup won't run!
 })
-</pre> <li> <p> Reference chains of objects with attached finalizers (say, in a linked list) take, at minimum, as many GC cycles as there are objects in the chain to clean them all up. Keep finalizers shallow! </p> </li> <pre>// Mistake: reclaiming this linked list will take at least 10 GC cycles.
+
+```
+
+ <li> <p> Reference chains of objects with attached finalizers (say, in a linked list) take, at minimum, as many GC cycles as there are objects in the chain to clean them all up. Keep finalizers shallow! </p> </li>
+
+```go
+// Mistake: reclaiming this linked list will take at least 10 GC cycles.
 node := new(linkedListNode)
 for range 10 {
 	tmp := new(linkedListNode)
@@ -370,7 +397,10 @@ for range 10 {
 		...
 	})
 }
-</pre> <li> <p> Avoid placing finalizers on objects returned at package boundaries. This makes it possible for users of your package to call <code>runtime.SetFinalizer</code> to mutate the finalizer on the object you return, which can be an unexpected behavior that users of your package may end up relying on. </p> </li> <li> <p> Long running finalizers should create a new goroutine to avoid blocking the execution of other finalizers. </p> </li> <li> <p> <code>runtime.GC</code> will not wait until finalizers for unreachable objects are executed, only until they are all queued. </p> </li> </ul>
+
+```
+
+ <li> <p> Avoid placing finalizers on objects returned at package boundaries. This makes it possible for users of your package to call <code>runtime.SetFinalizer</code> to mutate the finalizer on the object you return, which can be an unexpected behavior that users of your package may end up relying on. </p> </li> <li> <p> Long running finalizers should create a new goroutine to avoid blocking the execution of other finalizers. </p> </li> <li> <p> <code>runtime.GC</code> will not wait until finalizers for unreachable objects are executed, only until they are all queued. </p> </li> </ul>
 
 <span id="Testing_object_death"></span>
 
@@ -452,8 +482,10 @@ For the purposes of reducing GC costs, `alloc_space` is typically the most usefu
 
 <p>As for how to access the information from the Go compiler's escape analysis, the simplest way is through a debug flag supported by the Go compiler that describes all optimizations it applied or did not apply to some package in a text format. This includes whether or not values escape. Try the following command, where <code>[package]</code> is some Go package path.</p>
 
-<pre>$ go build -gcflags=-m=3 [package]
-</pre>
+```bash
+$ go build -gcflags=-m=3 [package]
+
+```
 
 <p>This information can also be visualized as an overlay in an LSP-capable editor; it is exposed as a code action.  For example, in VS Code, invoke the "Source Action... &gt; Show compiler optimization details" command to enable diagnostics for the current package. (You can also run the "Go: Toggle compiler optimization details" command.)  Use this configuration setting to control which annotations are displayed:</p>
 
