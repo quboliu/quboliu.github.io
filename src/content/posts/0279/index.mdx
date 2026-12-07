@@ -1,0 +1,998 @@
+---
+author: "Nguyen Trong Nghia"
+pubDatetime: 2026-12-07T21:06:59+08:00
+timezone: "Asia/Shanghai"
+title: "Fundamental of Virtual Memory｜虚拟内存基础"
+contentType: "repost"
+area: "operating-systems"
+lang: "zh-CN"
+draft: false
+featured: false
+tags: ["转载", "虚拟内存", "Linux", "操作系统"]
+description: "从连续分配与外部碎片讲起，解释页表、按需分页、虚拟地址布局以及栈、堆和内存映射。"
+bilingual: true
+---
+
+import Figures from "./Figures.astro";
+import stackVideo from "./stack_frame.mp4?url";
+
+<aside class="source-note">
+
+- [Nguyen Trong Nghia](https://github.com/nghiant3223) · [Fundamental of Virtual Memory](https://nghiant3223.github.io/2025/05/29/fundamental_of_virtual_memory.html) · 2025-05-29
+
+</aside>
+
+## Contents｜目录
+
+- [What and Why?｜虚拟内存是什么，为什么需要它？](#what-and-why)
+- [Simple Allocation Strategy｜简单的分配策略](#simple-allocation-strategy)
+- [External Fragmentation｜外部碎片](#external-fragmentation)
+- [Memory Paging｜内存分页](#memory-paging)
+- [Demand Paging｜按需分页](#demand-paging)
+- [Virtual Memory Layout｜虚拟内存布局](#virtual-memory-layout)
+- [Stack Allocation｜栈分配](#stack-allocation)
+- [Heap Allocation｜堆分配](#heap-allocation)
+- [Memory Mapping｜内存映射](#memory-mapping)
+
+## What and Why?｜虚拟内存是什么，为什么需要它？
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Have you ever wondered why computers need main memory (RAM) when they already have disk storage? The answer lies in access speed.
+While disk storage is permanent, it is much slower than main memory.
+RAM sacrifices volatility for speed—data is lost when the power is off, but access times are much faster.
+As a result, the CPU can only access data from main memory, not disk storage.
+
+</div>
+
+<div lang="zh-CN">
+
+已有磁盘存储，计算机为什么还需要主存（RAM）？原因在于访问速度。磁盘可以持久保存数据，却比主存慢得多。RAM 以易失性换取速度，断电后数据会丢失，访问则快得多。因此，CPU 只能从主存访问数据，不能直接从磁盘访问。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+CPUs come with built-in registers, which are even faster than main memory.
+So why do we need main memory at all?
+It's because registers are limited in number and size.
+Imagine a function that needs to work with a thousand variables—there’s no way to fit all of them into registers.
+And what if you need to store large data structures like arrays or structs? Registers simply don’t have the capacity.
+That’s where main memory comes in—it provides the space needed to handle larger and more complex data.
+
+</div>
+
+<div lang="zh-CN">
+
+CPU 中有比主存更快的寄存器。为什么还需要主存？寄存器的数量和容量都有限。试想一个函数要处理上千个变量，寄存器肯定放不下。数组、结构体这样的大型数据结构也超出了寄存器的容量。主存提供了处理这些更大、更复杂数据的空间。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Main memory is a large array of bytes, ranging in size from hundreds of thousands to billions.
+Each byte has its own address.
+For a program to be executed, it must be mapped to absolute addresses and loaded into memory.
+Once loaded, a process—an active execution of a program—accesses program instructions, reads data from and writes data to memory by using these absolute addresses.
+In the same way, for the CPU to process data from disk, those data must first be transferred to main memory by CPU-generated I/O calls.
+
+</div>
+
+<div lang="zh-CN">
+
+主存是一个大型字节数组，容量从几十万到几十亿字节不等。每个字节都有自己的地址。程序要执行，必须先映射到绝对地址并装入内存。装入后，程序的一次运行实例，也就是进程，通过这些绝对地址取指令、读写数据。同样，CPU 要处理磁盘上的数据，必须先发起 I/O，将数据传入主存。
+
+</div>
+
+</div>
+
+## Simple Allocation Strategy｜简单的分配策略
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Typically, there are multiple processes running on a computer, each with their own memory space allocated in main memory.
+It's the responsibility of the operating system to allocate memory for each process, ensuring that they don't interfere with each other.
+One of the simplest methods for allocating memory is to assign processes to a variably sized contiguous block of memory in memory, where each block may contain exactly one process.
+
+</div>
+
+<div lang="zh-CN">
+
+计算机通常同时运行多个进程，每个进程在主存中都有自己的内存空间。操作系统负责为进程分配内存，防止它们互相干扰。最简单的做法之一是为每个进程分配一块大小可变的连续内存，每块只容纳一个进程。
+
+</div>
+
+</div>
+
+<Figures group="figure8" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+When processes are created, the operating system takes into account the memory requirements of each process and the amount of available memory space to allocate a sufficient partition for it.
+After allocation, the process is loaded into memory and starts its execution.
+Once the process is finished, the operating system reclaims the memory block, making it available for other processes.
+If there is not enough room for an incoming process, the operating system may need to swap out some processes to disk to free up memory space.
+Alternatively, we can place such processes into a wait queue.
+When memory is later released, the operating system checks the wait queue to determine if it will satisfy the memory demands of a waiting process.
+
+</div>
+
+<div lang="zh-CN">
+
+创建进程时，操作系统根据进程所需内存和当前可用空间，为它分配足够大的分区。随后进程装入内存并开始执行。进程结束后，操作系统回收内存块，供其他进程使用。如果空间不足以容纳新进程，系统可以把部分进程换出到磁盘，也可以让新进程进入等待队列。内存释放后，系统再检查释放的空间能否满足某个等待进程的需求。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+During allocation, the operating system must look for a sufficiently large contiguous block of memory for the process.
+There are many algorithms to do this, such as first-fit, best-fit, and worst-fit.
+First-fit searches for the first block that is large enough and stops searching once it finds one.
+Best-fit searches the entire memory space and finds the smallest block that is large enough.
+Worst-fit searches the entire memory space and finds the largest block that is large enough.
+First-fit and Best-fit perform better than Worst-fit in time and storage use.
+First-fit is usually faster, though storage efficiency is similar between the two.
+
+</div>
+
+<div lang="zh-CN">
+
+分配时，操作系统需要找到足够大的连续内存块。常见算法有首次适配、最佳适配和最差适配。首次适配找到第一块够大的空间就停止搜索。最佳适配遍历可用空间，选择够用的最小块。最差适配则选择足够大的最大块。首次适配和最佳适配在时间和空间利用上优于最差适配。首次适配通常更快，两者的空间利用效率接近。
+
+</div>
+
+</div>
+
+## External Fragmentation｜外部碎片
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Unfortunately, this simple allocation strategy can lead to external fragmentation.
+External fragmentation occurs when there is enough total memory to satisfy a request, but the available spaces are not contiguous.
+This type of fragmentation can become a serious problem.
+In the worst case, there can be a small block of free memory between every two allocated processes.
+If all these scattered fragments were combined into a single large block, the system might be able to run several more processes.
+
+</div>
+
+<div lang="zh-CN">
+
+这种分配策略容易产生外部碎片。系统的空闲内存总量虽然足够，却没有一整块连续空间能满足请求。最坏情况下，每两个已分配区域之间都夹着一小块空闲内存。如果能把这些碎片合并成一块，系统也许还能运行几个进程。
+
+</div>
+
+</div>
+
+<Figures group="figure13" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+In reality, the maximum memory space required by a process is not known at the time of allocation.
+This is because processes may perform dynamic memory allocation based on user input or other factors.
+If the allocated memory is not enough, the operating system may need to pause the process, search for a sufficient memory block, and migrate the process to a larger memory block.
+This approach could lead to critical performance issues, thus not realistic.
+
+</div>
+
+<div lang="zh-CN">
+
+实际分配时，系统事先并不知道进程的最大内存需求。进程可能根据用户输入等因素动态分配内存。如果当前分区不够用，操作系统可能得暂停进程，搜索足够大的空闲块，再把进程移过去。这样的代价很高，难以作为实际方案。
+
+</div>
+
+</div>
+
+## Memory Paging｜内存分页
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+In practice, operating systems use a more sophisticated memory allocation strategy called *paging* to avoid external fragmentation.
+Paging divides the main memory into fixed-size blocks called *frames*.
+Rather than a contiguous block of memory for each process, the operating system allocates multiple frames that can be scattered throughout the main memory.
+
+</div>
+
+<div lang="zh-CN">
+
+实际系统用更灵活的分页机制解决外部碎片。分页把主存划分为固定大小的页框。操作系统可以给进程分配分散在主存各处的多个页框，无需找到一个连续大块。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+When mentioning paging, we need to talk about *physical memory* and *virtual memory* (or *logical memory*).
+Physical memory refers to the main memory installed in the computer, while virtual memory is an abstraction that operating systems use to manage process memory.
+Processes can only access virtual memory, and the operating system takes care of mapping virtual memory to physical memory.
+While the process's physical memory could be non-contiguous, from the perspective of each process, it has its own **isolated** virtual memory space, appearing as a contiguous block.
+
+</div>
+
+<div lang="zh-CN">
+
+分页涉及物理内存和虚拟内存（也称逻辑内存）。物理内存是计算机安装的主存，虚拟内存是操作系统用来管理进程内存的抽象。进程通过虚拟地址访问内存，由操作系统建立到物理内存的映射。即使页框在物理内存中并不连续，每个进程看到的仍是一片独立、连续的虚拟地址空间。
+
+</div>
+
+</div>
+
+<blockquote>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+🧑‍💻 To demonstrate the concept of virtual memory, you can try running this Go program, getting the address for later comparison, opening other programs, and then running the program again.
+
+</div>
+
+<div lang="zh-CN">
+
+要直观理解虚拟内存，可以运行下面这个 Go 程序，先记录地址，再启动一些其他程序，然后重新运行它。
+
+</div>
+
+</div>
+
+```go
+package main
+
+func main() {
+  x := 0
+  println(&x)
+}
+```
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+You can see that even though there are new processes coming in, the address of the variable remains the same.
+That's because the variable is allocated at the same address in the process's virtual memory space.
+
+</div>
+
+<div lang="zh-CN">
+
+你会看到，虽然系统里多了几个进程，这个变量的地址却没有变化。这是因为它仍被分配在进程虚拟地址空间中的同一位置。
+
+</div>
+
+</div>
+
+</blockquote>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+The virtual memory is divided into fix-sized blocks called *pages*, which have the same size as the frames in physical memory.
+By separating virtual memory from physical memory and with the help of techniques such as *demand paging* (explained below), a process can access up to 18.4 million TB of memory on a 64-bit architecture, or up to 4 GB on a 32-bit architecture, even if the actual physical memory is much smaller, such as 512 MB.
+
+</div>
+
+<div lang="zh-CN">
+
+虚拟内存被划分为固定大小的页，每页和物理内存中的页框等大。虚拟内存与物理内存相分离，再配合按需分页等机制（见下文），即使实际内存只有 512 MB，64 位架构的地址空间也可达约 1,844 万 TB，32 位架构则可达 4 GB。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Each page has a page number *p*, and each frame has a frame number *f*.
+Each address has an offset *d* to identify the specific location within the page or frame.
+*p* and *f* live in the high bits of the address, while *d* lives in the low bits.
+The mapping between virtual pages and physical frames is maintained in a per process data structure called a *page table*.
+In a page table, each entry is indexed by a page number *p*, and the corresponding value is the frame number *f*.
+
+</div>
+
+<div lang="zh-CN">
+
+每个虚拟页有一个页号 **p**，每个物理页框有一个页框号 **f**。地址中的偏移量 **d** 表示页或页框内的具体位置。**p** 和 **f** 位于地址的高位，**d** 位于低位。每个进程的页表保存虚拟页到物理页框的映射。页表以页号 **p** 为索引，对应条目给出页框号 **f**。
+
+</div>
+
+</div>
+
+<Figures group="figure21" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+In order to obtain the physical address of a virtual one, the following steps are performed:
+1. The page number *p* is extracted from the virtual address.
+2. The page table is accessed to retrieve the corresponding frame number *f*.
+3. Replace the page number *p* with the frame number *f* in the virtual address.
+
+</div>
+
+<div lang="zh-CN">
+
+虚拟地址转换为物理地址分三步。
+
+1. 从虚拟地址中提取页号 **p**。
+2. 查询页表，找出对应的页框号 **f**。
+3. 用 **f** 替换虚拟地址中的 **p**，保留页内偏移。
+
+</div>
+
+</div>
+
+<Figures group="figure23" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Note that in fact, the structure of a page table is not that simple and it can take several forms to manage memory efficiently.
+One common approach—[used by Linux](https://docs.kernel.org/mm/page_tables.html#mmu-tlb-and-page-faults)—is a multi-level page table, where each level contains page tables that map to the next level, eventually leading to the physical frame.
+Another method is a hashed page table, where a hash function maps virtual page numbers to entries in a hash table that point to physical frames.
+A third option is an inverted page table, where each entry represents a frame in physical memory and stores the virtual address of the page currently held there, along with information about the owning process.
+
+</div>
+
+<div lang="zh-CN">
+
+实际的页表有多种组织方式，以提高内存管理效率。[Linux 使用的一种常见方案](https://docs.kernel.org/mm/page_tables.html#mmu-tlb-and-page-faults)是多级页表：每一级指向下一级，最终找到物理页框。哈希页表则通过哈希函数，将虚拟页号映射到哈希表中指向物理页框的条目。另一种方案是倒排页表，每个条目对应一个物理页框，并记录当前所在页的虚拟地址和所属进程。
+
+</div>
+
+</div>
+
+<Figures group="figure25" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Virtual memory allows multiple processes to share files and memory through page sharing.
+For example, in Chrome, each tab is a separate process but uses the same shared libraries like libc and libssl.
+Instead of loading separate copies for each tab, the operating system maps the same physical pages into each process, thus reducing memory usage significantly.
+
+</div>
+
+<div lang="zh-CN">
+
+虚拟内存还允许多个进程通过页共享来共享文件和内存。例如，Chrome 的标签页各自运行在进程里，却使用相同的共享库，如 libc 和 libssl。操作系统可以把同一组物理页映射到各个进程，免去逐个加载副本的开销。
+
+</div>
+
+</div>
+
+## Demand Paging｜按需分页
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+As mentioned earlier, for a program to execute, it must first be loaded into main memory.
+However, when dealing with large programs, it’s not always necessary to load the entire program at once, only the portion currently needed.
+Consider an open-world video game: while the entire map may be massive, the player only interacts with and views a small area at any given time, such as a 1 km² region around them.
+This is where demand paging comes into play.
+With demand paging, only the required pages of a program are loaded into memory on demand.
+
+</div>
+
+<div lang="zh-CN">
+
+如前所述，程序执行前需要装入主存。程序很大时，只需先装入当下用得到的部分。例如，开放世界游戏的完整地图可能很大，但玩家当下看到并能互动的，只有身边一小片区域，比如附近一平方公里。按需分页就是在需要时才把相应的页装入内存。
+
+</div>
+
+</div>
+
+<Figures group="figure29" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+As a process executes, some of its pages are loaded into memory, while others remain on disk storage (i.e., backing store).
+To manage this, an additional column called the *valid-invalid bit* is included in the page table to indicate the status of each page.
+If the bit is set to *valid (v)*, it means the page is both legal (i.e. belonging to the process's logical address space) and currently loaded in memory.
+If the bit is *invalid*, the page is either outside the process’s logical address space (illegal) or it is a valid page that currently resides on disk.
+
+</div>
+
+<div lang="zh-CN">
+
+进程执行时，部分页已经在内存中，其他页还留在磁盘上，也就是后备存储。页表用有效位表示各页的状态。标记为有效（v）表示该页既属于进程的逻辑地址空间，也已装入内存。标记为无效则有两种可能：地址超出了进程的逻辑地址空间，或者地址合法，但该页当前还在磁盘上。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+When a process tries to access a page whose valid-invalid bit is set to invalid (i), a *page fault* occurs, causing a trap to the operating system.
+The operating system then follows these steps to handle the page fault:
+1. It checks the process’s internal table to determine whether the memory reference is valid.
+2. If the address is invalid (i.e., not part of the process's logical address space), the process is terminated.
+3. If the address is valid but the page is not currently in memory, the page is paged in.
+4. The operating system locates a free frame in physical memory.
+5. It instructs the disk to read the required page into the newly allocated frame.
+6. Once complete, the process's internal table and page table are updated to reflect the presence of the page.
+7. The process then resumes execution from the instruction that caused the page fault.
+
+</div>
+
+<div lang="zh-CN">
+
+进程访问有效位为无效（i）的页时，会发生缺页异常并陷入操作系统。系统按以下步骤处理。
+
+1. 查询进程的内部记录，判断这个内存引用是否合法。
+2. 若地址不属于进程的逻辑地址空间，则终止进程。
+3. 若地址合法而页面尚未驻留内存，则将该页调入。
+4. 在物理内存中找出一个空闲页框。
+5. 请求磁盘将所需的页读入该页框。
+6. 读取完成后，更新进程的内部记录和页表，标记页面已驻留。
+7. 重新执行触发缺页异常的指令。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+In Linux, two key memory metrics are *Resident Set Size (RSS)* and *Virtual Size (VSZ)*.
+RSS represents the amount of physical memory a process is currently using, including shared memory but excluding swapped-out pages.
+VSZ, on the other hand, represents the total virtual memory allocated to a process, including shared libraries plus the entire reserved address space, regardless of whether it is currently in physical memory or swapped out.
+Also, VSZ includes memory allocated but not yet used by the process, such as memory reserved through [`mmap`](https://man7.org/linux/man-pages/man2/mmap.2.html) or [`malloc`](https://man7.org/linux/man-pages/man3/free.3.html) that has not been accessed, which is not included in RSS.
+
+</div>
+
+<div lang="zh-CN">
+
+Linux 上两个重要的内存指标是**常驻集大小（RSS）**和**虚拟内存大小（VSZ）**。RSS 表示进程当前使用的物理内存量，计入共享内存，但不计入换出的页。VSZ 表示进程分配的虚拟内存总量，包含共享库和预留的地址空间，不受页面当前驻留状态的影响。例如，[mmap](https://man7.org/linux/man-pages/man2/mmap.2.html) 或 [malloc](https://man7.org/linux/man-pages/man3/free.3.html) 预留但尚未访问的内存计入 VSZ，不计入 RSS。
+
+</div>
+
+</div>
+
+## Virtual Memory Layout｜虚拟内存布局
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Although virtual memory abstraction frees user-space programmers from managing physical memory directly, challenges still arise during memory allocation.
+Developers must consider issues such as where to allocate memory, whether a given address is valid, and whether it conflicts with reserved regions like the code segment.
+To address these issues, operating systems introduce the concept of *virtual memory layout*.
+From a process’s perspective, the virtual address layout appears as illustrated below, with addresses growing upward.
+
+</div>
+
+<div lang="zh-CN">
+
+虚拟内存让用户态程序员无须直接管理物理内存，但分配时仍需考虑一些问题。内存放在哪里？地址是否合法？会不会与代码段之类的保留区域冲突？操作系统用虚拟内存布局来管理这些问题。下图展示了进程看到的地址空间，越往上地址越高。
+
+</div>
+
+</div>
+
+<Figures group="figure35" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+The virtual memory layout is divided into several segments:
+1. **Kernel virtual memory space**: Reserved for the kernel and is not accessible to user-space processes.
+2. **(User) Stack**: Holds the stack frames of the process's main thread and grows downward.
+3. **Memory mapped regions**: Memory allocated by [`mmap`](https://man7.org/linux/man-pages/man2/mmap.2.html) for shared memory, file or anonymous mapping.
+4. **Heap**: Memory allocated by the process for dynamic memory allocation, which grows upward.
+5. **Initialized data segment (`.data`)**: Contains global and static variables that are initialized by the program.
+6. **Uninitialized data segment (`.bss`)**: Contains program's uninitialized global and static variables.
+7. **Read-only code segment**: Contains the executable code of the program, which is typically read-only.
+
+</div>
+
+<div lang="zh-CN">
+
+虚拟内存布局分为几个区域。
+
+1. **内核虚拟内存空间**。保留给内核，用户态进程无法访问。
+2. **用户栈**。保存进程主线程的栈帧，向低地址增长。
+3. **内存映射区域**。由 [mmap](https://man7.org/linux/man-pages/man2/mmap.2.html) 建立，涵盖共享内存、文件映射和匿名映射。
+4. **堆**。为进程的动态内存分配提供空间，向高地址增长。
+5. **已初始化数据段（`.data`）**。存放程序已初始化的全局变量和静态变量。
+6. **未初始化数据段（`.bss`）**。存放未初始化的全局变量和静态变量。
+7. **只读代码段**。存放程序的可执行代码，通常为只读。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Note that these segments are merely pages within the process's virtual address space.
+
+</div>
+
+<div lang="zh-CN">
+
+这些区域都由进程虚拟地址空间中的页组成。
+
+</div>
+
+</div>
+
+## Stack Allocation｜栈分配
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Every process has a stack, a memory segment that tracks the local variables and function calls at some point in time.
+It's a data structure that grows downward as functions are called and local variables are allocated, shrinking upward as functions return.
+When a function is called, a new *stack frame* is created on the stack, which contains the function's local variables, parameters, and return address.
+When the function returns, its stack frame is popped off the stack, deallocating all variables within that stack frame.
+
+</div>
+
+<div lang="zh-CN">
+
+每个进程都有栈，用于记录当前的函数调用和局部变量。调用函数和分配局部变量时，栈向低地址增长。函数返回时，它向高地址收缩。调用函数会创建一个新的栈帧，包含局部变量、参数和返回地址。函数返回后，栈帧弹出，其中的变量随之释放。
+
+</div>
+
+</div>
+
+<figure>
+
+<video src={stackVideo} width="500" controls playsinline preload="metadata" style={{ maxWidth: "100%", height: "auto", margin: "0 auto" }} />
+
+<figcaption>
+
+<div class="bilingual-unit bilingual-caption">
+
+<div lang="en">
+
+Visualization of how process stack grows and shrinks as program executes <sup>9</sup>
+
+</div>
+
+<div lang="zh-CN">
+
+程序执行过程中栈的增长与收缩 <sup>9</sup>
+
+</div>
+
+</div>
+
+</figcaption>
+
+</figure>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Every thread has its own stack. Since a process can have multiple threads, there may be multiple stacks within a process.
+When we refer to the "process stack",  we typically mean the stack of the main thread.
+When a thread is created, it is assigned with a stack that is separate from the main thread's stack.
+Because each thread has an isolated stack, stack allocations do not require synchronization.
+If a new thread is created using the [`pthread_create`](https://man7.org/linux/man-pages/man3/pthread_create.3.html) system call, the kernel by default automatically selects a suitable memory region for the stack.
+Alternatively, we can manually specify the starting address of the stack using the [`pthread_attr_setstack`](https://man7.org/linux/man-pages/man3/pthread_attr_setstack.3.html) system call.
+This behavior also applies to threads created using the [`clone`](https://man7.org/linux/man-pages/man2/clone.2.html) system call.
+
+</div>
+
+<div lang="zh-CN">
+
+每个线程都有自己的栈，所以一个多线程进程里也可以有多个栈。通常说的“进程栈”指主线程的栈。新线程会获得独立于主线程的栈，各线程在自己的栈上分配时不需要同步。使用 [pthread_create](https://man7.org/linux/man-pages/man3/pthread_create.3.html) 创建线程时，默认会选择一块合适的栈内存，也可以通过 [pthread_attr_setstack](https://man7.org/linux/man-pages/man3/pthread_attr_setstack.3.html) 指定栈的起始地址。通过 [clone](https://man7.org/linux/man-pages/man2/clone.2.html) 创建线程时也适用这一思路。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+The size of the stack is fixed at the time of thread creation, and it cannot be dynamically resized.
+The default size of the stack is determined by the `RLIMIT_STACK` resource limit.
+The default value of `RLIMIT_STACK` is typically 2 MB on most architectures, or 4 MB on POWER and Sparc-64.
+While `RLIMIT_STACK` is global, if we want to set the stack size for a specific thread, we can use [`pthread_attr_setstacksize`](https://man7.org/linux/man-pages/man3/pthread_attr_setstacksize.3.html) to allow for a larger stack if that thread allocates large automatic variables or makes nested function calls of great depth (perhaps because of recursion).
+
+</div>
+
+<div lang="zh-CN">
+
+栈的大小在线程创建时确定，此后不能动态调整。默认栈大小由资源限制 `RLIMIT_STACK` 决定。原文给出的典型值是多数架构为 2 MB，POWER 和 Sparc-64 为 4 MB。`RLIMIT_STACK` 是全局设置。若某个线程需要分配较大的自动变量，或它的函数调用层数很深（例如递归），可以通过 [pthread_attr_setstacksize](https://man7.org/linux/man-pages/man3/pthread_attr_setstacksize.3.html) 为它设置更大的栈。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+In order to keep track of the top of the stack, the CPU uses a special register called the *stack pointer*.
+Depending on the architecture, it may be called `RSP` on x86-64, `ESP` on x86, or `SP` on ARM.
+Before a thread starts executing, the stack pointer is initialized to point to the top of the stack.
+As the stack is pre-allocated in thread creation, allocating a variable on the stack is simply moving the stack pointer down, which is a very fast operation.
+Loading a variable from the stack is also fast, as it only requires reading the value at the address pointed to by the stack pointer.
+
+</div>
+
+<div lang="zh-CN">
+
+CPU 用一个称为**栈指针**的专用寄存器记录栈顶。在 x86-64、x86 和 ARM 上，它分别可能叫 `RSP`、`ESP` 和 `SP`。线程开始执行前，栈指针就已初始化为栈顶地址。由于栈空间在线程创建时已预留，分配局部变量只需下移栈指针，因此很快。读取栈变量也很快，只需读取栈上对应地址中的值。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+There is also another special register called the *base pointer* (or *frame pointer*), which points to the start of the current stack frame.
+It's used to provide a stable reference point for accessing local variables as well as function parameters.
+The stack deallocation is done by simply setting the stack pointer back to the base pointer, which is fast.
+
+</div>
+
+<div lang="zh-CN">
+
+另一种专用寄存器叫**基址指针**或**帧指针**，它指向当前栈帧的起点，为访问局部变量和函数参数提供稳定的基准地址。回收栈帧时，把栈指针恢复到基址指针的位置即可，开销很小。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Since stack allocation is determined at compile time, it is the compiler's responsibility to calculate the size of all variables and generate the corresponding assembly code to allocate them on the stack.
+The compiler also emits instructions to deallocate the stack frame when the function returns.
+For example, `MOVD` is used to store a variable onto the stack, while `ADD` is used to increase the stack pointer thus deallocate the stack frame.
+
+</div>
+
+<div lang="zh-CN">
+
+在编译期确定栈分配时，编译器负责计算各变量的大小，并生成在栈上分配空间的汇编指令。编译器也会生成函数返回时回收栈帧的指令。举例来说，`MOVD` 用于将变量写到栈上，`ADD` 则可提高栈指针，回收栈帧。
+
+</div>
+
+</div>
+
+<Figures group="figure46" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+The figure above illustrates a general stack frame layout for a scenario in which function `P` calls function `Q`.
+The frame for the currently executing procedure is always at the top of the stack.
+The base pointer (`%rbp`) marks the start of the current stack frame, while the stack pointer (`%rsp`) points to the top of the stack.
+During `P`'s execution, it may allocate space on the stack by increasing the stack pointer to store local variables.
+
+</div>
+
+<div lang="zh-CN">
+
+上图展示了函数 `P` 调用函数 `Q` 时的一般栈帧布局。当前执行函数的栈帧始终位于栈顶。基址指针（`%rbp`）标记当前栈帧的起点，栈指针（`%rsp`）指向栈顶。执行 `P` 时，可以调整栈指针，为局部变量留出空间。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+When `P` calls `Q`, it pushes the return address onto the stack, which tells the program where to resume execution in `P` after `Q` returns.
+This return address is considered part of `P`’s stack frame, as it holds state relevant to `P`.
+At this point, `P` may also save register values and prepare arguments for the called procedure.
+When control transfers to `Q`, the base pointer `%rbp` no longer points to `P`’s stack frame; instead, it is updated to point to the start of `Q`’s frame.
+`Q` then deallocates its own stack frame by decreasing the stack pointer upon returning.
+
+</div>
+
+<div lang="zh-CN">
+
+`P` 调用 `Q` 时，会把返回地址压栈，记录 `Q` 返回后应从 `P` 的哪条指令继续执行。原文把这个地址视为 `P` 栈帧的一部分，因为它保存的是与 `P` 有关的状态。此时 `P` 还可能保存寄存器值，并为被调用函数准备参数。控制流进入 `Q` 后，基址指针 `%rbp` 改指向 `Q` 栈帧的起点。`Q` 返回时调整栈指针，释放自己的栈帧。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Not every variable should be allocated on the stack due to the following reasons.
+Since stack allocation is determined at compile time, if a variable's size is not known at this time, it can't be allocated on the stack.
+Additionally, if a variable is local to function `F` but still referenced by another function when `F` returns, allocating this variable on the stack causes invalid address access.
+In such case, we need to allocate the variable on the heap instead.
+
+</div>
+
+<div lang="zh-CN">
+
+有些变量不适合放在栈上。对于编译期确定大小的栈分配，编译器必须提前知道变量的大小。另外，如果一个局部变量属于函数 `F`，但 `F` 返回后其他函数仍会引用它，那么把它放在栈上会导致无效地址访问。此时应把变量分配到堆上。
+
+</div>
+
+</div>
+
+## Heap Allocation｜堆分配
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Allocating variables on the heap means finding a free memory block in the heap segment or resizing the heap if there is no such memory block available.
+The current limit of the heap is referred to as the *program break* or abbreviated as *brk*, as depicted in the below figure.
+
+</div>
+
+<div lang="zh-CN">
+
+在堆上分配变量时，要么找到一块空闲内存，要么在空间不足时扩展堆。堆的当前边界叫作 **program break**，简称 **brk**，如下图所示。
+
+</div>
+
+</div>
+
+<Figures group="figure52" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Resizing the heap is just simple as telling the kernel to adjust its idea of where the process’s program break is.
+After the program break is increased, the program may access any address in the newly allocated area, but no physical memory pages are allocated yet.
+The kernel automatically allocates new physical pages on the first attempt by the process to access addresses in those pages.
+Once the virtual memory for the heap is expanded, the process can choose any memory block to hold the value of the variable.
+
+</div>
+
+<div lang="zh-CN">
+
+调整堆大小，只需让内核移动进程的 program break。调高边界后，程序可以访问新增区域中的地址，此时还没有为这些地址分配物理页。进程首次访问相应地址时，内核按需分配物理页。堆的虚拟空间扩展后，进程可以从中选一块内存来存放变量。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Linux provides the `brk` system call to change the position of the program break and the `sbrk` system call for how much to increase the program break.
+While programmers usually care about a variable's size when allocating it, `brk` and `sbrk` are rarely used and `malloc` is used in Linux instead.
+
+</div>
+
+<div lang="zh-CN">
+
+Linux 提供 `brk` 用于改变 program break 的位置，`sbrk` 用于指定增加多少。程序员通常只关心要分配多大的变量，很少直接调用 `brk` 或 `sbrk`，而是使用 `malloc`。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+`malloc` first scans the list of memory blocks previously released by `free` in order to find one whose size is larger than or equal to its requirements.
+Different strategies may be employed for this scan, depending on the implementation; for example, First-fit or Best-fit.
+If the block is exactly the right size, then it is returned to the caller.
+If it is larger, then it is split, so that a block of the correct size is returned to the caller and a smaller free block is left on the free list.
+If no block on the free list is large enough, then `malloc` calls `sbrk` to allocate more memory.
+To reduce the number of calls to `sbrk`, rather than allocating the exact amount of memory required, `malloc` increases the program break in larger units, putting the excess memory onto the free list.
+
+</div>
+
+<div lang="zh-CN">
+
+`malloc` 先搜索先前由 `free` 释放的空闲块，寻找一个足够大的块。不同实现可以采用首次适配、最佳适配等策略。若找到大小正好的块，则直接返回。若找到的块更大，则把它拆开，将所需的部分返回，把剩余部分留在空闲链表中。若没有足够大的块，则调用 `sbrk` 扩展堆。为减少调用次数，`malloc` 一次扩展更大的空间，再把多出的部分放进空闲链表。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+The figure below depicts how `malloc` manages memory blocks in the heap, which is a one-dimensional array of memory addresses.
+Each memory block, apart from the actual space used for storing value of variables, also stores its metadata such as the length of the block and pointers to the previous and next blocks in the free list.
+This metadata allows `malloc` and `free` to function properly.
+
+</div>
+
+<div lang="zh-CN">
+
+下图展示了 `malloc` 如何在一段线性的堆地址空间中管理内存块。除了存放变量值的空间，每块还保存自己的元数据，例如块长，以及指向空闲链表前后节点的指针。借助这些元数据，`malloc` 和 `free` 才能管理这些块。
+
+</div>
+
+</div>
+
+<Figures group="figure57" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+As the heap is shared across threads, to avoid corruption in multithreaded applications, mutexes are used internally to protect the memory-management data structures employed by these functions.
+In a multithreaded application in which threads simultaneously allocate and free memory, there could be contention for these mutexes.
+Therefore, heap allocation is less efficient than stack allocation.
+
+</div>
+
+<div lang="zh-CN">
+
+各线程共享堆。为避免多线程同时修改分配器的内部数据结构，分配和释放函数会用互斥锁保护这些结构。多个线程同时分配和释放时，可能竞争同一把锁，因此堆分配的开销比栈分配大。
+
+</div>
+
+</div>
+
+## Memory Mapping｜内存映射
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+As depicted in the virtual memory layout figure below, apart from the heap and the stack, there is also a memory segment called *memory mapped regions*.
+There are two types of memory mapping: file mapping and anonymous mapping.
+A file-mapping maps a region of a file directly into the calling process’s virtual memory, allowing its contents to be accessed by operations on the bytes in the corresponding memory region.
+An anonymous mapping doesn't have a corresponding file; instead, the pages of the mapping are initialized to 0.
+Another way of thinking of an anonymous mapping is that it is a mapping of a virtual file whose contents are always initialized with zeros.
+
+</div>
+
+<div lang="zh-CN">
+
+如下图所示，除了堆和栈，虚拟地址空间里还有内存映射区。映射分为文件映射和匿名映射。文件映射将文件的一段直接映射到调用进程的虚拟地址空间，程序可以读写相应地址处的字节来访问文件内容。匿名映射没有对应的文件，初始内容为零。也可以把它想象成映射了一份初始内容全为零的虚拟文件。
+
+</div>
+
+</div>
+
+<Figures group="figure61" />
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+A memory mapped region can be *private* (aka. *copy-on-write*) or *shared*.
+By private, it means that the memory region is only accessible by the process that created it.
+Whenever a process attempts to modify the contents of a page, the kernel first creates a new, separate copy of that page for the process and adjusts the process's page tables.
+Conversely, if the memory mapped region is shared, then all processes that share the same memory mapped region can see the changes made by any of them.
+
+</div>
+
+<div lang="zh-CN">
+
+内存映射可以是私有映射（写时复制）或共享映射。私有映射中的改动归当前进程。当进程试图修改某一页时，内核先为它创建该页的独立副本，再修改该进程的页表。在共享映射中，使用同一映射区域的进程可以看到彼此的改动。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Demand paging also works for memory mapping.
+When a user process's address space is expanded, kernel does not immediately allocate any physical memory for these new virtual addresses.
+Instead, the kernel implements demand paging, where a page will only be allocated from physical memory and mapped to the address space when the user process tries to write to that new virtual memory address<sup>[13](https://ryanstan.com/linux-demand-paging-anon-memory.html)</sup>.
+The read accesses will result in creation of a page table entry that references a special physical page filled with zeroes<sup>[14](https://www.kernel.org/doc/html/v5.16/admin-guide/mm/concepts.html#anonymous-memory)</sup>.
+
+</div>
+
+<div lang="zh-CN">
+
+内存映射也可以按需分页。用户进程的地址空间扩展时，内核不会立即为新增虚拟地址分配物理内存。进程试图写入新增地址时，内核才分配物理页，并将其映射到进程地址空间<sup>[13](https://ryanstan.com/linux-demand-paging-anon-memory.html)</sup>。读取则会建立一个指向共享零页的页表项<sup>[14](https://www.kernel.org/doc/html/v5.16/admin-guide/mm/concepts.html#anonymous-memory)</sup>。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Since anonymous memory mappings are not backed by a file and are always zero-initialized, they are ideal for programs that implement their own memory allocation strategies—such as Go—rather than relying on the operating system's default allocators like `malloc` and `free`.
+This allows greater control over memory management, enabling features like custom allocators or garbage collection tailored to the runtime's needs.
+
+</div>
+
+<div lang="zh-CN">
+
+匿名映射没有底层文件，初始内容总为零，适合 Go 等自行管理内存的程序。与依赖系统提供的 `malloc` 和 `free` 相比，程序能更细致地控制内存，按运行时的需要实现自定义分配器或垃圾回收。
+
+</div>
+
+</div>
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+Linux provides the [`mmap`](https://man7.org/linux/man-pages/man2/mmap.2.html) system call to create a new memory mapping in the virtual address space of a process.
+The parameter most worth mentioning is `addr`, which specifies the preferred starting address of the mapping.
+If `addr` is set to `NULL`, the kernel automatically selects a suitable address.
+If a non-`NULL` value is provided, the kernel treats it as a hint and attempts to place the mapping near that address, rounding as needed to the nearest page boundary.
+In all cases, the kernel ensures that the chosen address does not conflict with existing mappings.
+
+</div>
+
+<div lang="zh-CN">
+
+Linux 提供 [mmap](https://man7.org/linux/man-pages/man2/mmap.2.html) 来建立新映射。参数 `addr` 指定映射起始地址的偏好。若传入 `NULL`，内核会自行选择适合的地址。传入非 `NULL` 值时，内核将它视作提示，尝试在其附近建立映射，并按需对齐到页边界。无论哪种情况，内核都会确保新映射与现有映射不冲突。
+
+</div>
+
+</div>
+
+## References｜参考资料
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+- Core Dumped. [*Why is the Stack So Fast?*](https://www.youtube.com/watch?v=N3o5yHYLviQ)
+- Michael Kerrisk. [*The Linux Programming Interface*](https://man7.org/tlpi/).
+- Abraham Silberschatz, Peter B. Galvin, Greg Gagne. <a href="https://www.amazon.com/Operating-System-Concepts-Abraham-Silberschatz/dp/1119800366/ref=zg-te-pba_d_sccl_3_1/138-7692107-2007040"><i>Operating System Concepts.</i></a>
+
+</div>
+
+<div lang="zh-CN">
+
+- Core Dumped。[《栈为什么这么快？》](https://www.youtube.com/watch?v=N3o5yHYLviQ)
+- Michael Kerrisk。[《Linux/UNIX 系统编程手册》](https://man7.org/tlpi/)。
+- Abraham Silberschatz、Peter B. Galvin 和 Greg Gagne。[《操作系统概念》](https://www.amazon.com/Operating-System-Concepts-Abraham-Silberschatz/dp/1119800366/ref=zg-te-pba_d_sccl_3_1/138-7692107-2007040)。
+
+</div>
+
+</div>

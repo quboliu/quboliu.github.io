@@ -1,0 +1,128 @@
+{
+  "figure8": [
+    {
+      "file": "simple_allocation.png",
+      "width": 1225,
+      "height": 379,
+      "displayWidth": 500,
+      "en": "Contiguous memory block allocation strategy ¹",
+      "zh": "连续内存块分配策略 ¹"
+    }
+  ],
+  "figure13": [
+    {
+      "file": "memory_fragmentation.png",
+      "width": 2235,
+      "height": 1086,
+      "displayWidth": 550,
+      "en": "External fragmentation with contiguous memory block allocation strategy",
+      "zh": "连续内存分配产生的外部碎片"
+    }
+  ],
+  "figure21": [
+    {
+      "file": "page_table.png",
+      "width": 890,
+      "height": 513,
+      "displayWidth": 550,
+      "en": "Paging hardware ²",
+      "zh": "分页硬件 ²"
+    }
+  ],
+  "figure23": [
+    {
+      "file": "paging_model.png",
+      "width": 5550,
+      "height": 5355,
+      "displayWidth": 400,
+      "en": "Paging model ³",
+      "zh": "分页模型 ³"
+    }
+  ],
+  "figure25": [
+    {
+      "file": "hierarchical_page_table.png",
+      "width": 4314,
+      "height": 5664,
+      "displayWidth": 400,
+      "en": "Hierarchical page table ⁴",
+      "zh": "多级页表 ⁴"
+    },
+    {
+      "file": "hashed_page_table.png",
+      "width": 841,
+      "height": 456,
+      "displayWidth": 400,
+      "en": "Hashed page table ⁵",
+      "zh": "哈希页表 ⁵"
+    },
+    {
+      "file": "inverted_page_table.png",
+      "width": 736,
+      "height": 508,
+      "displayWidth": 400,
+      "en": "Inverted page table ⁶",
+      "zh": "倒排页表 ⁶"
+    }
+  ],
+  "figure29": [
+    {
+      "file": "demand_paging.png",
+      "width": 846,
+      "height": 823,
+      "displayWidth": 400,
+      "en": "Demand paging ⁷",
+      "zh": "按需分页 ⁷"
+    }
+  ],
+  "figure35": [
+    {
+      "file": "virtual_memory_layout.png",
+      "width": 794,
+      "height": 748,
+      "displayWidth": 400,
+      "en": "Virtual memory layout of an x86-64 Linux process ⁸",
+      "zh": "x86-64 Linux 进程的虚拟内存布局 ⁸"
+    }
+  ],
+  "figure46": [
+    {
+      "file": "general_stack_frame.png",
+      "width": 3420,
+      "height": 5769,
+      "displayWidth": 300,
+      "en": "General stack frame ¹⁰",
+      "zh": "通用栈帧布局 ¹⁰"
+    }
+  ],
+  "figure52": [
+    {
+      "file": "virtual_memory_layout.png",
+      "width": 794,
+      "height": 748,
+      "displayWidth": 400,
+      "en": "The position of program break in virtual memory layout",
+      "zh": "program break 在虚拟内存布局中的位置"
+    }
+  ],
+  "figure57": [
+    {
+      "file": "free_list_visualization.png",
+      "width": 3690,
+      "height": 2112,
+      "displayWidth": 300,
+      "en": "Free list visualization ¹¹",
+      "zh": "空闲链表示意图 ¹¹"
+    }
+  ],
+  "figure61": [
+    {
+      "file": "memory_layout_elf.png",
+      "width": 1090,
+      "height": 794,
+      "displayWidth": 400,
+      "en": "Memory layout for ELF programs ¹²",
+      "zh": "ELF 程序的内存布局 ¹²"
+    }
+  ]
+}
