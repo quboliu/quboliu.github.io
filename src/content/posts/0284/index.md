@@ -17,7 +17,7 @@ description: "从 Go 运行时的 page、固定大小槽位和连续页组成的
 
 在Linux、macOS等操作系统上，Go不依赖传统的通过brk扩展的“堆区”，而是通过内存映射机制向操作系统申请内存，作为它的堆对象和普通goroutine栈的分配区域。
 
-首先，Go对自己申请的虚拟内存区域做最基本的规划，得到了两个基本的量：在主流64位Linux、macOS系统上，一个是arena大小为64MB，一个是page大小是8KB，一个arena=8192个page。这个page不是os kernel眼中的page，二者是不同层次的规划方式。go的page的实现落实到os kernel上，还是要依赖os kernel的page抽象，其大小因平台而异，并不固定为4KB。
+首先，Go对自己申请的虚拟内存区域做最基本的规划，得到了两个基本的量：在主流64位Linux、macOS系统上，一个是arena大小为64MB，一个是page大小是8KB，`一个arena=8192个page`。这个page不是os kernel眼中的page，二者是不同层次的规划方式。go的page的实现落实到os kernel上，还是要依赖os kernel的page抽象，其大小因平台而异，并不固定为4KB。
 
 于是，我们知道了，从Go运行时管理的虚拟内存的划分上的两个基本的单位，一个是arena，一个是page。再在划分上去做文章已经没有太多意义了。
 
@@ -41,10 +41,30 @@ description: "从 Go 运行时的 page、固定大小槽位和连续页组成的
 
 go进一步设计了叫做span的单位，span的原始含义是“贯穿，横跨，一拃”，总之就是多个单位连续起来的意思。故而，span其实就是由一个或多个连续的page组成的内存区域，当然了，这个所谓的连续仍然是在虚拟地址上的概念，而并非是物理上的连续。
 
-在go语言中，size class的槽位种类和每种槽位大小是设计的时候计算出来然后硬编码定下来的，每个非零size class下面的span只有一种规格(page个数)，span中的page数也是硬编码定下来的。换言之，67种size class，一一对应67种span规格。一个用于小对象分配的span的规格可以用一个二元组定义一下，span = (槽位size，page count)，不同的槽位size，它的page count可能是一样的。
+在go语言中，size class的槽位种类和每种槽位大小是设计的时候计算出来然后硬编码定下来的，每个非零size class下面的span只有一种规格(page个数)，span中的page数也是硬编码定下来的。换言之，67种size class，一一对应67种span规格。一个用于小对象分配的span的规格可以用一个二元组定义一下：
+
+```text
+span = (
+  槽位size，
+  page count
+)
+```
+
+不同的槽位size，它的page count可能是一样的。
 
 那么，下一个问题就是，每种size class下面的span的规格——即关键的page个数是如何计算然后硬编码定下的呢，核心原则仍然是碎片大小，即在生成size class的过程中，首先取能让尾部浪费不超过span 1/8大小的最小页数，随后再对size class进行合并和槽位大小的调整。
 
-进一步的，同一个规格的span，span = (槽位size，page count)，还可以进一步划分为两类，span = (槽位size，page count，该span所容纳的对象是否需要进行GC指针扫描)。这种分类在Go中称为spanClass。 这个设计的引入是为了Go的垃圾收集器的扫描便利。
+进一步的，同一个规格的span，`span = (槽位size，page count)`，还可以进一步划分为两类：
+
+```text
+span = (
+  槽位size，
+  page count，
+  该span所容纳的对象
+  是否需要进行GC指针扫描
+)
+```
+
+这种分类在Go中称为`spanClass`。 这个设计的引入是为了Go的垃圾收集器的扫描便利。
 
 至此，我们梳理了page，槽位，size class，span之间的关系和目的由来。

@@ -1,5 +1,5 @@
 ---
-sourceDigest: "424610347bfa11f40a68ee5641850f03b5c2bb4c623fbaa43b9df16af84ac0eb"
+sourceDigest: "a65107691de145741d9d84cfe657bea44d236094de2ec8530cb429399e9d8d26"
 title: "Go Memory Allocation, Part 1 — Building Intuition for Pages, Size Classes, and Spans"
 tags: ["Go", "memory allocation", "runtime"]
 description: "How Go’s allocator uses pages, fixed-size slots, and spans to allocate small objects."
@@ -11,7 +11,7 @@ A running Go program is a process. The Go runtime and allocator work within that
 
 On Linux and macOS, Go uses memory mappings to request memory from the operating system instead of growing a traditional heap with `brk`. It uses this memory for heap objects and ordinary goroutine stacks.
 
-Go organizes the virtual memory it requests around two sizes. On mainstream 64-bit Linux and macOS systems, an arena is 64 MB and a page is 8 KB, so an arena contains 8,192 Go pages. Go and the OS kernel divide memory into pages at different layers. The runtime still relies on the kernel’s pages underneath, and their size varies by platform and can differ from 4 KB.
+Go organizes the virtual memory it requests around two sizes. On mainstream 64-bit Linux and macOS systems, an arena is 64 MB and a page is 8 KB, so `1 arena = 8,192 Go pages`. Go and the OS kernel divide memory into pages at different layers. The runtime still relies on the kernel’s pages underneath, and their size varies by platform and can differ from 4 KB.
 
 That gives us the two basic units for dividing up virtual memory managed by the Go runtime, the arena and the page. There’s only so much we can do by subdividing the address space further.
 
@@ -35,10 +35,30 @@ One simple idea is to make each size class a long linked list with a slot at eac
 
 Go introduces another unit called a span. To span is to stretch across something, like the distance across an outstretched hand. In Go, a span is a region of one or more pages that are consecutive in virtual address space. The underlying physical pages need not be contiguous.
 
-Go computes the slot sizes when generating its size class table and hard-codes them. Each nonzero class has one span specification, with a fixed number of pages that is also hard-coded. The 67 classes therefore have 67 corresponding span specifications. A small-object span can be described by the pair (slot size, page count). Different slot sizes can have the same page count.
+Go computes the slot sizes when generating its size class table and hard-codes them. Each nonzero class has one span specification, with a fixed number of pages that is also hard-coded. The 67 classes therefore have 67 corresponding span specifications. A small-object span can be described by this pair.
+
+```text
+span = (
+  slot size,
+  page count
+)
+```
+
+Different slot sizes can have the same page count.
 
 How is the page count for each class chosen? The guiding concern is wasted space. When generating size classes, Go first chooses the smallest page count that keeps the unused space at the end to at most one-eighth of the span. It then merges classes and adjusts slot sizes.
 
-A span with a given slot size and page count can also be one of two kinds, depending on whether the garbage collector needs to scan the objects it contains for pointers. That gives us the triple (slot size, page count, whether the objects need pointer scanning). Go calls this classification `spanClass`. It makes scanning easier for the garbage collector.
+A span with a given slot size and page count can also be one of two kinds, depending on whether the garbage collector needs to scan the objects it contains for pointers. That gives us this triple.
+
+```text
+span = (
+  slot size,
+  page count,
+  whether the objects
+  need a pointer scan
+)
+```
+
+Go calls this classification `spanClass`. It makes scanning easier for the garbage collector.
 
 That’s how pages, slots, size classes, and spans fit together and why Go uses each one.
