@@ -1,13 +1,11 @@
 ---
-sourceDigest: "1f4eb2fb29b12c577398d9c7072eaa7fc7896a6a238ee9d88ba241509f8e2ad9"
+sourceDigest: "424610347bfa11f40a68ee5641850f03b5c2bb4c623fbaa43b9df16af84ac0eb"
 title: "Go Memory Allocation, Part 1 — Building Intuition for Pages, Size Classes, and Spans"
 tags: ["Go", "memory allocation", "runtime"]
 description: "How Go’s allocator uses pages, fixed-size slots, and spans to allocate small objects."
 ---
 
-## **Building an intuition for Go’s memory allocator**
-
-### **Memory layout — pages on the supply side**
+## **Memory layout — pages on the supply side**
 
 A running Go program is a process. The Go runtime and allocator work within that process’s user-space virtual address space.
 
@@ -17,7 +15,7 @@ Go organizes the virtual memory it requests around two sizes. On mainstream 64-b
 
 That gives us the two basic units for dividing up virtual memory managed by the Go runtime, the arena and the page. There’s only so much we can do by subdividing the address space further.
 
-### **Allocation demand — size classes on the demand side**
+## **Allocation demand — size classes on the demand side**
 
 Now consider the programmer’s side. Go programs create objects of many sizes, and the ones that need heap storage can be hard to group. A natural approach is to bin them into discrete sizes. One goal of memory management is to reduce fragmentation, which matters especially when programs frequently allocate and reclaim small objects of different sizes.
 
@@ -29,7 +27,7 @@ How does Go choose those 67 classes? The aim is again to reduce fragmentation. D
 
 For an ordinary small-object allocation, set aside the special cases of zero-size objects and the tiny allocator. The runtime starts with the object’s size, adds the malloc header when needed, and rounds up to a size class. Conceptually, it then allocates one slot of that size. This tells us where the object gets its memory. How does the allocator hand out slots and reclaim them? That’s where spans come in.
 
-### **Putting it into practice — spans**
+## **Putting it into practice — spans**
 
 At the bottom, the allocator provides memory in pages, in units of 8 KB. For an object of size x, we’ve chosen the smallest slot X that fits it and its malloc header when one is needed. How do we turn those 8 KB units into slots of size X? The allocator needs to give memory out and take it back, allocate concurrently with little locking, support garbage collector sweeping, and locate memory quickly.
 
