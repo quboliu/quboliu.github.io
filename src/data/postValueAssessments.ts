@@ -8,6 +8,13 @@ export type PostValueAssessment = {
 };
 
 export const POST_VALUE_ASSESSMENTS: Record<string, PostValueAssessment> = {
+  "0284": {
+    reasonEn:
+      "Connects pages, slots, size classes, and spans through their roles in small-object allocation and how each choice affects fragmentation.",
+    score: 74,
+    reason:
+      "从小对象分配出发，串联 page、槽位、size class 和 span，解释各层如何影响碎片。",
+  },
   "0280": {
     reasonEn:
       "Groups ten channel behaviors by when they occur and connects them to the language specification and runtime. The reference table supports quick lookup.",
