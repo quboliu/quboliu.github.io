@@ -86,14 +86,14 @@ avatarCandidates:
 - **2024-03-24** · Memo · [论文笔记：Google 的全球监控内存数据库 Monarch](https://memo.bootjp.me/entry/2024/03/24/142601)
 - **2024-04-30** · GitHub · [create-raft-redis](https://github.com/bootjp/create-raft-redis)。手册配套的 Redis 兼容 KVS，使用 HashiCorp Raft。
 - **2024-05** · 技术书典 16 · [用 Go 动手构建基于 Raft 的 Redis 兼容 KVS](https://techbookfest.org/product/nvCYxrw1szsgJThN9HQTyd)。以 RESP 的 GET、SET、DEL 为入口，实现状态机、快照与恢复，并在三节点上验证。作者书目列 v1.2 共 79 页。 [BOOTH](https://bootjp.booth.pm/items/5850168) · [展会档期](https://blog.techbookfest.org/2024/02/02/tbf16-announcement/)
-- **2024-12-18** · hacomono TECH BLOG · [分布式系统如何建立一致的时间：Spanner、TiDB 与 CockroachDB](https://techblog.hacomono.jp/entry/2024/12/18/000000) [本站双语版](/posts/0288/)
+- **2024-12-18** · hacomono TECH BLOG · [分布式系统如何建立一致的时间：Spanner、TiDB 与 CockroachDB](https://techblog.hacomono.jp/entry/2024/12/18/000000)
 - **2025-05-04** · Memo · [论文笔记：Aurora Serverless 的资源管理](https://memo.bootjp.me/entry/2025/05/04/190703)
-- **2025-06-03** · hacomono TECH BLOG · [直接用 Redis 充当队列为什么会丢数据：可见性超时的作用](https://techblog.hacomono.jp/entry/2025/06/03/110000) [本站双语版](/posts/0290/)
+- **2025-06-03** · hacomono TECH BLOG · [直接用 Redis 充当队列为什么会丢数据：可见性超时的作用](https://techblog.hacomono.jp/entry/2025/06/03/110000)
 - **2025-08-03** · Memo · [MemoryDB 如何兼得 Redis 兼容性与持久性](https://memo.bootjp.me/entry/2025/08/03/214937)
-- **2025-12-12** · hacomono TECH BLOG · [云原生数据库为何要把计算与存储分离](https://techblog.hacomono.jp/entry/2025/12/12/000000) [本站双语版](/posts/0294/)
+- **2025-12-12** · hacomono TECH BLOG · [云原生数据库为何要把计算与存储分离](https://techblog.hacomono.jp/entry/2025/12/12/000000)
 - **2026-06-20** · 主博客 · [系统设计时，怎样决定放弃什么](https://bootjp.me/2026/06/20/%E8%A8%AD%E8%A8%88%E3%81%99%E3%82%8B%E3%81%A8%E3%81%AF%E3%80%81%E4%BD%95%E3%82%92%E8%AB%A6%E3%82%81%E3%82%8B%E3%81%8B%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B%E3%81%93%E3%81%A8)
-- **2026-07-05** · 主博客 · [etcd 为什么通常用奇数个节点，和脑裂有什么关系？](https://bootjp.me/2026/07/05/etcd_%E3%82%92%E5%A5%87%E6%95%B0%E5%8F%B0%E3%81%AB%E3%81%99%E3%82%8B%E7%90%86%E7%94%B1%E3%81%AF%E3%80%8C%E3%82%B9%E3%83%97%E3%83%AA%E3%83%83%E3%83%88%E3%83%96%E3%83%AC%E3%82%A4%E3%83%B3%E5%AF%BE%E7%AD%96%E3%80%8D)。用三节点和四节点计算多数派和容错上限。 [本站双语版](/posts/0287/)
-- **2026-12-09** · 主博客 · [会失效的两阶段提交与安全的两阶段提交：Spanner 和 TiDB 做了什么](https://bootjp.me/2026/12/09/broken-and-safe-2pc)。从两名协调者并行作出决定的故障场景入手，追踪不同系统如何让参与者看到唯一决定。 [本站双语版](/posts/0289/)
+- **2026-07-05** · 主博客 · [etcd 为什么通常用奇数个节点，和脑裂有什么关系？](https://bootjp.me/2026/07/05/etcd_%E3%82%92%E5%A5%87%E6%95%B0%E5%8F%B0%E3%81%AB%E3%81%99%E3%82%8B%E7%90%86%E7%94%B1%E3%81%AF%E3%80%8C%E3%82%B9%E3%83%97%E3%83%AA%E3%83%83%E3%83%88%E3%83%96%E3%83%AC%E3%82%A4%E3%83%B3%E5%AF%BE%E7%AD%96%E3%80%8D)。用三节点和四节点计算多数派和容错上限。
+- **2026-12-09** · 主博客 · [会失效的两阶段提交与安全的两阶段提交：Spanner 和 TiDB 做了什么](https://bootjp.me/2026/12/09/broken-and-safe-2pc)。从两名协调者并行作出决定的故障场景入手，追踪不同系统如何让参与者看到唯一决定。
 
 elastickv 仓库保留更细的开发时间线。2026-12-04、12-07、12-08 的三次合并分别涉及恢复被中断的 Pebble MVCC 压实、在事务暂停测试中保留失败现场，以及在有序扫描中跳过已处理的版本。[#1607](https://github.com/bootjp/elastickv/pull/1607) · [#1627](https://github.com/bootjp/elastickv/pull/1627) · [#1628](https://github.com/bootjp/elastickv/pull/1628)
 
@@ -208,20 +208,20 @@ elastickv 仓库保留更细的开发时间线。2026-12-04、12-07、12-08 的�
 
 - **2020-05-22** · 个人讲义 · [为 VA 学术社区讲解个性化内容分发 KVS](https://speakerdeck.com/bootjp/vaakademiayong-pasonaraizusaretakontentupei-xin-notamenodi-chi-yan-fen-san-kvsnogou-zhu)
 - **2023-02-12** · 主博客 · [从雇员到独立工程师：成立 btj.systems](https://bootjp.me/2023/independence_for_next/)
-- **2024-06-07** · 个人讲义 · [Spanner 为何需要原子钟，其他实现为何可以不用？](https://speakerdeck.com/bootjp/why-did-spanner-need-an-atomic-clock-or-why-could-spanner-clone-not-be-needed)。从 TrueTime 的误差区间解释外部一致性。第 3 次分布式系统集会的活动日是 05-18，这里按讲义公开日排序。 [本站双语版](/posts/0293/) [集会议程](https://distributed.connpass.com/event/318689/)
+- **2024-06-07** · 个人讲义 · [Spanner 为何需要原子钟，其他实现为何可以不用？](https://speakerdeck.com/bootjp/why-did-spanner-need-an-atomic-clock-or-why-could-spanner-clone-not-be-needed)。从 TrueTime 的误差区间解释外部一致性。第 3 次分布式系统集会的活动日是 05-18，这里按讲义公开日排序。 [集会议程](https://distributed.connpass.com/event/318689/)
 - **2024-06-13** · 个人讲义 · [从选主和日志复制理解 Raft 的长处与限制](https://speakerdeck.com/bootjp/what-is-raft-strengths-and-weaknesses-based-on-its-mechanism)。06-13 在 Findy 的大规模数据库迁移会议作报告，09-23 在第 7 次分布式系统集会再次讲解。 [集会议程](https://distributed.connpass.com/event/331172/) [Findy 议程](https://findy.connpass.com/event/320871/)
 - **2024-11-17** · 个人讲义 · [低延迟个性化分发 KVS：VRChat 版](https://speakerdeck.com/bootjp/building-a-low-latency-distributed-kvs-for-personalized-content-delivery-vrchat-ver)。第 9 次分布式系统集会于 11-16 举行，次日发布此版讲义。 [集会议程](https://distributed.connpass.com/event/334219/)
 - **2025-07-10** · hacomono 讲义 · [支撑 NewSQL 的 Raft：机制、长处与局限](https://speakerdeck.com/hacomono/the-mechanism-behind-newsql-and-distributed-databases-raft-understanding-and-learning-the-mechanism-strengths-and-weaknesses)。DB Tech Showcase 2025。
 - **2025-07-26** · 社区分享 · [在实时系统中安排异步任务：队列如何避免丢失工作](https://vrc-ta-hub.com/event/detail/426/)。第 16 次分布式系统集会。活动记录侧重队列，作者在年度回顾用 VRChat 实时处理介绍同一场，说明尚未公开讲义。 [活动议程](https://distributed.connpass.com/event/363699/) [作者回顾](https://bootjp.me/2026/01/02/2025%E5%B9%B4%E3%81%AE%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%EF%BC%88%E6%8A%80%E8%A1%93%E7%B7%A8%EF%BC%89#%E7%AC%AC16%E5%9B%9E-%E5%88%86%E6%95%A3%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E9%9B%86%E4%BC%9A)
-- **2025-09-18** · hacomono 讲义 · [为松耦合与 Schema 驱动开发设计事件总线](https://speakerdeck.com/hacomono/building-an-event-bus-for-schema-driven-development-in-a-loosely-coupled-architecture)。Platform Engineering Kaigi。以 Protocol Buffers 定义契约，通过 CI 校验兼容性。 [本站双语版](/posts/0291/) [会议页](https://www.cnia.io/pek2025/sessions/e11d6f4d-eccf-47c5-95e9-f2664f5ab0c4/)
+- **2025-09-18** · hacomono 讲义 · [为松耦合与 Schema 驱动开发设计事件总线](https://speakerdeck.com/hacomono/building-an-event-bus-for-schema-driven-development-in-a-loosely-coupled-architecture)。Platform Engineering Kaigi。以 Protocol Buffers 定义契约，通过 CI 校验兼容性。 [会议页](https://www.cnia.io/pek2025/sessions/e11d6f4d-eccf-47c5-95e9-f2664f5ab0c4/)
 - **2025-11-03** · 个人讲义 · [AWS MemoryDB：有持久性的 Redis 兼容 KVS](https://speakerdeck.com/bootjp/awss-durable-redis-compatible-kvs-memorydb)。第 17 次分布式系统集会，活动日为 08-23，此处按讲义公开日排序。 [集会议程](https://distributed.connpass.com/event/366155/)
 - **2025-11-03** · 个人讲义 · [Akamai 的缓存效率：读 AdaptSize 论文](https://speakerdeck.com/bootjp/adaptsize-how-akamai-cache-efficiency-is-supported-cd1c1de4-ea48-496a-8ff9-cd404e079bc9)。第 19 次分布式系统集会于 10-18 举行，说明如何用对象大小和访问分布决定准入。 [集会议程](https://distributed.connpass.com/event/371861/)
 - **2025-12-20** · 个人讲义 · [从 Aurora Serverless 到 v2：论文中的约束与解法](https://speakerdeck.com/bootjp/understanding-the-challenges-and-insights-of-moving-from-aurora-serverless-to-aurora-serverless-v2-from-a-paper)。第 21 次分布式系统集会。活动页保存讲义和录像。 [活动与录像](https://vrc-ta-hub.com/event/detail/528/)
 - **2026-01-02** · 主博客 · [2025 技术回顾：事件总线、数据库研究与六场公开分享](https://bootjp.me/2026/01/02/2025%E5%B9%B4%E3%81%AE%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%EF%BC%88%E6%8A%80%E8%A1%93%E7%B7%A8%EF%BC%89)
 - **2026-02-21** · 社区议程 · [云原生数据库为何分离计算与存储](https://distributed.connpass.com/event/385333/)。第 23 次分布式系统集会的公开议程列 bootjp 为讲者。该场录像未核实。
-- **2026-03-13** · hacomono 讲义 · [NewSQL：以存储分离与分布式共识构建可扩展架构](https://speakerdeck.com/hacomono/newsql-scalable-architecture-with-storage-disaggregation-and-distributed-consensus)。Database Engineering Meetup #9 于 03-12 举行，03-13 发布讲义。讨论 WAL、Multi-Raft、leader lease 与混合逻辑时钟。 [本站双语版](/posts/0292/) [活动议程](https://scalar.connpass.com/event/384219/)
+- **2026-03-13** · hacomono 讲义 · [NewSQL：以存储分离与分布式共识构建可扩展架构](https://speakerdeck.com/hacomono/newsql-scalable-architecture-with-storage-disaggregation-and-distributed-consensus)。Database Engineering Meetup #9 于 03-12 举行，03-13 发布讲义。讨论 WAL、Multi-Raft、leader lease 与混合逻辑时钟。 [活动议程](https://scalar.connpass.com/event/384219/)
 - **2026-05-14** · hacomono 讲义 · [云原生数据库怎样跨过架构限制：Cloud Native Kaigi 版](https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints)。会议现场有回放，Think IT 另有记者整理的演讲记录。 [会议页与回放](https://kaigi.cloudnativedays.jp/sessions/2859/) [Think IT 报道](https://thinkit.co.jp/article/39658)
-- **2026-11-06** · hacomono 讲义 · [云原生数据库怎样跨过架构限制：DB Tech Showcase 更新版](https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026)。同年五月讲演的另一次会议版本。 [本站双语版](/posts/0295/) [大会](https://www.db-tech-showcase.com/2026/)
+- **2026-11-06** · hacomono 讲义 · [云原生数据库怎样跨过架构限制：DB Tech Showcase 更新版](https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026)。同年五月讲演的另一次会议版本。 [大会](https://www.db-tech-showcase.com/2026/)
 
 公司同事和田另有一篇 FitFits 的异步集成案例，发表于 2026-04-07。它说明门店与预约信息怎样跨服务传递，可与 bootjp 的事件总线讲义对读。署名归和田。[和田的采用案例](https://techblog.hacomono.jp/entry/2026/04/07/110000)
 
