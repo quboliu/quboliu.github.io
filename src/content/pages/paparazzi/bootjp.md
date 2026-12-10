@@ -2,7 +2,7 @@
 title: "bootjp · 上田義明"
 description: "从低延迟 KVS 和分布式 DNS 缓存，到用 Go 实现 Raft、检验两阶段提交及讲解云原生数据库。按时间追踪论文、代码、文章和演讲。"
 subjectName: "Yoshiaki Ueda / 上田義明（bootjp）"
-paparazziTier: "notable"
+paparazziTier: "star"
 avatarCandidates:
   - url: "https://avatars.githubusercontent.com/u/1306365?v=4"
     source: "GitHub"
@@ -15,7 +15,7 @@ bootjp 是上田義明（Yoshiaki Ueda）。他的 GitHub 资料以英文姓名�
 
 这份档案从他的双语主页、两个 Hatena 博客和 `elastickv` 仓库出发，收录截至 **2026-12-09** 的代表作品，核验于 **2026-12-10**。主博客的两页归档列出 41 项，Memo 归档列出 13 项。下文选取能说明技术路线的作品，并用论文、代码、演讲版本和企业署名区分同一工作的不同记录。[主博客归档](https://bootjp.me/archive) · [归档第二页](https://bootjp.me/archive?page=2) · [Memo 归档](https://memo.bootjp.me/archive)
 
-**本站第四档「值得关注」。** 2020 年的低延迟 KVS 论文问的是能否少做节点间同步；2022 年的 DNS 工作把部分同步移出查询路径；到了 2026 年，他又从另一个方向追问，事务协调者失联以后，哪些决定必须可靠地留下来。这条线索横跨两项全国大会研究、一本有配套实现的书和多次专业会议演讲，公开影响主要集中在日本的分布式系统与数据库社区。[研究与演讲目录](https://about.bootjp.me/en/publications/) · [分布式系统集会](https://vrc-ta-hub.com/community/50/)
+**本站第三档「明星创作者」。** 低延迟 KVS 论文、带完整实现的 Raft 教材与持续开发的 elastickv，是三项可以分别核验的代表作。专业受众的连续性体现在两个地方：2025、2026 两届 DB Tech Showcase 都有他的数据库讲义；他共同组织的分布式系统集会则留下了跨场次的讲者记录、幻灯片和录像。个人 Speaker Deck 上，Raft 讲义在核验时显示约 4.1 千次浏览，Aurora Serverless 讲义约 2.1 千次。这些是页面浏览量；持续参与的依据来自跨年的会议和集会记录。[研究与教材目录](https://about.bootjp.me/en/publications/) · [elastickv](https://github.com/bootjp/elastickv) · [个人讲义](https://speakerdeck.com/bootjp) · [分布式系统集会](https://vrc-ta-hub.com/community/50/)
 
 ## 一、低延迟分发与 DNS：哪些同步可以省掉
 
