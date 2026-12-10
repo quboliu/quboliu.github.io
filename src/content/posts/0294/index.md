@@ -21,7 +21,7 @@ bilingual: true
 
 <link rel="stylesheet" href="/reposts/bootjp-editions.css" />
 
-<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input type="radio" name="bootjp-reading" checked /> 日本語＋中文</label> <label><input id="bootjp-en" type="radio" name="bootjp-reading" /> English＋中文</label></fieldset>
+<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input id="bootjp-en" type="radio" name="bootjp-reading" checked /> English＋中文</label> <label><input id="bootjp-ja" type="radio" name="bootjp-reading" /> 日本語＋中文</label></fieldset>
 
 <a href="/reposts/0294/20251211225428.png"><img loading="lazy" src="/reposts/0294/20251211225428.png" width="1200" height="675" alt="云原生数据库的存算分离" /></a>
 
@@ -33,8 +33,8 @@ bilingual: true
 
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p>基盤本部で今後のhacomonoのアーキテクチャ設計をしている <a href="https://x.com/bootjp">@bootjp</a> と申します。<br/>
 今年はマイクロサービス化に向けての社内共通のイベントバスの設計や基盤周りの設計/実装を行っていました。<br/>
-</p></section><div class="parallel-en" lang="en"><p>I am currently designing the future hacomono architecture at the Infrastructure Headquarters. <a href="https://x.com/bootjp">@bootjp</a> My name is.<br/> This year, we were designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/>
-</p></div><div lang="zh-CN"><p>我目前正在基础设施总部设计未来的 hacomono 架构。 <a href="https://x.com/bootjp">@bootjp</a> 我的名字是。<br/> 今年，我们正在设计一个通用的内部事件总线，并设计/实现微服务的基础设施。<br/>
+</p></section><div class="parallel-en" lang="en"><p>I’m <a href="https://x.com/bootjp">@bootjp</a>. I work in infrastructure at hacomono, where I design the company’s future architecture.<br/> This year, we were designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/>
+</p></div><div lang="zh-CN"><p>我是 <a href="https://x.com/bootjp">@bootjp</a>，在 hacomono 的基础设施部门负责下一代架构设计。<br/> 今年，我们正在设计一个通用的内部事件总线，并设计/实现微服务的基础设施。<br/>
 </p></div></div>
 
 <iframe src="https://speakerdeck.com/player/820a28a937bc4662bf896af302c65c50" title="Speaker Deck" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allowfullscreen></iframe>

@@ -21,7 +21,7 @@ bilingual: true
 
 <link rel="stylesheet" href="/reposts/bootjp-editions.css" />
 
-<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input type="radio" name="bootjp-reading" checked /> 日本語＋中文</label> <label><input id="bootjp-en" type="radio" name="bootjp-reading" /> English＋中文</label></fieldset>
+<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input id="bootjp-en" type="radio" name="bootjp-reading" checked /> English＋中文</label> <label><input id="bootjp-ja" type="radio" name="bootjp-reading" /> 日本語＋中文</label></fieldset>
 
 <a href="/reposts/0288/20241217001119.png"><img loading="lazy" src="/reposts/0288/20241217001119.png" width="1200" height="674" alt="分布式系统的时钟与一致性" /></a>
 
@@ -66,7 +66,7 @@ IoTデバイスからデータを受け取り時刻を付与するようなケ�
 <details><summary>图中文字对照</summary><ul><li><span class="jp-original" lang="ja">イベント送信</span><span class="parallel-en" lang="en">Event sending</span><br/><span lang="zh-CN">事件发送</span></li><li><span class="jp-original" lang="ja">IoTデバイス1</span><span class="parallel-en" lang="en">IoT device 1</span><br/><span lang="zh-CN">物联网设备1</span></li><li><span class="jp-original" lang="ja">IoTデバイス2</span><span class="parallel-en" lang="en">IoT device 2</span><br/><span lang="zh-CN">物联网设备2</span></li><li><span class="jp-original" lang="ja">IoTデバイス3</span><span class="parallel-en" lang="en">IoT device 3</span><br/><span lang="zh-CN">物联网设备3</span></li><li><span class="jp-original" lang="ja">時刻を付与するサーバー</span><span class="parallel-en" lang="en">Server giving time</span><br/><span lang="zh-CN">服务器给出时间</span></li><li><span class="jp-original" lang="ja">シンプルな単一サーバー構成</span><span class="parallel-en" lang="en">Simple single server configuration</span><br/><span lang="zh-CN">简单的单服务器配置</span></li></ul></details>
 
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p>しかし、 <code>時刻を付与するサーバー</code> が単一であると可用性や負荷分散の点で懸念があります。<br/>
-ロードバランサー(LB)を用いて冗長化を行いましょう。</p></section><div class="parallel-en" lang="en"><p>However, having a single <code>時刻を付与するサーバー</code> raises concerns about availability and load distribution. Let&#x27;s create redundancy using the <br/> load balancer (LB).</p></div><div lang="zh-CN"><p>然而，拥有单个 <code>時刻を付与するサーバー</code> 会引起对可用性和负载分配的担忧。让我们使用 <br/> 负载平衡器 (LB) 创建冗余。</p></div></div>
+ロードバランサー(LB)を用いて冗長化を行いましょう。</p></section><div class="parallel-en" lang="en"><p>However, having a single <code>timestamp server</code> raises concerns about availability and load distribution. Let&#x27;s create redundancy using the <br/> load balancer (LB).</p></div><div lang="zh-CN"><p>然而，拥有单个 <code>分配时间戳的服务器</code> 会引起对可用性和负载分配的担忧。让我们使用 <br/> 负载平衡器 (LB) 创建冗余。</p></div></div>
 
 <figure><a href="/reposts/0288/diagram-02.svg"><img loading="lazy" src="/reposts/0288/diagram-02.svg" alt="图 2" /></a><figcaption><a href="/reposts/0288/diagram-02.mmd">Mermaid</a></figcaption></figure>
 
@@ -82,7 +82,7 @@ IoTデバイスからデータを受け取り時刻を付与するようなケ�
 
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p><code>時刻を付与するサーバー[A-C]</code> は全くの時刻のズレがなく同じ時刻を指しますか？
 
-</p></section><div class="parallel-en" lang="en"><p><code>時刻を付与するサーバー[A-C]</code> Does it refer to the same time without any time difference? </p></div><div lang="zh-CN"><p><code>時刻を付与するサーバー[A-C]</code> 是指没有时差的同一时间吗？ </p></div></div>
+</p></section><div class="parallel-en" lang="en"><p><code>timestamp server[A-C]</code> Does it refer to the same time without any time difference? </p></div><div lang="zh-CN"><p><code>分配时间戳的服务器[A-C]</code> 是指没有时差的同一时间吗？ </p></div></div>
 
 <ul>
 

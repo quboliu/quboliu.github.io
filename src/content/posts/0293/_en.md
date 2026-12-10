@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "Speaker Deck"]
 description: "External consistency and commit wait in Spanner, with comparisons to CockroachDB and TiDB."
-sourceDigest: "a373e2c621dbeb09d9d4596875f0c4d3ce3917f2bce15d9ab3f06f77d63d64e4"
+sourceDigest: "210f5db7d69ed0f1a07e6d0f552b29a243d131501a022573046dddcb027eb46e"
 ---
 
 <aside class="source-note">
@@ -159,7 +159,7 @@ sourceDigest: "a373e2c621dbeb09d9d4596875f0c4d3ce3917f2bce15d9ab3f06f77d63d64e4"
 
 <figure><a href="/reposts/0293/original.pdf#page=21"><img src="/reposts/0293/slide-21.webp" alt="Slide 21" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>For TiDB (TiKV)</p><p>● Optimized Parcolator, which is a further optimization of the Percolator paper ● There is a component called Placement Driver (PD) ● External consistency using Timestamp Oracle</p><p>○ Agreed value by etcd (Raft) in PD</p><p>■ Consistent timestamp that only allows increment (described later)</p><p>● =&gt; There is no rewinding ○ At the time of a transaction, the PD is contacted and a Timestamp is issued. ○ Events are ordered based on this time.</p>
+<p>For TiDB (TiKV)</p><p>● Optimized Percolator, which is a further optimization of the Percolator paper ● There is a component called Placement Driver (PD) ● External consistency using Timestamp Oracle</p><p>○ Agreed value by etcd (Raft) in PD</p><p>■ Consistent timestamp that only allows increment (described later)</p><p>● =&gt; There is no rewinding ○ At the time of a transaction, the PD is contacted and a Timestamp is issued. ○ Events are ordered based on this time.</p>
 
 <ul><li><a href="https://tikv.org/deep-dive/distributed-transaction/optimized-percolator/">https://tikv.org/deep-dive/distributed-transaction/optimized-percolator/</a></li></ul>
 

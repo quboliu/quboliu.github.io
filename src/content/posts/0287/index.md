@@ -21,7 +21,7 @@ bilingual: true
 
 <link rel="stylesheet" href="/reposts/bootjp-editions.css" />
 
-<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input type="radio" name="bootjp-reading" checked /> 日本語＋中文</label> <label><input id="bootjp-en" type="radio" name="bootjp-reading" /> English＋中文</label></fieldset>
+<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input id="bootjp-en" type="radio" name="bootjp-reading" checked /> English＋中文</label> <label><input id="bootjp-ja" type="radio" name="bootjp-reading" /> 日本語＋中文</label></fieldset>
 
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p>etcd の構成について調べると、「スプリットブレインを防ぐために奇数台にする」と説明されることがあります。</p></section><div class="parallel-en" lang="en"><p>When researching the etcd configuration, you may find that it is explained as ``an odd number of devices to prevent split brain.&#x27;&#x27;</p></div><div lang="zh-CN"><p>查阅 etcd 的集群配置时，有时会看到这样的解释：“为了防止脑裂，成员数要取奇数。”</p></div></div>
 

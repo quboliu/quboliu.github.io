@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "databases"]
 description: "The safety of two-phase commit across preparation, durable decisions and recovery."
-sourceDigest: "7a1dbcaa3cdbf344281b5bb93d0afba66117ab7cc9cdc76f1593deef2b8bf865"
+sourceDigest: "5a0e9a4e0547e52f09a104faefebb175a66c7f62c4857ab87665392246b00d3a"
 ---
 
 <aside class="source-note">
@@ -27,7 +27,7 @@ sourceDigest: "7a1dbcaa3cdbf344281b5bb93d0afba66117ab7cc9cdc76f1593deef2b8bf865"
 
 <li>
 
-<p><a href="https://kaigi.cloudnativedays.jp/sessions/2859/">cloud native conferencing</a>
+<p><a href="https://kaigi.cloudnativedays.jp/sessions/2859/">Cloud Native Kaigi</a>
 
 </p>
 

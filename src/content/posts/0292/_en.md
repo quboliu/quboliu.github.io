@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "Speaker Deck"]
 description: "A slide-by-slide account of disaggregated storage, Raft, leases and clocks in NewSQL."
-sourceDigest: "53dd38eb950779f229ee6f5d6437163cad45d72a0a0cfff19f92dc37c0f93dd4"
+sourceDigest: "d9a8a82d8f646eaa1fb542aba8e1b73841f97878ac561424bfb152ba5a21a1d8"
 ---
 
 <aside class="source-note">
@@ -24,7 +24,7 @@ sourceDigest: "53dd38eb950779f229ee6f5d6437163cad45d72a0a0cfff19f92dc37c0f93dd4"
 
 <figure><a href="/reposts/0292/original.pdf#page=1"><img src="/reposts/0292/slide-01.webp" alt="Slide 1" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>NewSQL: SQL Server with Storage Separation and Distributed Consensus</p><p>scalable architecture</p><p>Database Engineering Meetup #9: NewSQL</p><p>Last Update 2022.03.16</p>
+<p>NewSQL: Building a scalable architecture with disaggregated storage and distributed consensus</p><p>Database Engineering Meetup #9: NewSQL</p><p>Last Update 2022.03.16</p>
 
 ## Slide 2
 
@@ -150,7 +150,7 @@ sourceDigest: "53dd38eb950779f229ee6f5d6437163cad45d72a0a0cfff19f92dc37c0f93dd4"
 
 <figure><a href="/reposts/0292/original.pdf#page=22"><img src="/reposts/0292/slide-22.webp" alt="Slide 22" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Fundamental technology ①: Separation of compute and storage</p><p>Operational benefits of log adaptive architecture</p><p>● Fast crash recovery</p><p>○ Traditional DB: When a Compute node dies and restarts, it generates a large amount of WAL on startup.</p><p>It took a long time to load and apply (replay) the files on your own.</p><p>○ Log-based DB: The storage node creates “always the latest data page” behind the scenes.</p><p>As a result, the Compute node resumes accepting requests as soon as it boots up.</p><p>I can.</p><p>● Elimination of I/O spikes</p><p>○ In principle, sudden load delays due to checkpoint processing do not occur.</p>
+<p>Foundations ①: Separating compute and storage</p><p>Operational benefits of replaying logs in the storage layer</p><p>● Faster crash recovery</p><p>○ In a conventional database, a compute node recovering from a crash must read and replay a large amount of WAL before it can serve requests.</p><p>○ When storage nodes continuously apply the log to their data pages, a compute node can resume serving requests as soon as it restarts.</p><p>● Eliminating I/O spikes</p><p>○ Checkpoints no longer cause sudden load spikes and latency.</p>
 
 ## Slide 23
 
@@ -248,7 +248,7 @@ sourceDigest: "53dd38eb950779f229ee6f5d6437163cad45d72a0a0cfff19f92dc37c0f93dd4"
 
 <figure><a href="/reposts/0292/original.pdf#page=35"><img src="/reposts/0292/slide-35.webp" alt="Slide 35" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Fundamental technology ②: Raft &gt; What does Raft do?</p><p>Maintaining consistency and resisting fragmentation</p><p>● Consistency is maintained by adopting a model that always goes through the leader.</p><p>● Even when the network is partitioned, the side with the majority of nodes will move.</p><p>○ Instructions sent to the divided minority side will result in an error.</p>
+<p>Foundations ②: What does Raft provide?</p><p>Maintaining consistency during a network partition</p><p>● Operations go through the leader to preserve consistency.</p><p>● During a partition, the side containing a majority of the nodes can keep operating.</p><p>○ Commands sent to the minority side return an error.</p>
 
 ## Slide 36
 
@@ -326,7 +326,7 @@ sourceDigest: "53dd38eb950779f229ee6f5d6437163cad45d72a0a0cfff19f92dc37c0f93dd4"
 
 <figure><a href="/reposts/0292/original.pdf#page=47"><img src="/reposts/0292/slide-47.webp" alt="Slide 47" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Ideas to reduce latency: “Leader Lease” and “HLC”</p><p>Load optimization with Leader Lease</p><p>● In Raft, you need to check whether you are the leader every time you make a Read request.</p><p>● Grant “lease rights” to the leader node for a certain period of time, and access local data during the period.</p><p>Returns read results that are guaranteed to be consistent with only access</p>
+<p>Reducing latency with leader leases and hybrid logical clocks</p><p>Optimizing reads with a leader lease</p><p>● In Raft, the node serving a read needs to establish that it is still the leader.</p><p>● A lease lets the leader return consistent reads using local data for a limited time.</p>
 
 ## Slide 48
 

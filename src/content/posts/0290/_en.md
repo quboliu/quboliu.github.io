@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "databases"]
 description: "Following a worker crash from dequeue through acknowledgment and recovery."
-sourceDigest: "1a771d11143c23b46e489cc536238a3dc3dc4b90d9b82ae3e83bee80d388bcb3"
+sourceDigest: "da52da1e3103d63187cb92d24970a51fd937acbb08943318347bbe16d46957d8"
 ---
 
 <aside class="source-note">
@@ -28,7 +28,7 @@ sourceDigest: "1a771d11143c23b46e489cc536238a3dc3dc4b90d9b82ae3e83bee80d388bcb3"
 
 
 
-<p>I am currently designing the future hacomono architecture at the Infrastructure Headquarters. <a href="https://x.com/bootjp">@bootjp</a> My name is.<br/> Recently, I have been designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/> I&#x27;ve written articles like this before and I love things like distributed systems, distributed databases, and distributed storage.<br/>
+<p>I’m <a href="https://x.com/bootjp">@bootjp</a>. I work in infrastructure at hacomono, where I design the company’s future architecture.<br/> Recently, I have been designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/> I&#x27;ve written articles like this before and I love things like distributed systems, distributed databases, and distributed storage.<br/>
 </p>
 
 <p><a href="https://techblog.hacomono.jp/entry/2024/12/18/000000">Challenges and solutions for consistent time handling in distributed systems - Learning from Spanner TiDB CockroachDB - hacomono TECH BLOG</a></p>

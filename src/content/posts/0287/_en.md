@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "databases"]
 description: "How quorum, elections and commits affect safety and fault tolerance."
-sourceDigest: "5100c8b462182154163f5d594b035bec52d7c999da4e19e2416b9b87a55e39bd"
+sourceDigest: "88b82e36d2b421dc038d2377603c5372b8ed0deca3ecc41078c7c410fb33dd16"
 ---
 
 <aside class="source-note">

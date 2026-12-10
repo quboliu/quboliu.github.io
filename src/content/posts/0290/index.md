@@ -21,7 +21,7 @@ bilingual: true
 
 <link rel="stylesheet" href="/reposts/bootjp-editions.css" />
 
-<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input type="radio" name="bootjp-reading" checked /> 日本語＋中文</label> <label><input id="bootjp-en" type="radio" name="bootjp-reading" /> English＋中文</label></fieldset>
+<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input id="bootjp-en" type="radio" name="bootjp-reading" checked /> English＋中文</label> <label><input id="bootjp-ja" type="radio" name="bootjp-reading" /> 日本語＋中文</label></fieldset>
 
 <a href="/reposts/0290/20250602160546.png"><img loading="lazy" src="/reposts/0290/20250602160546.png" width="1200" height="675" alt="Redis 队列与可见性超时" /></a>
 
@@ -35,8 +35,8 @@ bilingual: true
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p>基盤本部で今後のhacomonoのアーキテクチャ設計をしている <a href="https://x.com/bootjp">@bootjp</a> と申します。<br/>
 最近はマイクロサービス化に向けての社内共通のイベントバスの設計や基盤周りの設計/実装を行っています。<br/>
 以前にはこのような記事を書き、分散システムや分散データベース、分散ストレージなどが大好きです。<br/>
-</p></section><div class="parallel-en" lang="en"><p>I am currently designing the future hacomono architecture at the Infrastructure Headquarters. <a href="https://x.com/bootjp">@bootjp</a> My name is.<br/> Recently, I have been designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/> I&#x27;ve written articles like this before and I love things like distributed systems, distributed databases, and distributed storage.<br/>
-</p></div><div lang="zh-CN"><p>我目前正在基础设施总部设计未来的 hacomono 架构。 <a href="https://x.com/bootjp">@bootjp</a> 我的名字是。<br/> 最近，我一直在设计一个通用的内部事件总线，并设计/实现微服务的基础设施。<br/> 我以前写过这样的文章，我喜欢分布式系统、分布式数据库和分布式存储等东西。<br/>
+</p></section><div class="parallel-en" lang="en"><p>I’m <a href="https://x.com/bootjp">@bootjp</a>. I work in infrastructure at hacomono, where I design the company’s future architecture.<br/> Recently, I have been designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/> I&#x27;ve written articles like this before and I love things like distributed systems, distributed databases, and distributed storage.<br/>
+</p></div><div lang="zh-CN"><p>我是 <a href="https://x.com/bootjp">@bootjp</a>，在 hacomono 的基础设施部门负责下一代架构设计。<br/> 最近，我一直在设计一个通用的内部事件总线，并设计/实现微服务的基础设施。<br/> 我以前写过这样的文章，我喜欢分布式系统、分布式数据库和分布式存储等东西。<br/>
 </p></div></div>
 
 <p><a href="https://techblog.hacomono.jp/entry/2024/12/18/000000">分散システムにおける一貫した時刻の取り扱いの課題と解決策 - Spanner TiDB CockroachDBに学ぶ - hacomono TECH BLOG</a></p>

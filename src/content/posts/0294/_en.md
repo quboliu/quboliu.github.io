@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "databases"]
 description: "How scaling, component lifecycles and log application shape compute–storage boundaries."
-sourceDigest: "94432b1ec77cc16446d6eef7f730df530c4e6fa0dd593c774361b7a7f197328a"
+sourceDigest: "3b89e27b717f5930e8eb2ad84d00e2b183adb32d5d8b4fd1e1e27bce632deda3"
 ---
 
 <aside class="source-note">
@@ -27,7 +27,7 @@ sourceDigest: "94432b1ec77cc16446d6eef7f730df530c4e6fa0dd593c774361b7a7f197328a"
 
 </blockquote>
 
-<p>I am currently designing the future hacomono architecture at the Infrastructure Headquarters. <a href="https://x.com/bootjp">@bootjp</a> My name is.<br/> This year, we were designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/>
+<p>I’m <a href="https://x.com/bootjp">@bootjp</a>. I work in infrastructure at hacomono, where I design the company’s future architecture.<br/> This year, we were designing a common internal event bus and designing/implementing the infrastructure for microservices.<br/>
 </p>
 
 <iframe src="https://speakerdeck.com/player/820a28a937bc4662bf896af302c65c50" title="Speaker Deck" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allowfullscreen></iframe>

@@ -21,12 +21,12 @@ bilingual: true
 
 <link rel="stylesheet" href="/reposts/bootjp-editions.css" />
 
-<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input type="radio" name="bootjp-reading" checked /> 日本語＋中文</label> <label><input id="bootjp-en" type="radio" name="bootjp-reading" /> English＋中文</label></fieldset>
+<fieldset class="bootjp-editions"><legend>对照语言</legend><label><input id="bootjp-en" type="radio" name="bootjp-reading" checked /> English＋中文</label> <label><input id="bootjp-ja" type="radio" name="bootjp-reading" /> 日本語＋中文</label></fieldset>
 
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p>この記事は<a href="https://qiita.com/advent-calendar/2026/hacomono">hacomono Advent Calendar 2026</a>の9日目の記事です。</p></section><div class="parallel-en" lang="en"><p>This article is the 9th day article of <a href="https://qiita.com/advent-calendar/2026/hacomono"> hacomono Advent Calendar 2026 </a>.</p></div><div lang="zh-CN"><p>本文是 <a href="https://qiita.com/advent-calendar/2026/hacomono"> hacomono 降临节日历 2026 </a> 的第 9 天文章。</p></div></div>
 
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p>hacomonoの基盤本部の <a href="https://x.com/bootjp">@bootjp</a> です。<br/>
-今年は次の2つのイベントで、クラウドネイティブなデータベースがどのように制約を克服してきたのかをお話ししました。</p></section><div class="parallel-en" lang="en"><p>This is <a href="https://x.com/bootjp"> @bootjp </a> from hacomono&#x27;s infrastructure headquarters. <br/> At the following two events this year, we talked about how cloud-native databases have overcome limitations.</p></div><div lang="zh-CN"><p>这是来自 hacomono 基础设施总部的 <a href="https://x.com/bootjp"> @bootjp </a>。 <br/> 在今年的以下两个活动中，我们讨论了云原生数据库如何克服限制。</p></div></div>
+今年は次の2つのイベントで、クラウドネイティブなデータベースがどのように制約を克服してきたのかをお話ししました。</p></section><div class="parallel-en" lang="en"><p>This is <a href="https://x.com/bootjp"> @bootjp </a> from hacomono&#x27;s infrastructure headquarters. <br/> At the following two events this year, we talked about how cloud-native databases have overcome limitations.</p></div><div lang="zh-CN"><p>我在 hacomono 基础设施部门工作，我是 <a href="https://x.com/bootjp"> @bootjp </a>。 <br/> 在今年的以下两个活动中，我们讨论了云原生数据库如何克服限制。</p></div></div>
 
 <ul>
 
@@ -34,7 +34,7 @@ bilingual: true
 
 <div class="bilingual-unit"><section class="jp-original" lang="ja"><p><a href="https://kaigi.cloudnativedays.jp/sessions/2859/">クラウドネイティブ会議</a>
 
-</p></section><div class="parallel-en" lang="en"><p><a href="https://kaigi.cloudnativedays.jp/sessions/2859/">cloud native conferencing</a>
+</p></section><div class="parallel-en" lang="en"><p><a href="https://kaigi.cloudnativedays.jp/sessions/2859/">Cloud Native Kaigi</a>
 
 </p></div><div lang="zh-CN"><p><a href="https://kaigi.cloudnativedays.jp/sessions/2859/">云原生会议</a>
 
@@ -44,7 +44,7 @@ bilingual: true
 
 <li>
 
-<div class="bilingual-unit"><section class="jp-original" lang="ja"><p>資料: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints">クラウドネイティブDBはいかにして制約を克服したか？</a></p></section><div class="parallel-en" lang="en"><p>Source: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints"> How did cloud-native DB overcome its limitations? </a></p></div><div lang="zh-CN"><p>来源：<a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints"> 云原生DB是如何克服其局限性的？ </a></p></div></div>
+<div class="bilingual-unit"><section class="jp-original" lang="ja"><p>資料: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints">クラウドネイティブDBはいかにして制約を克服したか？</a></p></section><div class="parallel-en" lang="en"><p>Source: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints"> How did cloud-native DB overcome its limitations? </a></p></div><div lang="zh-CN"><p>来源：<a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints"> 云原生数据库如何克服系统约束？ </a></p></div></div>
 
 </li>
 
@@ -62,7 +62,7 @@ bilingual: true
 
 <li>
 
-<div class="bilingual-unit"><section class="jp-original" lang="ja"><p>資料: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026">クラウドネイティブDBはいかにして制約を克服したか？_ver_tbts2026</a></p></section><div class="parallel-en" lang="en"><p>Source: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026"> How did cloud-native DB overcome its limitations? _ver_tbts2026 </a></p></div><div lang="zh-CN"><p>来源：<a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026"> 云原生DB是如何克服其局限性的？ _ver_tbts2026 </a></p></div></div>
+<div class="bilingual-unit"><section class="jp-original" lang="ja"><p>資料: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026">クラウドネイティブDBはいかにして制約を克服したか？_ver_tbts2026</a></p></section><div class="parallel-en" lang="en"><p>Source: <a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026"> How did cloud-native DB overcome its limitations? _ver_tbts2026 </a></p></div><div lang="zh-CN"><p>来源：<a href="https://speakerdeck.com/hacomono/how-cloud-native-databases-overcame-their-constraints-ver-tbts2026"> 云原生数据库如何克服系统约束？ _ver_tbts2026 </a></p></div></div>
 
 </li>
 

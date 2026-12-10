@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "Speaker Deck"]
 description: "The hacomono event bus, from schema compatibility and signatures to phased adoption."
-sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
+sourceDigest: "9ff3354e7f6a0a6e40947921eba2b0dc76f6a3aa8d3447849f0f3bfee1750b14"
 ---
 
 <aside class="source-note">
@@ -29,13 +29,13 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=2"><img src="/reposts/0291/slide-02.webp" alt="Slide 2" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 3
 
 <figure><a href="/reposts/0291/original.pdf#page=3"><img src="/reposts/0291/slide-03.webp" alt="Slide 3" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 4
 
@@ -63,7 +63,7 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=7"><img src="/reposts/0291/slide-07.webp" alt="Slide 7" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 8
 
@@ -75,7 +75,7 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=9"><img src="/reposts/0291/slide-09.webp" alt="Slide 9" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 10
 
@@ -105,7 +105,7 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=14"><img src="/reposts/0291/slide-14.webp" alt="Slide 14" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 15
 
@@ -161,7 +161,7 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=22"><img src="/reposts/0291/slide-22.webp" alt="Slide 22" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 23
 
@@ -203,7 +203,7 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=29"><img src="/reposts/0291/slide-29.webp" alt="Slide 29" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 30
 
@@ -217,7 +217,7 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=31"><img src="/reposts/0291/slide-31.webp" alt="Slide 31" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>&quot;Schema-driven event bus&quot;</p><p>Mechanism to avoid incompatible schema changes</p><p>● Schema management using Protocol Buffer</p><p>○ Serialization format is JSON</p><p>● Destruction detection by CI using Buf CLI</p><p>https://buf.build/product/cli</p>
+<p>&quot;Schema-driven event bus&quot;</p><p>Mechanism to avoid incompatible schema changes</p><p>● Schema management using Protocol Buffer</p><p>○ Serialization format is JSON</p><p>● Detecting breaking schema changes in CI with the Buf CLI</p><p>https://buf.build/product/cli</p>
 
 ## Slide 32
 
@@ -257,7 +257,7 @@ sourceDigest: "4b3f9887b480bbc48c28b0770da0992d4249e0cd89510f104c20fdecaac3b939"
 
 <figure><a href="/reposts/0291/original.pdf#page=37"><img src="/reposts/0291/slide-37.webp" alt="Slide 37" width="1440" height="810" loading="lazy" /></a></figure>
 
-<p>Talk outline</p><p>● About this announcement</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
+<p>Talk outline</p><p>● About this talk</p><p>● Self-introduction</p><p>● About hacomono Co., Ltd.</p><p>● Why do we need an event bus?</p><p>● What is the event bus that developers can use with confidence?</p><p>● “Schema-driven event bus”</p><p>● About the event bus phase-in process</p><p>● Summary</p>
 
 ## Slide 38
 

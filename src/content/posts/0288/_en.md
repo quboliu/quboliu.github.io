@@ -10,7 +10,7 @@ draft: false
 featured: false
 tags: ["repost", "bootjp", "distributed systems", "databases"]
 description: "A comparison of TrueTime, timestamp oracles and hybrid logical clocks."
-sourceDigest: "bdcbd1e1d90b0b27120d9d72c311e25801e29f40ed229c2404c97fefa23c3fad"
+sourceDigest: "77f0ba0e3eeccffc635d916939df1615766e4405547a2112c3afea17e09cfed7"
 ---
 
 <aside class="source-note">
@@ -46,7 +46,7 @@ sourceDigest: "bdcbd1e1d90b0b27120d9d72c311e25801e29f40ed229c2404c97fefa23c3fad"
 
 <details><summary>Diagram labels</summary><ul><li>Event sending</li><li>IoT device 1</li><li>IoT device 2</li><li>IoT device 3</li><li>Server giving time</li><li>Simple single server configuration</li></ul></details>
 
-<p>However, having a single <code>時刻を付与するサーバー</code> raises concerns about availability and load distribution. Let&#x27;s create redundancy using the <br/> load balancer (LB).</p>
+<p>However, having a single <code>timestamp server</code> raises concerns about availability and load distribution. Let&#x27;s create redundancy using the <br/> load balancer (LB).</p>
 
 <figure><a href="/reposts/0288/diagram-02.svg"><img loading="lazy" src="/reposts/0288/diagram-02.svg" alt="Diagram 2" /></a><figcaption><a href="/reposts/0288/diagram-02.mmd">Mermaid</a></figcaption></figure>
 
@@ -58,7 +58,7 @@ sourceDigest: "bdcbd1e1d90b0b27120d9d72c311e25801e29f40ed229c2404c97fefa23c3fad"
 
 <li>
 
-<p><code>時刻を付与するサーバー[A-C]</code> Does it refer to the same time without any time difference? </p>
+<p><code>timestamp server[A-C]</code> Does it refer to the same time without any time difference? </p>
 
 <ul>
 
