@@ -1,0 +1,22 @@
+---
+title: TiDB（Percolator）の2PCと回復
+---
+%%{init: {'theme': 'dark', 'sequence': {'width': 120, 'actorMargin': 30}}}%%
+sequenceDiagram
+    autonumber
+    participant T as TiDBサーバー<br/>(Coordinator役)
+    participant P as primary key<br/>(TiKV)
+    participant S as secondary key<br/>(TiKV)
+    participant O as 別のトランザクション
+    %% 🟥 = 危険なポイント, 🟢 = 救済ポイント
+    T->>P: prewrite (primaryのロック)
+    T->>S: prewrite<br/>(primaryを指すロック)
+    Note over T,S: (1)と(2)は並行に送られる
+    T->>P: commit<br/>(ロックをwriteレコードに置き換える) 🟢
+    Note over P: ここでコミットが確定<br/>(commit point)
+    Note over T: secondaryをcommitする<br/>前にクラッシュ 🟥
+    O->>S: 読み取り
+    S-->>O: ロックあり (primaryを指す)
+    O->>P: primary keyの状態を確認
+    P-->>O: コミット済み
+    O->>S: secondaryのロックを<br/>commitして前に進める 🟢

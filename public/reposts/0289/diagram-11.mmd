@@ -1,0 +1,21 @@
+---
+title: CockroachDBのParallel Commitsと回復
+---
+%%{init: {'theme': 'dark', 'sequence': {'width': 120, 'actorMargin': 30}}}%%
+sequenceDiagram
+    autonumber
+    participant G as Coordinator
+    participant R as トランザクションレコード
+    participant K as 各キーのintent
+    participant O as 別のリクエスト
+    %% 🟥 = 危険なポイント, 🟢 = 救済ポイント
+    G->>K: intentを書く
+    G->>R: STAGINGを書く<br/>(未確認の書き込みの一覧つき)
+    Note over R,K: (1)と(2)は並行。<br/>STAGINGレコードとすべてのintentが<br/>揃った時点で暗黙的にコミット済み
+    Note over G: 停止して<br/>ハートビートが途絶える 🟥
+    O->>K: 読み取り
+    K-->>O: intentあり (レコードを指す)
+    O->>R: レコードの状態を確認
+    R-->>O: STAGING<br/>(ハートビートが途絶えている)
+    O->>K: 一覧のキーのintentを確認し、<br/>未着のものを1つ見つけた時点で<br/>その書き込みを妨げる 🟢
+    O->>R: すべて揃っていればCOMMITTED、<br/>揃っていなければABORTEDを書く 🟢

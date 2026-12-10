@@ -1,0 +1,20 @@
+---
+title: elastickvでabortのあとにcommitが遅れて届いたケース
+---
+%%{init: {'theme': 'dark', 'sequence': {'width': 120, 'actorMargin': 30}}}%%
+sequenceDiagram
+    autonumber
+    participant C as Coordinator
+    participant X as 回復側<br/>(lock resolverなど)
+    participant N as elastickv<br/>(Worker)
+    %% 🟥 = 危険なポイント, 🟢 = 救済ポイント
+    Note over C: commitを送る前に遅延
+    X->>N: abort (対象: primary)
+    Note over N: ロールバック記録を書く
+    C->>N: commit (遅れて到着)
+    alt 修正前
+        Note over N: commit側はロールバック済みかを確認しない 🟥
+        N-->>C: 成功 (ロールバック記録とcommit記録が共存しうる)
+    else 修正後
+        N-->>C: 拒否 (ロールバック記録がある) 🟢
+    end

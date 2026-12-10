@@ -1,0 +1,20 @@
+---
+title: Workerが単独で結果を決めるケース
+---
+%%{init: {'theme': 'dark', 'sequence': {'width': 120, 'actorMargin': 30}}}%%
+sequenceDiagram
+    autonumber
+    participant C as Coordinator<br/>(TM)
+    participant A as Worker A
+    participant B as Worker B
+    %% 🟥 = 食い違いのポイント
+    C->>A: prepare
+    C->>B: prepare
+    A-->>C: ok
+    B-->>C: ok
+    Note over C: commitを決定して<br/>ログに記録
+    C->>A: commit
+    Note over A: committed
+    Note over C,B: ネットワーク障害でWorker Bにcommitが届かない
+    Note over B: タイムアウト。<br/>決定を待たずにrollback<br/>(heuristic decision) 🟥
+    Note over A,B: 結果 → Worker Aはcommitted、<br/>Worker Bはrolled back (abort)

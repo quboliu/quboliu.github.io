@@ -1,0 +1,23 @@
+%%{init: {'theme': 'dark', 'sequence': {'width': 120, 'actorMargin': 30}}}%%
+sequenceDiagram
+    autonumber
+    participant C1 as Coordinator<br/>(元)
+    participant C2 as 回復側
+    participant S as 決定の置き場所<br/>(線形化可能)
+    participant A as Worker A
+    participant B as Worker B
+    %% 🟥 = 危険なポイント, 🟢 = 救済ポイント
+    C1->>A: prepare
+    C1->>B: prepare
+    A-->>C1: ok
+    B-->>C1: ok
+    Note over C1: 一時停止 🟥
+    C2->>S: 決定がなければ<br/>ABORTEDを書く
+    S-->>C2: 成功 🟢
+    C2->>A: abort
+    C2->>B: abort
+    Note over C1: 復帰
+    C1->>S: 決定がなければ<br/>COMMITTEDを書く
+    S-->>C1: 失敗<br/>(すでにABORTEDがある) 🟢
+    Note over C1: 書かれている決定<br/>（ABORTED）を読み直す
+    Note over A,B: 結果 → Worker A、Worker Bともにaborted
