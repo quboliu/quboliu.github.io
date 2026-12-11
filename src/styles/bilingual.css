@@ -45,7 +45,7 @@
 }
 
 .bilingual-prose [lang|="zh"] {
-  font-family: var(--font-bilingual-zh);
+  font-family: var(--font-prose-zh);
   font-style: normal;
 }
 

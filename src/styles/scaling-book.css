@@ -77,7 +77,7 @@
 
 .scaling-book [lang|="zh"]:not(.book-article),
 .scaling-book .book-article .translator-note {
-  font-family: var(--font-bilingual-zh);
+  font-family: var(--font-prose-zh);
   font-synthesis-style: none;
 }
 

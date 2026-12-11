@@ -148,6 +148,11 @@
   }
 }
 
+/* Apply the translation face to the body of single-language Chinese posts. */
+:where(article#article.app-prose:not(.bilingual-prose)):lang(zh) {
+  font-family: var(--font-prose-zh);
+}
+
 /* All article prose shares the same aligned margins, in either language. */
 .app-prose :is(p, li) {
   text-align: justify;
