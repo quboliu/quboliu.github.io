@@ -2,6 +2,7 @@
 @import "./theme.css";
 @import "./typography.css";
 @import "./bilingual.css";
+@import "./code-blocks.css";
 @import "rehype-callouts/theme/obsidian";
 @import "katex/dist/katex.min.css";
 

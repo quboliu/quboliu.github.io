@@ -343,6 +343,12 @@
   padding: 0.4em 0.65em;
   vertical-align: top;
 }
+.scaling-book .book-article thead th {
+  background: color-mix(in srgb, var(--book-accent) 8%, var(--book-bg));
+}
+.scaling-book .book-article tbody tr:nth-child(even) > :is(th, td) {
+  background: color-mix(in srgb, var(--book-text) 3.5%, var(--book-bg));
+}
 .scaling-book .book-article hr {
   margin-block: 1.5em;
   border-color: var(--book-divider);
@@ -379,8 +385,9 @@
   border-radius: 6px;
 }
 .scaling-book .book-article pre {
-  padding: 6px 12px;
-  margin-block: 0 20px;
+  display: block;
+  padding: 0.35rem 0.75rem 0.55rem;
+  margin: 0;
   overflow-x: auto;
 }
 .scaling-book .book-article :not(pre) > code {
@@ -388,7 +395,7 @@
 }
 .scaling-book .book-article pre code {
   color: inherit;
-  font-size: 14px;
+  font-size: inherit;
 }
 .scaling-book .book-article .katex-display {
   overflow-x: auto;
@@ -541,6 +548,9 @@
   margin-top: 0.75em;
 }
 .scaling-book .book-appendix pre {
+  padding: 0.35rem 0.75rem 0.55rem;
+  border-radius: 6px;
+  background: var(--book-code);
   color: var(--book-text);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -562,25 +572,6 @@
   color: var(--shiki-dark, var(--book-text));
 }
 
-.scaling-book .book-code {
-  position: relative;
-}
-.scaling-book .book-code button {
-  position: absolute;
-  top: 0.35rem;
-  right: 0.35rem;
-  padding: 0.1rem 0.4rem;
-  border: 1px solid var(--book-divider);
-  border-radius: 3px;
-  background: var(--book-bg);
-  font-size: 0.75rem;
-  cursor: pointer;
-  opacity: 0;
-}
-.scaling-book .book-code:hover button,
-.scaling-book .book-code:focus-within button {
-  opacity: 1;
-}
 .scaling-book .book-footnote-popup {
   inset: auto;
   margin: 0;
@@ -601,11 +592,6 @@
 }
 .scaling-book .book-footnote-popup > :last-child {
   margin-bottom: 0;
-}
-@media (hover: none) {
-  .scaling-book .book-code button {
-    opacity: 1;
-  }
 }
 
 .scaling-book .book-note-settings {

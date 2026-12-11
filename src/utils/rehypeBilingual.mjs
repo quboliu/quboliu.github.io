@@ -220,8 +220,17 @@ export default function rehypeBilingual() {
           }
         }
       }
-      for (const child of node.children ?? [])
+      for (const [index, child] of (node.children ?? []).entries()) {
         visit(child, node.properties?.lang ?? language);
+        if (child.type === "element" && child.tagName === "table") {
+          node.children[index] = {
+            type: "element",
+            tagName: "div",
+            properties: { className: ["table-scroll"] },
+            children: [child],
+          };
+        }
+      }
     }
     function textOf(node) {
       if (node.tagName === "br") return " / ";

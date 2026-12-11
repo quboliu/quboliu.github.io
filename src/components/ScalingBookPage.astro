@@ -284,10 +284,10 @@ function tocLink(name: string) {
             For attribution in academic contexts, please cite this work as:
           </p>
           {!english && <p lang="zh-CN">学术写作中请按以下格式引用本书。</p>}
-          <pre><code>{citation}</code></pre>
+          <pre data-language="text"><code>{citation}</code></pre>
           <p lang="en">or as a BibTeX entry:</p>
           {!english && <p lang="zh-CN">也可使用以下 BibTeX 条目。</p>}
-          <pre><code>{bibtex}</code></pre>
+          <pre data-language="bibtex"><code>{bibtex}</code></pre>
           <a lang={locale} href={officialPage.href}
             >{english ? "Original chapter and discussion" : "原版章节与讨论"}</a
           >
@@ -311,31 +311,6 @@ function tocLink(name: string) {
   document.addEventListener("astro:page-load", () => {
     const book = document.querySelector(".scaling-book");
     if (!book) return;
-    const chinese = document.documentElement.lang !== "en";
-
-    for (const code of book.querySelectorAll<HTMLElement>(
-      ".book-article pre > code"
-    )) {
-      const pre = code.parentElement!;
-      if (pre.parentElement?.classList.contains("book-code")) continue;
-      const wrapper = document.createElement("div");
-      wrapper.className = "book-code";
-      pre.before(wrapper);
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = chinese ? "复制" : "Copy";
-      button.addEventListener("click", async () => {
-        await navigator.clipboard.writeText(code.textContent ?? "");
-        button.textContent = chinese ? "已复制" : "Copied";
-        setTimeout(
-          () => (button.textContent = chinese ? "复制" : "Copy"),
-          1500
-        );
-      });
-      wrapper.append(pre, button);
-    }
-
     function copyNote(note: HTMLElement) {
       const clone = note.cloneNode(true) as HTMLElement;
       clone

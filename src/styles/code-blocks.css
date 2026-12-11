@@ -1,0 +1,90 @@
+/* Serve Chinese and Nerd Font glyphs only when a code sample needs them. */
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("../assets/fonts/maple-mono/latin.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-2FFF;
+}
+
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("../assets/fonts/maple-mono/common.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+3000-DFFF, U+F900-FFFF;
+}
+
+@font-face {
+  font-family: "Maple Mono NF CN";
+  src: url("../assets/fonts/maple-mono/symbols.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+E000-F8FF, U+10000-10FFFF;
+}
+
+@font-face {
+  font-family: "Maple Mono NF CN Extended";
+  src: url("../assets/fonts/maple-mono/extended.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+4E00-9FFF;
+}
+
+:root {
+  --code-font: "Maple Mono NF CN", "Maple Mono NF CN Extended", ui-monospace, monospace;
+}
+
+:is(main, .book-footnote-popup) pre,
+:is(main, .book-footnote-popup) pre code {
+  font-family: var(--code-font);
+  font-size: 0.84375rem;
+  line-height: 1.4;
+  tab-size: 4;
+}
+
+/* Keep the language above the first line and pinned while the code scrolls. */
+:is(main, .book-footnote-popup) pre::before {
+  content: attr(data-language);
+  display: block;
+  position: sticky;
+  inset-inline-start: 0;
+  padding-inline-end: var(--code-tools-width, 0rem);
+  margin-block-end: 0.15rem;
+  color: var(--heading);
+  font: 500 0.65rem/1.15rem var(--code-font);
+  letter-spacing: 0.055em;
+  text-align: end;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+:is(main, .book-footnote-popup) pre:is(:not([data-language]), [data-language=""], [data-language="plaintext"], [data-language="txt"])::before {
+  content: "Text";
+}
+
+:is(main, .book-footnote-popup) pre[data-language="py"]::before { content: "Python"; }
+:is(main, .book-footnote-popup) pre[data-language="cpp"]::before { content: "C++"; }
+
+.code-block {
+  --code-tools-width: 3.5rem;
+  position: relative;
+  min-width: 0;
+  margin-block: 1rem;
+}
+
+.app-prose .code-block pre { margin: 0; }
+
+.code-block .copy-code {
+  position: absolute;
+  inset-block-start: 0.3rem;
+  inset-inline-end: 0.55rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--code-border);
+  border-radius: 0.25rem;
+  background: var(--code-background);
+  color: var(--heading);
+  font: 500 0.7rem/1.1rem var(--code-font);
+  cursor: pointer;
+}
+
+.code-block .copy-code:is(:hover, :focus-visible) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
