@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "All the Transformer Math You Need to Know"
 description: "Here we'll do a quick review of the Transformer architecture, specifically how to calculate FLOPs, bytes, and other quantities of interest."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "21ce19cfb41d51f14efd8a37bd46701bb6dd519b2dc1ada82f7fa676a59a0fa0"
+sourceDigest: "11f0c392b4951ab279912407a7a6dbf3877dfe34d5f3a36f104af7f98f60f2f8"
 ---
 
 <aside class="source-note">

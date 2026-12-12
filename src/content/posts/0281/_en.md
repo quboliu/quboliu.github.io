@@ -3,14 +3,14 @@ author: "Changkun Ou"
 pubDatetime: 2026-12-07T15:34:03Z
 timezone: "UTC"
 title: "Go Under the Hood: The Basic Idea of Garbage Collection and Write Barrier Techniques"
-contentType: "repost"
+contentType: "book"
 area: "go"
 lang: "en"
 draft: false
 featured: false
 tags: ["repost", "Go", "garbage-collection", "write-barriers"]
 description: "Sections 13.1 and 13.2 of Go Under the Hood, on reachability, tricolor invariants and the hybrid write barrier."
-sourceDigest: "9870321fc0174a205386a20fcff2b00a6909ea48d8602e248721f54a1e61348f"
+sourceDigest: "a9a6a16f300d332bef5db81b986e777f051bf83aad95af018a3b1c04acf8eb1e"
 ---
 
 <aside class="source-note">

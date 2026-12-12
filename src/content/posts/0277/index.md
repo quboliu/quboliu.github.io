@@ -2,8 +2,8 @@
 author: "Jacob Austin†, Swapnil Patil†, Adam Paszke†, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "zh-CN"

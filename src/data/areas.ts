@@ -85,6 +85,25 @@ export const AREAS = [
     description: "个人表达、跨领域概念辨析，以及思维模型的文摘与转载。",
     order: 11,
   },
+  {
+    slug: "concurrent-programming",
+    name: "并发编程",
+    description:
+      "进程协作、同步与互斥、消息传递、并发程序的正确性及操作系统的组织方式。",
+    order: 12,
+  },
+  {
+    slug: "ml-systems",
+    name: "机器学习系统",
+    description: "模型训练与推理、硬件加速、并行策略和缓存。",
+    order: 13,
+  },
+  {
+    slug: "networking",
+    name: "网络与高性能 I/O",
+    description: "网络协议栈、数据包处理、连接管理与高并发服务。",
+    order: 14,
+  },
 ] as const satisfies readonly AreaDefinition[];
 
 export type AreaSlug = (typeof AREAS)[number]["slug"];
@@ -156,6 +175,21 @@ const englishLabels: Record<
     name: "Notes and Thoughts",
     description:
       "Personal essays, ideas across fields, and readings on mental models.",
+  },
+  "concurrent-programming": {
+    name: "Concurrent Programming",
+    description:
+      "Process coordination, synchronization, mutual exclusion, message passing, correctness, and operating system structures.",
+  },
+  "ml-systems": {
+    name: "Machine Learning Systems",
+    description:
+      "Training, inference, hardware acceleration, parallelism, and caching.",
+  },
+  networking: {
+    name: "Networking and High-Performance I/O",
+    description:
+      "Network stacks, packet processing, connection management, and concurrent servers.",
   },
 };
 

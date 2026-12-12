@@ -1,5 +1,5 @@
 ---
-sourceDigest: "e09c5393de1e8145d1e560b7c0caa3b97fde5bc03dea09d08be9d65e4a00dc84"
+sourceDigest: "0fc2cf50dd5160b2b06bf9a1dda3045cb21d94903dbdef13fd856bdfcf15aab1"
 title: "Consistency Models Reference"
 description: "Reference covering the sixteen consistency model pages linked from Jepsen's map, including definitions, availability bounds, and formalisms."
 ---

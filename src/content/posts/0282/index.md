@@ -3,7 +3,7 @@ author: "The Go Authors"
 pubDatetime: 2026-12-07T15:34:03Z
 timezone: "UTC"
 title: "A Guide to the Go Garbage Collector｜Go 垃圾收集器指南"
-contentType: "repost"
+contentType: "docs-translation"
 area: "go"
 lang: "zh-CN"
 draft: false

@@ -3,7 +3,7 @@ lang: "zh-CN"
 pubDatetime: 2026-09-06T12:52:40+08:00
 timezone: "Asia/Shanghai"
 title: "AI Agents Are Just Distributed Systems Now｜如今，AI Agent 就是分布式系统（完整逐字稿，中英对照）"
-contentType: "docs-translation"
+contentType: "talk"
 area: "ai-and-agents"
 featured: false
 draft: false

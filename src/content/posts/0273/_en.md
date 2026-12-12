@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "Serving LLaMA 3-70B on TPUs"
 description: "Let's take a close look at how we'd serve LLaMA 3-70B models on TPU v5e. How expensive are different models to serve at roofline? How large are their KV caches? What batch sizes should we use? How are the parameters and activations sharded during inference? Let's work through some back-of-the-envelope estimates for latency and throughput in production."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "559558a76de59b9ece21ba59cb2945eef030b869f56e6c8692b5788633b9c834"
+sourceDigest: "8e0f55c5a6ed823a9dfe18ca389e47441e22972552cdd96d09eb6069b084a0f8"
 ---
 
 <aside class="source-note">

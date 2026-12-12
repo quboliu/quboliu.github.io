@@ -4,7 +4,7 @@ pubDatetime: 2026-12-09T04:24:03+00:00
 timezone: "UTC"
 title: "Solving the 1 Billion Concurrent Connections (C1B) Problem On My Laptop｜在我的笔记本上解决 10 亿并发连接（C1B）问题"
 contentType: "repost"
-area: "operating-systems"
+area: "networking"
 lang: "zh-CN"
 draft: false
 featured: false

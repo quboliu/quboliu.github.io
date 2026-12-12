@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "How to Think About TPUs"
 description: "This section is all about how TPUs work, how they're networked together to enable multi-chip training and inference, and how this affects the performance of our favorite algorithms. There's even some good stuff for GPU users too!"
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "391e119639c08d05430ee0ceabc668d5827693be77aa2024217cb2a219c5f4a6"
+sourceDigest: "ae0911888a2d8dc01db5b8daa30f8ac1c1ed8dd6df3b3f40b525df5873242c1c"
 ---
 
 <aside class="source-note">

@@ -67,9 +67,10 @@ export default {
 
     repostsTitle: "Reposts",
     repostsDesc: "Reprints and Bilingual Translations",
-    repostAreasDesc: "Browse reposts by subject area.",
+    repostAreasDesc:
+      "Browse reposts by primary subject. Each work appears in one area.",
     repostTagsDesc: "Browse reposts by tag.",
-    repostTypesDesc: "Browse reposts by content type.",
+    repostTypesDesc: "Browse reposts by the format of the original work.",
 
     areasTitle: "Areas",
     areasDesc: "Browse posts by their primary subject area.",

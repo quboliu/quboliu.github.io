@@ -1,5 +1,5 @@
 ---
-sourceDigest: "272ae9ccf5a66912d7cc3376582c49116387a6b503cae1bced8a7123aa7e94db"
+sourceDigest: "f193b13e5bfe9c8eb696fb9a347ee5a2bfaa8c7644c64c3caefd695edcac0a4b"
 title: "AI Agents Are Just Distributed Systems Now"
 description: "Full transcript of Salman Munaf's AI Engineer World's Fair 2026 talk on agent loops, remote tool calls, idempotency, state, and observability."
 ---

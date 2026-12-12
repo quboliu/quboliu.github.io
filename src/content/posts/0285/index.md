@@ -4,7 +4,7 @@ pubDatetime: 2026-12-09T04:24:03+00:00
 timezone: "UTC"
 title: "15 million web servers on one VM - smoltcp, DPDK, AF_XDP｜在一台虚拟机上运行 1,500 万台 Web 服务器"
 contentType: "repost"
-area: "operating-systems"
+area: "networking"
 lang: "zh-CN"
 draft: false
 featured: false

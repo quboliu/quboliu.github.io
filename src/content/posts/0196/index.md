@@ -4,7 +4,7 @@ author: "Joshua Levy"
 pubDatetime: 2026-09-19T18:00:42+08:00
 timezone: "Asia/Shanghai"
 title: "The Art of Command Line｜命令行的艺术"
-contentType: "repost"
+contentType: "docs-translation"
 area: "tools-and-workflow"
 featured: false
 draft: false

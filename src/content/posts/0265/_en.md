@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "How to Scale Your Model"
 description: "Training LLMs often feels like alchemy, but understanding and optimizing the performance of your models doesn't have to. This book aims to demystify the science of scaling language models: how TPUs (and GPUs) work and how they communicate with each other, how LLMs run on real hardware, and how to parallelize your models during training and inference so they run efficiently at massive scale. If you've ever wondered \"how expensive should this LLM be to train\" or \"how much memory do I need to serve this model myself\" or \"what's an AllGather\", we hope this will be useful to you."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "929dcf50a9ef5bacefaaf05d9815e802f42029c29e560b0e05eef231c28ca27c"
+sourceDigest: "a6b79d431af3d7fc61007bf4087f47d1953d9f4fb1b74cf89af2ec2b5034c573"
 ---
 
 <aside class="source-note">

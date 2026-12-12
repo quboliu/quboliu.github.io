@@ -3,7 +3,7 @@ author: "欧长坤"
 pubDatetime: 2026-12-07T15:34:03Z
 timezone: "UTC"
 title: "Go 语言原本：垃圾回收的基本想法与写屏障技术"
-contentType: "repost"
+contentType: "book"
 area: "go"
 lang: "zh-CN"
 draft: false

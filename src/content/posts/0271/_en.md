@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "Training LLaMA 3 on TPUs"
 description: "Let's take a close look at how we'd train LLaMA 3 models on TPU v5p using what we've learned in the previous section. How big are they? How expensive is training in different configurations? How are they sharded? Let's work through some back-of-the-envelope estimates for how the previous sections map onto real models."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "cd1a2391c95e7f9d1a3ab530941e633f9dde51863b535c77a25ec7c00a6c683b"
+sourceDigest: "ed249d8270748054ac5853e71aeedfa949a4b838b75ff02a7cd1c94942d5fd64"
 ---
 
 <aside class="source-note">

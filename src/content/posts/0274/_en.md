@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "How to Profile TPU Programs"
 description: "So far this series has been entirely theoretical: back-of-the-envelope calculations based on hardware rooflines. That understanding gets you far but a lot of optimization comes down to practical details: how the XLA compiler works and how to use profiling tools like the JAX/TensorBoard Profiler to figure out what to do when it fails. We discuss this here."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "520b391837250c4acf8dd9cbc039075b595cac7d2dde9f1094b9acc8af043523"
+sourceDigest: "c2c503587b9e390e594fcfbe26a94b682d3333a6beebdcc2de92472560a45dd2"
 ---
 
 <aside class="source-note">

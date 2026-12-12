@@ -19,7 +19,11 @@ const posts = getSortedPosts(
   await getCollection("posts", ({ data }) => !data.draft)
 ).filter(post => getRepostKind(post) !== null);
 
-const areas = getAreas(Astro.currentLocale === "en")
+const english = Astro.currentLocale === "en";
+const description = english
+  ? t.pages.repostAreasDesc
+  : "按主要主题浏览转载，每篇只归入一个领域。";
+const areas = getAreas(english)
   .map(area => ({
     ...area,
     posts: posts.filter(post => post.data.area === area.slug),
@@ -42,12 +46,12 @@ const hasSoftwareEngineering = areas.some(
 
 <Layout
   title={`${t.pages.areasTitle} | ${t.pages.repostsTitle} | ${config.site.title}`}
-  description={t.pages.repostAreasDesc}
+  description={description}
 >
   <Header />
   <Breadcrumb />
 
-  <Main pageTitle={t.pages.repostsTitle} pageDesc={t.pages.repostAreasDesc}>
+  <Main pageTitle={t.pages.repostsTitle} pageDesc={description}>
     <RepostsViewNavigation active="areas" />
 
     <div class="xl:archive-filter-columns grid gap-8">

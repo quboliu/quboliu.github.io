@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "Sharded Matrices and How to Multiply Them"
 description: "When we train large ML models, we have to split (or \"shard\") their parameters or inputs across many accelerators. Since LLMs are mostly made up of matrix multiplications, understanding this boils down to understanding how to multiply matrices when they're split across devices. We develop a simple theory of sharded matrix multiplication based on the cost of TPU communication primitives."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "cb856d39469ffb41dc44a766d79c337789374397f92c9aa1504fe9ac8eb06c73"
+sourceDigest: "85d8c83ae72e57e2fd031b45bc8460c424c84b277db29e755078f0d4977137b0"
 ---
 
 <aside class="source-note">

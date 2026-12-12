@@ -8,7 +8,11 @@ import RepostsViewNavigation from "@/components/RepostsViewNavigation.astro";
 import TypeNavigation from "@/components/TypeNavigation.astro";
 import Card from "@/components/Card.astro";
 import Footer from "@/components/Footer.astro";
-import { getRepostKind, type RepostKind } from "@/utils/getRepostKind";
+import {
+  getRepostKind,
+  REPOST_KINDS,
+  type RepostKind,
+} from "@/utils/getRepostKind";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -18,19 +22,17 @@ const posts = getSortedPosts(
   await getCollection("posts", ({ data }) => !data.draft)
 );
 
-const typeDefinitions: Array<{
-  slug: RepostKind;
-  name: string;
-}> = [
-  { slug: "essays", name: "Essays" },
-  { slug: "papers", name: "Papers" },
-  { slug: "documentation", name: "Documentation" },
-];
-
-const types = typeDefinitions.map(type => ({
-  ...type,
-  posts: posts.filter(post => getRepostKind(post) === type.slug),
-}));
+const english = Astro.currentLocale === "en";
+const description = english
+  ? t.pages.repostTypesDesc
+  : "按原作的出版或呈现形式浏览转载。";
+const types = (Object.keys(REPOST_KINDS) as RepostKind[])
+  .map(slug => ({
+    slug,
+    name: english ? REPOST_KINDS[slug].en : REPOST_KINDS[slug].name,
+    posts: posts.filter(post => getRepostKind(post) === slug),
+  }))
+  .filter(type => type.posts.length);
 
 const typeLinks = types.map(({ slug, name, posts: typePosts }) => ({
   slug,
@@ -41,12 +43,12 @@ const typeLinks = types.map(({ slug, name, posts: typePosts }) => ({
 
 <Layout
   title={`${t.views.types} | ${t.pages.repostsTitle} | ${config.site.title}`}
-  description={t.pages.repostTypesDesc}
+  description={description}
 >
   <Header />
   <Breadcrumb />
 
-  <Main pageTitle={t.pages.repostsTitle} pageDesc={t.pages.repostTypesDesc}>
+  <Main pageTitle={t.pages.repostsTitle} pageDesc={description}>
     <RepostsViewNavigation active="types" />
 
     <div class="xl:archive-filter-columns grid gap-8">

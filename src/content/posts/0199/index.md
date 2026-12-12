@@ -3,7 +3,7 @@ lang: "zh-CN"
 pubDatetime: 2026-09-24T21:30:00+08:00
 timezone: "Asia/Shanghai"
 title: "Consistency Models Reference｜一致性模型术语参考"
-contentType: "repost"
+contentType: "docs-translation"
 bilingual: true
 area: "distributed-systems"
 featured: false

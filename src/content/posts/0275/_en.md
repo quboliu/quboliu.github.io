@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Yash Katariya, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "Programming TPUs in JAX"
 description: "How to use JAX to program TPUs efficiently! Much of this section is taken from here. You can run the code examples in this section with free TPUs on Google Colab."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "3d5dfbc98241904905a43fd4516b2b72ba6a0d0cda34d357a02d4745ace170af"
+sourceDigest: "b4040407a04d35a77a3aa0598cac3db181e4e6ce7e8bd15952715ea7cbe33077"
 ---
 
 <aside class="source-note">

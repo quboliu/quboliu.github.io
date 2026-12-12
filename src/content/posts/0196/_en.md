@@ -1,6 +1,6 @@
 ---
 title: "The Art of Command Line"
-sourceDigest: "6f58c854cf08c1dc6cf0fd9207a6e6bacb5c2e03db754d3fcb943bf09409bae0"
+sourceDigest: "44c7a6bc7f1f5dce0579783d01dbd6366b93ad1c4214e97194eaafd625797e49"
 description: "A practical guide to Bash, file and data processing, system debugging, one-liners, and command-line tools for macOS and Windows."
 ---
 

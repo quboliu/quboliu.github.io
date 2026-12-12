@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "All About Transformer Inference"
 description: "Performing inference on a Transformer can be very different from training. Partly this is because inference adds a new factor to consider: latency. In this section, we will go all the way from sampling a single new token from a model to efficiently scaling a large Transformer across many slices of accelerators as part of an inference engine."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "e405560618f6a2ff80e7ed77c5d2f6352c93131ac9f29e267d854f5dd75300e4"
+sourceDigest: "3077a4c0a30dfd40ed38fbf2a76cc6bac97ea749b15db45b0e5c69934ddf2f58"
 ---
 
 <aside class="source-note">

@@ -3,14 +3,14 @@ author: "The Go Authors"
 pubDatetime: 2026-12-07T15:34:03Z
 timezone: "UTC"
 title: "A Guide to the Go Garbage Collector"
-contentType: "repost"
+contentType: "docs-translation"
 area: "go"
 lang: "en"
 draft: false
 featured: false
 tags: ["repost", "Go", "garbage-collection", "performance"]
 description: "The Go project’s guide to GC costs, GOGC, memory limits, latency, profiling and allocation behavior."
-sourceDigest: "109fb24a6f6c2aac50704118cd293d87c963a1639fd49b6660c7ae72c29171b0"
+sourceDigest: "941a84cbd54a6fe05f87ae11082d0e2317d20adf9acd4318add40d42a8760d11"
 ---
 
 <aside class="source-note">

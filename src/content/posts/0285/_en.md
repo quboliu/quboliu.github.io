@@ -4,13 +4,13 @@ pubDatetime: 2026-12-09T04:24:03+00:00
 timezone: "UTC"
 title: "15 million web servers on one VM - smoltcp, DPDK, AF_XDP"
 contentType: "repost"
-area: "operating-systems"
+area: "networking"
 lang: "en"
 draft: false
 featured: false
 tags: ["repost", "Linux", "smoltcp", "DPDK", "AF_XDP"]
 description: "A custom runtime and a userspace TCP/IP stack put millions of web servers on a single VM, with memory and throughput benchmarks."
-sourceDigest: "6387a0ec749f4d10bef066000261a4da74e32707f1e34a9366b8dcb107d69d75"
+sourceDigest: "2c25947d4b6067b7c22822c406de798f3c532d23d6ed6e78d5f53d3776fe4fbb"
 ---
 
 <aside class="source-note">

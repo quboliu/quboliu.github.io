@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "How to Parallelize a Transformer for Training"
 description: "Here we discuss four main parallelism schemes used during LLM training: data parallelism, fully-sharded data parallelism (FSDP), tensor parallelism, and pipeline parallelism. For each, we calculate at what point we become bottlenecked by communication."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "2370cfad18b4c30df73604403906cd15cf335aa0f9fc40687ca950f14d08544d"
+sourceDigest: "4b46ee41bba0527d104a23b94c4c5ae3450eb4ef058df035697e523b75346c15"
 ---
 
 <aside class="source-note">

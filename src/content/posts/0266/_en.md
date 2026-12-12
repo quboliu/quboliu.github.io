@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "All About Rooflines"
 description: "When we run algorithms on hardware, we're bounded by three things: how fast our computer can do math (OPs/second), the bandwidth available for moving data around (bytes/second), and the total memory available to store data (bytes). These \"roofline\" constraints let us upper and lower bound the time of a given computation."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "a047131826571545b20b005503ddcfcee2a183570d9fd9b1343c91268651cc59"
+sourceDigest: "ed6f867128d16f1713cf370564c75e6630c93f9b78146bc11bef3895c1d74c4e"
 ---
 
 <aside class="source-note">

@@ -4,13 +4,13 @@ pubDatetime: 2026-12-09T04:24:03+00:00
 timezone: "UTC"
 title: "Solving the 1 Billion Concurrent Connections (C1B) Problem On My Laptop"
 contentType: "repost"
-area: "operating-systems"
+area: "networking"
 lang: "en"
 draft: false
 featured: false
 tags: ["repost", "Linux", "TCP", "C1B"]
 description: "A compact TCP connection record and a weather-alert service hold a billion concurrent connections on a 16 GB laptop."
-sourceDigest: "3ff460286366223c3641915ac3559d0265fdfb63472dbfe066fce58277e8fe59"
+sourceDigest: "57f0862fa3a90e5620b8190be6d8f8247abd268f41a479102730bbb77b0f58c7"
 ---
 
 <aside class="source-note">

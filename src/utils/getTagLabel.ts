@@ -8,6 +8,19 @@ const englishTags: Record<string, string> = {
   转载: "Repost",
   智能体: "AI Agents",
   形式化验证: "Formal Verification",
+  论文: "Paper",
+  并发编程: "Concurrent Programming",
+  同步: "Synchronization",
+  消息传递: "Message Passing",
+  管程: "Monitors",
+  程序验证: "Program Verification",
+  无干扰性: "Interference Freedom",
+  安全性: "Safety",
+  信号量: "Semaphores",
+  互斥: "Mutual Exclusion",
+  死锁: "Deadlock",
+  条件变量: "Condition Variables",
+  操作系统: "Operating Systems",
 };
 
 export function getTagLabel(name: string, english: boolean) {

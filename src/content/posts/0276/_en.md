@@ -2,15 +2,15 @@
 author: "Jacob Austin, Sholto Douglas, Roy Frostig, Anselm Levskaya, Charlie Chen, Sharad Vikram, Federico Lebron, Peter Choy, Vinay Ramasesh, Albert Webson, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "Conclusions and Further Reading"
 description: "Thank you for reading! Here we'll include a few more references for further study."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "a174fcf6ca75807d4ce834291aa1d813ce6e24144f95e8ded66a383554e8a2de"
+sourceDigest: "4880d4a6c15fc184ad32976c4c3f2bf76640e0138b7d29bd5c60ec677fe51995"
 ---
 
 <aside class="source-note">

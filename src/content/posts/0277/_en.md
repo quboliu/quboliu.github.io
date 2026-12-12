@@ -2,15 +2,15 @@
 author: "Jacob Austin†, Swapnil Patil†, Adam Paszke†, Reiner Pope"
 pubDatetime: 2026-12-05T02:00:00+08:00
 timezone: "Asia/Shanghai"
-contentType: "repost"
-area: "ai-and-agents"
+contentType: "book"
+area: "ml-systems"
 featured: false
 draft: false
 lang: "en"
 title: "How to Think About GPUs"
 description: "We love TPUs at Google, but GPUs are great too. This chapter takes a deep dive into the world of GPUs – how each chip works, how they're networked together, and what that means for LLMs, especially compared to TPUs. While there are a multitude of GPU architectures from NVIDIA, AMD, Intel, and others, here we will focus on NVIDIA GPUs. This section builds on Chapter 2 and Chapter 5, so you are encouraged to read them first."
 tags: ["repost", "model-scaling", "TPU", "JAX"]
-sourceDigest: "056de72ccce44635ab5ac0f04f570a3d756fab6dd23259bd7dd9917df33280a4"
+sourceDigest: "065975450741b6feb4e013adff82af3afaf433e70dcfd9b81395f4222395153d"
 ---
 
 <aside class="source-note">
