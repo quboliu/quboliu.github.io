@@ -6,6 +6,8 @@ const englishTags: Record<string, string> = {
   第一性原理: "First Principles",
   英语: "English",
   转载: "Repost",
+  分布式系统: "Distributed Systems",
+  分布式算法: "Distributed Algorithms",
   智能体: "AI Agents",
   形式化验证: "Formal Verification",
   论文: "Paper",
