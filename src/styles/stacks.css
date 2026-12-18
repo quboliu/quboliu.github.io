@@ -1,47 +1,151 @@
-/* Quiet editorial book abstract cards for Stacks. */
-.stack-card {
-  border-top: 1px solid var(--border);
-  padding-block: 2rem 2.25rem;
-}
-
-.stack-card--detail {
-  border-top: 0;
-  padding-block: 0.5rem 2rem;
-}
-
-.stack-card:first-child {
-  border-top: 0;
-  padding-top: 0.25rem;
-}
-
-.stack-oneliner {
-  border-inline-start: 2px solid
-    color-mix(in srgb, var(--accent) 55%, var(--border));
-  padding-inline-start: 0.9rem;
-  color: var(--heading);
+/* Minimalist editorial library card design for Stacks. */
+.stacks-main > p:first-of-type {
   font-style: normal;
-  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.stack-card {
+  border: 1px solid color-mix(in srgb, var(--border) 92%, transparent);
+  border-radius: 0.625rem;
+  background: var(--background);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent);
+  overflow: hidden;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.stack-card--feed:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+.stack-card__header {
+  padding: 1.35rem 1.5rem 1.25rem;
+  background: color-mix(in srgb, var(--foreground) 2.2%, var(--background));
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+.stack-card__body {
+  padding: 1.45rem 1.5rem 1.5rem;
+}
+
+.stack-card__footer {
+  padding: 1rem 1.5rem 1.15rem;
+  background: color-mix(in srgb, var(--foreground) 1.7%, var(--background));
+  border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+@media (min-width: 640px) {
+  .stack-card__header {
+    padding: 1.55rem 2rem 1.4rem;
+  }
+
+  .stack-card__body {
+    padding: 1.65rem 2rem 1.75rem;
+  }
+
+  .stack-card__footer {
+    padding: 1.1rem 2rem 1.25rem;
+  }
+}
+
+.stack-category-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
+  border-radius: 9999px;
+  padding: 0.15rem 0.65rem;
+  background: color-mix(in srgb, var(--accent) 7%, var(--background));
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.stack-category-pill:hover {
+  background: color-mix(in srgb, var(--accent) 13%, var(--background));
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  text-decoration: none;
+}
+
+.stack-official-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.18rem 0.65rem;
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.stack-official-link:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  text-decoration: none;
+}
+
+.stack-thesis {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed color-mix(in srgb, var(--border) 85%, transparent);
+  color: var(--heading);
+  font-size: 0.985rem;
+  line-height: 1.68;
+  font-style: normal;
+}
+
+.stack-thesis:lang(zh) {
+  font-family: var(--font-prose-zh);
+}
+
+/* Body prose: generous rhythm, upright Chinese, crisp magazine-style section rules. */
+.stack-prose {
+  font-size: 0.96rem;
+  line-height: 1.66;
 }
 
 .stack-prose:lang(zh) {
   font-family: var(--font-prose-zh);
   font-style: normal;
+  line-height: 1.78;
 }
 
 .stack-prose:lang(zh) :is(em, i) {
   font-style: normal;
 }
 
-/* Render card subheadings as quiet editorial section labels. */
 .stack-prose > h2 {
-  margin-top: 1.45rem;
-  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.65rem;
+  margin-bottom: 0.85rem;
   font-family: var(--font-main);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted-foreground);
+}
+
+.stack-prose > h2::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--border) 78%, transparent);
 }
 
 .stack-prose > h2:first-child {
@@ -49,32 +153,132 @@
 }
 
 .stack-prose > p {
-  margin-block: 0.75rem;
+  margin-block: 0.8rem;
 }
 
+.stack-prose > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Turn Key Pillars lists into a scannable 2-column Swiss hairline grid. */
 .stack-prose > ul {
-  margin-block: 0.55rem 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-block: 0.75rem 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .stack-prose > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
 }
 
 .stack-prose > ul > li {
-  margin-block: 0.35rem;
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--foreground) 1.5%, var(--background));
+  font-size: 0.915rem;
+  line-height: 1.68;
+}
+
+.stack-prose > ul > li::marker {
+  content: none;
+}
+
+.stack-prose > ul > li > strong:first-child {
+  color: var(--heading);
+  font-weight: 650;
 }
 
 .stack-prose > hr {
   margin-block: 1.75rem;
 }
 
+/* Aligned reading-guide metadata grid in card footer. */
 .stack-guide {
-  border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-  margin-top: 1.5rem;
-  padding-top: 0.9rem;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.62;
   color: var(--muted-foreground);
   font-style: normal;
 }
 
+.stack-guide__row {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+
+.stack-guide:lang(en) .stack-guide__row {
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+}
+
+@media (max-width: 480px) {
+  .stack-guide__row,
+  .stack-guide:lang(en) .stack-guide__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
 .stack-guide dt {
-  color: var(--heading);
+  font-family: var(--font-main);
+  font-size: 0.76rem;
   font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--heading);
+}
+
+.stack-guide dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.stack-guide:lang(zh) dd {
+  font-family: var(--font-prose-zh);
+}
+
+.stack-related-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  background: var(--background);
+  color: var(--accent);
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.stack-related-chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  text-decoration: none;
+}
+
+/* Scannable catalog rows on /stacks/categories/. */
+.stack-catalog-item {
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  border-radius: 0.5rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--background);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.stack-catalog-item:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: color-mix(in srgb, var(--foreground) 1.5%, var(--background));
 }

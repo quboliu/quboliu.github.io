@@ -65,8 +65,8 @@ const updatedDate =
     ? toPostDate(modDatetime, timezone).format("YYYY-MM-DD")
     : undefined;
 
-const biblioItems = [
-  authors.join(", "),
+const catalogNumber = sequenceLabel.replace(/^#/, "№ ");
+const publicationDetails = [
   publisher,
   edition,
   year ? String(year) : undefined,
@@ -103,158 +103,177 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
 
 <article
   id={`stack-${workId}`}
-  class:list={["stack-card", { "stack-card--detail": mode === "detail" }]}
+  class:list={[
+    "stack-card",
+    mode === "detail" ? "stack-card--detail" : "stack-card--feed",
+  ]}
 >
-  <header class="mb-5">
-    <div
-      class="text-muted-foreground mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
-    >
-      <a
-        href={mode === "feed" ? detailHref : `#stack-${workId}`}
-        class="text-muted-foreground hover:text-accent font-mono tabular-nums no-underline hover:underline"
-      >
-        {sequenceLabel}
-      </a>
-      <span aria-hidden="true">·</span>
-      {
-        category && (
-          <>
-            <a
-              href={categoryHref}
-              class="text-accent no-underline hover:underline"
-            >
+  <header class="stack-card__header">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        {
+          category && (
+            <a href={categoryHref} class="stack-category-pill">
               {category.name}
             </a>
-            <span aria-hidden="true">·</span>
-          </>
-        )
-      }
-      <time
-        datetime={addedDatetime.toISOString()}
-        class="font-mono text-xs tabular-nums"
-      >
-        {addedDate}
-      </time>
-      {
-        updatedDate && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span class="font-mono text-xs tabular-nums">
+          )
+        }
+        {
+          updatedDate && (
+            <span class="text-muted-foreground font-mono text-xs tabular-nums">
               {english ? `Updated ${updatedDate}` : `更新于 ${updatedDate}`}
             </span>
-          </>
-        )
-      }
-    </div>
+          )
+        }
+      </div>
 
-    {
-      mode === "detail" ? (
-        <h1
-          style={{ viewTransitionName: toTransitionName(workId) }}
-          class="text-heading text-2xl leading-snug font-bold sm:text-3xl"
+      <div
+        class="text-muted-foreground flex items-center gap-2 font-mono text-xs tabular-nums"
+      >
+        <a
+          href={mode === "feed" ? detailHref : `#stack-${workId}`}
+          class="text-muted-foreground hover:text-accent no-underline hover:underline"
         >
-          {title}
-        </h1>
-      ) : (
-        <h2 class="text-heading text-xl leading-snug font-bold sm:text-2xl">
-          <a
-            href={detailHref}
-            style={{ viewTransitionName: toTransitionName(workId) }}
-            class="text-heading hover:text-accent no-underline hover:underline"
-          >
-            {title}
-          </a>
-        </h2>
-      )
-    }
-
-    {
-      subtitle && (
-        <p class="text-muted-foreground mt-1 text-base leading-snug">
-          {subtitle}
-        </p>
-      )
-    }
-
-    {
-      showAlternateZh && (
-        <p class="text-muted-foreground mt-1 text-sm" lang="zh-CN">
-          {titleZh}
-        </p>
-      )
-    }
+          {catalogNumber}
+        </a>
+        <span aria-hidden="true">·</span>
+        <time datetime={addedDatetime.toISOString()}>{addedDate}</time>
+      </div>
+    </div>
 
     <div
-      class="text-muted-foreground mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm"
+      class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
     >
-      <span>{biblioItems.join(" · ")}</span>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+          {
+            mode === "detail" ? (
+              <h1
+                style={{ viewTransitionName: toTransitionName(workId) }}
+                class="text-heading text-2xl leading-snug font-bold tracking-[-0.01em] sm:text-[1.75rem]"
+              >
+                {title}
+              </h1>
+            ) : (
+              <h2 class="text-heading text-xl leading-snug font-bold tracking-[-0.01em] sm:text-[1.35rem]">
+                <a
+                  href={detailHref}
+                  style={{ viewTransitionName: toTransitionName(workId) }}
+                  class="text-heading hover:text-accent no-underline hover:underline"
+                >
+                  {title}
+                </a>
+              </h2>
+            )
+          }
+
+          {
+            showAlternateZh && (
+              <span
+                class="text-muted-foreground text-sm font-normal"
+                lang="zh-CN"
+              >
+                {titleZh}
+              </span>
+            )
+          }
+        </div>
+
+        {
+          subtitle && (
+            <p class="text-muted-foreground mt-1 text-sm leading-snug">
+              {subtitle}
+            </p>
+          )
+        }
+
+        <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+          <span class="text-foreground/90 font-medium">
+            {authors.join(", ")}
+          </span>
+          {
+            publicationDetails.length > 0 && (
+              <span> · {publicationDetails.join(" · ")}</span>
+            )
+          }
+        </p>
+      </div>
+
       {
         officialUrl && (
-          <>
-            <span aria-hidden="true">·</span>
-            <a
-              href={officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-accent no-underline hover:underline"
-            >
-              {english ? "Official page ↗" : "官方主页 ↗"}
-            </a>
-          </>
+          <a
+            href={officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="stack-official-link shrink-0 self-start"
+          >
+            <span>{english ? "Official" : "官方主页"}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         )
       }
     </div>
+
+    <p class="stack-thesis" lang={proseLang}>
+      {oneLiner}
+    </p>
   </header>
 
-  <p class="stack-oneliner mb-5 text-[1.02rem]" lang={proseLang}>
-    {oneLiner}
-  </p>
-
-  <div class="app-prose stack-prose max-w-none" lang={proseLang}>
-    <Content />
+  <div class="stack-card__body">
+    <div class="app-prose stack-prose max-w-none" lang={proseLang}>
+      <Content />
+    </div>
   </div>
 
   {
-    hasReadingGuide && (
-      <dl class="stack-guide space-y-1.5" lang={proseLang}>
-        {prerequisites && (
-          <div class="flex flex-wrap gap-x-2">
-            <dt>{english ? "Prerequisites:" : "前置基础："}</dt>
-            <dd class="m-0">{prerequisites}</dd>
-          </div>
+    (hasReadingGuide || mode === "feed") && (
+      <footer class="stack-card__footer">
+        {hasReadingGuide && (
+          <dl class="stack-guide" lang={proseLang}>
+            {prerequisites && (
+              <div class="stack-guide__row">
+                <dt>{english ? "Prerequisites" : "前置基础"}</dt>
+                <dd>{prerequisites}</dd>
+              </div>
+            )}
+            {readingApproach && (
+              <div class="stack-guide__row">
+                <dt>{english ? "How to read" : "建议读法"}</dt>
+                <dd>{readingApproach}</dd>
+              </div>
+            )}
+            {resolvedRelatedPosts.length > 0 && (
+              <div class="stack-guide__row">
+                <dt>{english ? "Related posts" : "站内关联"}</dt>
+                <dd class="flex flex-wrap items-center gap-1.5">
+                  {resolvedRelatedPosts.map(post => (
+                    <a href={post.href} class="stack-related-chip">
+                      {post.title}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
         )}
-        {readingApproach && (
-          <div class="flex flex-wrap gap-x-2">
-            <dt>{english ? "How to read:" : "建议读法："}</dt>
-            <dd class="m-0">{readingApproach}</dd>
-          </div>
-        )}
-        {resolvedRelatedPosts.length > 0 && (
-          <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <dt>{english ? "Related on this blog:" : "站内关联："}</dt>
-            <dd class="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              {resolvedRelatedPosts.map(post => (
-                <a
-                  href={post.href}
-                  class="text-accent no-underline hover:underline"
-                >
-                  {post.title}
-                </a>
-              ))}
-            </dd>
-          </div>
-        )}
-      </dl>
-    )
-  }
 
-  {
-    mode === "feed" && (
-      <footer class="mt-4 flex items-center justify-between text-xs">
-        <span class="text-muted-foreground font-mono">{workId}</span>
-        <a href={detailHref} class="text-accent no-underline hover:underline">
-          {english ? "Standalone card →" : "独立书页 →"}
-        </a>
+        {mode === "feed" && (
+          <div
+            class:list={[
+              "flex justify-end",
+              {
+                "border-border/70 mt-3.5 border-t pt-3": hasReadingGuide,
+              },
+            ]}
+          >
+            <a
+              href={detailHref}
+              class="text-accent text-xs font-medium no-underline hover:underline"
+            >
+              {english ? "Open standalone card →" : "进入独立书页 →"}
+            </a>
+          </div>
+        )}
       </footer>
     )
   }

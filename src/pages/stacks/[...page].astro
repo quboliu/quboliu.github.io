@@ -38,7 +38,7 @@ const pageDesc = english
 
   <Breadcrumb />
 
-  <Main pageTitle={t.pages.stacksTitle} pageDesc={pageDesc}>
+  <Main pageTitle={t.pages.stacksTitle} pageDesc={pageDesc} class="stacks-main">
     <StacksViewNavigation active="timeline" />
 
     <p class="text-muted-foreground mb-5 font-mono text-xs tabular-nums">
@@ -50,7 +50,7 @@ const pageDesc = english
     </p>
 
     <InfinitePostList nextUrl={page.url.next}>
-      <div data-post-list class="max-w-[760px]">
+      <div data-post-list class="space-y-8">
         {
           page.data.map(({ entry, sequenceLabel }) => (
             <StackCard
