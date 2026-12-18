@@ -1,0 +1,30 @@
+#article :is(.kv-anchor,.kv-plate,.kv-asset-title,.kv-index,.kv-ref,.kv-note) {scroll-margin-top:4em}
+#article .kv-overview {margin-block:2em;border-block:1px solid var(--border)}
+#article .kv-index+details {border-top:1px solid var(--border)}
+#article .kv-index summary {cursor:pointer;padding:.8em 0;color:var(--heading);font-weight:600}
+#article .kv-index summary:hover {color:var(--accent)}
+#article .kv-index ol {list-style:none;padding:0;margin:0 0 1em}
+#article .kv-index li {margin:0;padding:0 0 0 calc(var(--kv-depth,0) * .75em);text-align:start}
+#article .kv-index a {display:grid;grid-template-columns:minmax(3.25em,auto) 1fr max-content;align-items:baseline;gap:.5em;padding:.45em 0;text-decoration:none;line-height:1.45}
+#article .kv-index a:hover {text-decoration:underline}
+#article .kv-index a>span:last-child {font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
+#article .kv-plate {margin:2em auto}
+#article .kv-diagram {display:block;background:white;padding:.3em;border-radius:3px}
+#article .kv-diagram img {display:block;width:100%;height:auto;margin:0}
+#article .kv-plate figcaption {font:inherit;color:inherit;margin-top:.6em}
+#article .kv-jump {margin-block:1em;font-size:.875em;line-height:1.5;text-align:end;color:var(--muted-foreground)}
+#article .kv-ref {margin-block:1em;overflow-wrap:anywhere}
+#article .kv-note {border-inline-start:2px solid var(--border);padding-inline-start:1em;margin-block:1.5em;overflow-wrap:anywhere}
+#article .kv-equations {text-align:center;line-height:2.25;overflow-x:auto}
+#article .kv-data {font-variant-numeric:tabular-nums}
+#article .kv-data :is(th,td) {min-width:5em;overflow-wrap:normal;word-break:normal}
+#article .kv-data td:first-child {min-width:7.5em}
+#article .kv-data th[colspan] {min-width:0}
+@media(max-width:40em) {
+ #article .kv-index li {padding-inline-start:0}
+ #article .kv-index a{grid-template-columns:2.9em 1fr max-content;gap:.2em}
+ #article .kv-data :is(td,th){min-width:0;overflow-wrap:anywhere}
+ #article .kv-data tbody th[colspan]{display:block}
+}
+#article .kv-data .kv-point {display:inline-block;background:#fff;border-radius:2px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;padding-inline:.18em}
+#article .kv-data .kv-point i {font-style:italic;text-decoration:underline;text-underline-offset:.15em}
