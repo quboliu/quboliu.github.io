@@ -9,6 +9,8 @@ const englishTags: Record<string, string> = {
   分布式系统: "Distributed Systems",
   分布式算法: "Distributed Algorithms",
   智能体: "AI Agents",
+  代码生成: "Code Generation",
+  软件工程: "Software Engineering",
   形式化验证: "Formal Verification",
   论文: "Paper",
   并发编程: "Concurrent Programming",
