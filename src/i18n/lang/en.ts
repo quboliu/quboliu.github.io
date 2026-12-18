@@ -6,6 +6,7 @@ export default {
     posts: "Posts",
     jottings: "Jottings",
     reposts: "Reposts",
+    stacks: "Stacks",
     areas: "Areas",
     tags: "Tags",
     paparazzi: "Paparazzi",
@@ -35,6 +36,7 @@ export default {
   views: {
     timeline: "Timeline",
     areas: "Areas",
+    categories: "Categories",
     tags: "Tags",
     types: "Types",
     value: "Signal",
@@ -71,6 +73,11 @@ export default {
       "Browse reposts by primary subject. Each work appears in one area.",
     repostTagsDesc: "Browse reposts by tag.",
     repostTypesDesc: "Browse reposts by the format of the original work.",
+
+    stacksTitle: "Stacks",
+    stacksDesc:
+      "Structured extended abstracts of books in my personal library — appended as new titles enter the stacks.",
+    stacksCategoriesDesc: "Browse books in the stacks by subject category.",
 
     areasTitle: "Areas",
     areasDesc: "Browse posts by their primary subject area.",

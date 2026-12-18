@@ -1,0 +1,80 @@
+/* Quiet editorial book abstract cards for Stacks. */
+.stack-card {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem 2.25rem;
+}
+
+.stack-card--detail {
+  border-top: 0;
+  padding-block: 0.5rem 2rem;
+}
+
+.stack-card:first-child {
+  border-top: 0;
+  padding-top: 0.25rem;
+}
+
+.stack-oneliner {
+  border-inline-start: 2px solid
+    color-mix(in srgb, var(--accent) 55%, var(--border));
+  padding-inline-start: 0.9rem;
+  color: var(--heading);
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.stack-prose:lang(zh) {
+  font-family: var(--font-prose-zh);
+  font-style: normal;
+}
+
+.stack-prose:lang(zh) :is(em, i) {
+  font-style: normal;
+}
+
+/* Render card subheadings as quiet editorial section labels. */
+.stack-prose > h2 {
+  margin-top: 1.45rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-main);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.stack-prose > h2:first-child {
+  margin-top: 0;
+}
+
+.stack-prose > p {
+  margin-block: 0.75rem;
+}
+
+.stack-prose > ul {
+  margin-block: 0.55rem 0.75rem;
+}
+
+.stack-prose > ul > li {
+  margin-block: 0.35rem;
+}
+
+.stack-prose > hr {
+  margin-block: 1.75rem;
+}
+
+.stack-guide {
+  border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  font-style: normal;
+}
+
+.stack-guide dt {
+  color: var(--heading);
+  font-weight: 600;
+}

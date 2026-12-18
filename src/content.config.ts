@@ -6,8 +6,10 @@ import { AREA_SLUGS } from "@/data/areas";
 import { CONTENT_TYPE_SLUGS } from "@/data/contentTypes";
 import { PAPARAZZI_SECTION_SLUGS } from "@/data/paparazziSections";
 import { PAPARAZZI_TIER_SLUGS } from "@/data/paparazziTiers";
+import { STACK_CATEGORY_SLUGS } from "@/data/stackCategories";
 
 export const BLOG_PATH = "src/content/posts";
+export const STACKS_PATH = "src/content/stacks";
 
 const posts = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
@@ -85,10 +87,55 @@ const englishJottings = defineCollection({
   schema: englishEdition.partial({ title: true }),
 });
 
+const stacks = defineCollection({
+  loader: glob({
+    pattern: "**/index.md",
+    base: `./${STACKS_PATH}`,
+    generateId: ({ entry }) => entry.split("/").slice(0, -1).join("/"),
+  }),
+  schema: z.object({
+    workId: z.string().min(1),
+    title: z.string().min(1),
+    titleZh: z.string().optional(),
+    subtitle: z.string().optional(),
+    authors: z.array(z.string().min(1)).min(1),
+    publisher: z.string().optional(),
+    year: z.number().int().optional(),
+    edition: z.string().optional(),
+    category: z.enum(STACK_CATEGORY_SLUGS),
+    addedDatetime: z.date(),
+    modDatetime: z.date().optional().nullable(),
+    oneLiner: z.string().min(8).max(180),
+    prerequisites: z.string().optional(),
+    readingApproach: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    officialUrl: z.url().optional(),
+    relatedPosts: z.array(z.string()).default([]),
+    draft: z.boolean().optional(),
+    timezone: z.string().optional(),
+  }),
+});
+
+const englishStacks = defineCollection({
+  loader: glob({
+    pattern: "**/_en.md",
+    base: `./${STACKS_PATH}`,
+    generateId: ({ entry }) => entry.split("/").slice(0, -1).join("/"),
+  }),
+  schema: englishEdition.extend({
+    subtitle: z.string().optional(),
+    oneLiner: z.string().min(8).max(240),
+    prerequisites: z.string().optional(),
+    readingApproach: z.string().optional(),
+  }),
+});
+
 export const collections = {
   posts,
   pages,
   jottings,
   englishPosts,
   englishJottings,
+  stacks,
+  englishStacks,
 };

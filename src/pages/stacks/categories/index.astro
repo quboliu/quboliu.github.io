@@ -1,0 +1,151 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import AreaNavigation from "@/components/AreaNavigation.astro";
+import StacksViewNavigation from "@/components/StacksViewNavigation.astro";
+import { getStackCategories } from "@/data/stackCategories";
+import {
+  getEnglishStack,
+  getSortedStacks,
+  getStackUrl,
+} from "@/utils/getSortedStacks";
+import { getEditionLocale } from "@/utils/contentEdition";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+const locale = getEditionLocale(Astro.url.pathname);
+const english = locale === "en";
+const t = useTranslations(locale);
+
+const allStacks = getSortedStacks(await getCollection("stacks"));
+
+const localizedStacks = await Promise.all(
+  allStacks.map(async item => {
+    const englishEdition = english
+      ? await getEnglishStack(item.entry.id)
+      : undefined;
+    if (english && !englishEdition) {
+      throw new Error(`Missing English stack card for ${item.entry.id}`);
+    }
+    return {
+      ...item,
+      displayTitle: englishEdition?.data.title ?? item.entry.data.title,
+      titleZh: !english ? item.entry.data.titleZh : undefined,
+      oneLiner: englishEdition?.data.oneLiner ?? item.entry.data.oneLiner,
+      href: getStackUrl(item.entry.id, locale),
+    };
+  })
+);
+
+const categories = getStackCategories(english)
+  .map(category => ({
+    ...category,
+    books: localizedStacks.filter(
+      item => item.entry.data.category === category.slug
+    ),
+  }))
+  .filter(category => category.books.length > 0)
+  .sort((a, b) => b.books.length - a.books.length || a.order - b.order);
+
+const categoryLinks = categories.map(({ slug, name, books }) => ({
+  slug,
+  name,
+  count: books.length,
+}));
+
+const pageDesc = english
+  ? t.pages.stacksCategoriesDesc
+  : "按学科门类检索个人书库中的书籍摘要卡片。";
+---
+
+<Layout
+  title={`${t.views.categories} | ${t.pages.stacksTitle} | ${config.site.title}`}
+  description={pageDesc}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={t.pages.stacksTitle} pageDesc={pageDesc}>
+    <StacksViewNavigation active="categories" />
+
+    <div class="xl:archive-filter-columns grid gap-8">
+      <AreaNavigation areas={categoryLinks} />
+
+      <div class="mx-auto w-full max-w-[800px] min-w-0 space-y-12 xl:mx-0">
+        {
+          categories.map(category => (
+            <section
+              id={`area-${category.slug}`}
+              data-area-section={category.slug}
+              class="scroll-mt-20"
+            >
+              <header class="border-border mb-4 border-b pb-3">
+                <h2 class="text-xl font-semibold">
+                  <a
+                    href={`#area-${category.slug}`}
+                    class="text-foreground no-underline hover:underline"
+                  >
+                    {category.name}
+                  </a>
+                  <sup class="text-muted-foreground ms-1 text-sm font-normal">
+                    {category.books.length}
+                  </sup>
+                </h2>
+                <p class="text-muted-foreground mt-1 text-sm">
+                  {category.description}
+                </p>
+              </header>
+
+              <ul class="divide-border/70 divide-y p-0" role="list">
+                {category.books.map(book => (
+                  <li class="py-3.5 first:pt-1">
+                    <div class="flex items-baseline gap-3">
+                      <span class="text-muted-foreground shrink-0 font-mono text-xs tabular-nums">
+                        {book.sequenceLabel}
+                      </span>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          <a
+                            href={book.href}
+                            class="text-accent font-semibold no-underline hover:underline"
+                          >
+                            {book.displayTitle}
+                          </a>
+                          {book.titleZh &&
+                            book.titleZh !== book.displayTitle && (
+                              <span class="text-muted-foreground text-sm">
+                                {book.titleZh}
+                              </span>
+                            )}
+                        </div>
+                        <p class="text-muted-foreground mt-0.5 text-xs">
+                          {book.entry.data.authors.join(", ")}
+                          {book.entry.data.year
+                            ? ` · ${book.entry.data.year}`
+                            : ""}
+                        </p>
+                        <p
+                          class="mt-1.5 text-sm leading-relaxed"
+                          lang={english ? "en" : "zh-CN"}
+                        >
+                          {book.oneLiner}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </Main>
+
+  <Footer />
+</Layout>

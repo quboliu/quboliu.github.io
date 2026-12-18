@@ -1,0 +1,134 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import PostLayout from "@/layouts/PostLayout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Footer from "@/components/Footer.astro";
+import StackCard from "@/components/StackCard.astro";
+import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import {
+  getEnglishStack,
+  getSortedStacks,
+  getStackUrl,
+} from "@/utils/getSortedStacks";
+import { getEditionLocale } from "@/utils/contentEdition";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+export const getStaticPaths = (async () => {
+  const stacks = getSortedStacks(await getCollection("stacks"));
+
+  return stacks.map((item, index) => ({
+    params: { slug: item.entry.id },
+    props: {
+      item,
+      newer: index > 0 ? stacks[index - 1] : null,
+      older: index + 1 < stacks.length ? stacks[index + 1] : null,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { item, newer, older } = Astro.props;
+const locale = getEditionLocale(Astro.url.pathname);
+const english = locale === "en";
+const t = useTranslations(locale);
+
+const englishEdition = english
+  ? await getEnglishStack(item.entry.id)
+  : undefined;
+if (english && !englishEdition) {
+  throw new Error(`Missing English stack card for ${item.entry.id}`);
+}
+
+const title = englishEdition?.data.title ?? item.entry.data.title;
+const description = englishEdition?.data.oneLiner ?? item.entry.data.oneLiner;
+
+const newerTitle = newer
+  ? ((english
+      ? (await getEnglishStack(newer.entry.id))?.data.title
+      : undefined) ?? newer.entry.data.title)
+  : undefined;
+const olderTitle = older
+  ? ((english
+      ? (await getEnglishStack(older.entry.id))?.data.title
+      : undefined) ?? older.entry.data.title)
+  : undefined;
+---
+
+<PostLayout
+  title={`${title} | ${t.pages.stacksTitle} | ${config.site.title}`}
+  description={description}
+  pubDatetime={item.entry.data.addedDatetime}
+  modDatetime={item.entry.data.modDatetime}
+  headline={title}
+>
+  <Header />
+
+  <Breadcrumb lastLabel={title} />
+
+  <main
+    id="main-content"
+    lang={english ? "en" : "zh-CN"}
+    class="app-layout mt-4 pb-8"
+    data-pagefind-body
+  >
+    <div class="max-w-[760px]">
+      <StackCard
+        entry={item.entry}
+        sequenceLabel={item.sequenceLabel}
+        mode="detail"
+      />
+
+      {
+        (newer || older) && (
+          <nav
+            aria-label="Adjacent books"
+            class="border-border mt-6 grid grid-cols-1 gap-6 border-t pt-6 sm:grid-cols-2"
+          >
+            {newer ? (
+              <a
+                href={getStackUrl(newer.entry.id, locale)}
+                class="flex w-full gap-1 no-underline hover:opacity-75"
+              >
+                <IconArrowLeft class="inline-block size-5 shrink-0 translate-y-0.5 rtl:rotate-180" />
+                <div>
+                  <span class="text-muted-foreground block font-mono text-xs">
+                    {english ? "Newer in Stacks" : "上一本（更新）"} ·{" "}
+                    {newer.sequenceLabel}
+                  </span>
+                  <div class="text-accent text-sm font-medium">
+                    {newerTitle}
+                  </div>
+                </div>
+              </a>
+            ) : (
+              <div />
+            )}
+
+            {older && (
+              <a
+                href={getStackUrl(older.entry.id, locale)}
+                class="flex w-full justify-end gap-1 text-end no-underline hover:opacity-75 sm:col-start-2"
+              >
+                <div>
+                  <span class="text-muted-foreground block font-mono text-xs">
+                    {older.sequenceLabel} ·{" "}
+                    {english ? "Older in Stacks" : "下一本（更早）"}
+                  </span>
+                  <div class="text-accent text-sm font-medium">
+                    {olderTitle}
+                  </div>
+                </div>
+                <IconArrowRight class="inline-block size-5 shrink-0 translate-y-0.5 rtl:rotate-180" />
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </div>
+  </main>
+
+  <Footer />
+</PostLayout>

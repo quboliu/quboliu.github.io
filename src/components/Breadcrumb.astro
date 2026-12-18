@@ -6,6 +6,12 @@ import { getAreaBySlug } from "@/data/areas";
 import { getEditionLocale } from "@/utils/contentEdition";
 import { getTagLabel } from "@/utils/getTagLabel";
 
+type Props = {
+  lastLabel?: string;
+};
+
+const { lastLabel } = Astro.props;
+
 const locale = getEditionLocale(Astro.url.pathname);
 const t = useTranslations(locale);
 const english = locale === "en";
@@ -31,7 +37,9 @@ const navLabels: Record<string, string> = {
   posts: t.nav.posts,
   jottings: t.nav.jottings,
   reposts: t.nav.reposts,
+  stacks: t.nav.stacks,
   areas: t.nav.areas,
+  categories: t.views.categories,
   tags: t.nav.tags,
   types: t.views.types,
   paparazzi: t.nav.paparazzi,
@@ -44,11 +52,15 @@ const navLabels: Record<string, string> = {
 // if breadcrumb is Home > Posts > [page] <etc>, replace Posts with the
 // localized page label. Named views such as /posts/areas/ remain expanded.
 if (
-  ["posts", "reposts"].includes(breadcrumbList[0]) &&
+  ["posts", "reposts", "stacks"].includes(breadcrumbList[0]) &&
   (!breadcrumbList[1] || !isNaN(Number(breadcrumbList[1])))
 ) {
   const sectionLabel =
-    breadcrumbList[0] === "reposts" ? t.nav.reposts : t.nav.posts;
+    breadcrumbList[0] === "reposts"
+      ? t.nav.reposts
+      : breadcrumbList[0] === "stacks"
+        ? t.nav.stacks
+        : t.nav.posts;
   breadcrumbList.splice(
     0,
     2,
@@ -57,6 +69,7 @@ if (
 }
 
 function breadcrumbLabel(segment: string, index: number) {
+  if (lastLabel && index + 1 === breadcrumbList.length) return lastLabel;
   const text = decodeSegment(segment);
   if (breadcrumbList[0] === "tags" && index > 0)
     return getTagLabel(text, english);
@@ -115,9 +128,10 @@ if (breadcrumbList[0] === "areas") {
           <li>
             <span
               class:list={[
-                "capitalize opacity-75",
+                "opacity-75",
                 {
-                  lowercase: breadcrumbList[0] === "tags" && index > 0,
+                  capitalize: !lastLabel,
+                  lowercase: !lastLabel && breadcrumbList[0] === "tags" && index > 0,
                 },
               ]}
               aria-current="page"

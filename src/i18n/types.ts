@@ -4,6 +4,7 @@ export interface UIStrings {
     posts: string;
     jottings: string;
     reposts: string;
+    stacks: string;
     areas: string;
     tags: string;
     paparazzi: string;
@@ -33,6 +34,7 @@ export interface UIStrings {
   views: {
     timeline: string;
     areas: string;
+    categories: string;
     tags: string;
     types: string;
     value: string;
@@ -68,6 +70,10 @@ export interface UIStrings {
     repostAreasDesc: string;
     repostTagsDesc: string;
     repostTypesDesc: string;
+
+    stacksTitle: string;
+    stacksDesc: string;
+    stacksCategoriesDesc: string;
 
     areasTitle: string;
     areasDesc: string;

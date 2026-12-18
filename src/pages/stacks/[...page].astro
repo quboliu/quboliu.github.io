@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import Pagination from "@/components/Pagination.astro";
+import InfinitePostList from "@/components/InfinitePostList.astro";
+import StacksViewNavigation from "@/components/StacksViewNavigation.astro";
+import StackCard from "@/components/StackCard.astro";
+import { getSortedStacks } from "@/utils/getSortedStacks";
+import { getEditionLocale } from "@/utils/contentEdition";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const stacks = getSortedStacks(await getCollection("stacks"));
+  return paginate(stacks, { pageSize: 10 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const locale = getEditionLocale(Astro.url.pathname);
+const english = locale === "en";
+const t = useTranslations(locale);
+
+const pageDesc = english
+  ? t.pages.stacksDesc
+  : "个人藏书的结构化开篇摘要卡片——随新书入库持续追加。";
+---
+
+<Layout
+  title={`${t.pages.stacksTitle} | ${config.site.title}`}
+  description={pageDesc}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={t.pages.stacksTitle} pageDesc={pageDesc}>
+    <StacksViewNavigation active="timeline" />
+
+    <p class="text-muted-foreground mb-5 font-mono text-xs tabular-nums">
+      {
+        english
+          ? `${page.total} ${page.total === 1 ? "book" : "books"} cataloged · newest first`
+          : `已收录 ${page.total} 本书籍摘要卡 · 按追加时间倒序`
+      }
+    </p>
+
+    <InfinitePostList nextUrl={page.url.next}>
+      <div data-post-list class="max-w-[760px]">
+        {
+          page.data.map(({ entry, sequenceLabel }) => (
+            <StackCard
+              entry={entry}
+              sequenceLabel={sequenceLabel}
+              mode="feed"
+            />
+          ))
+        }
+      </div>
+    </InfinitePostList>
+  </Main>
+
+  <Pagination id="post-pagination" {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

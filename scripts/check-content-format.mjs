@@ -5,6 +5,7 @@ import { checkBilingualFormat } from "./bilingual-format.mjs";
 import { checkEnglishEditions } from "./check-english-editions.mjs";
 
 const postsRoot = path.resolve("src/content/posts");
+const stacksRoot = path.resolve("src/content/stacks");
 const errors = [];
 
 const postFiles = fs
@@ -48,7 +49,36 @@ function checkLocalAsset(file, line, rawTarget) {
   }
 }
 
-checkEnglishEditions(postFiles, path.resolve("src/content/jottings"), report);
+checkEnglishEditions(
+  postFiles,
+  path.resolve("src/content/jottings"),
+  report,
+  stacksRoot
+);
+
+if (fs.existsSync(stacksRoot)) {
+  for (const entry of fs.readdirSync(stacksRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
+    for (const filename of ["index.md", "_en.md"]) {
+      const file = path.join(stacksRoot, entry.name, filename);
+      if (!fs.existsSync(file)) continue;
+      const raw = fs.readFileSync(file, "utf8");
+      if (/file:\/\/\/(?:share\/literature|Volumes\/IronFleet)/i.test(raw)) {
+        report(file, 1, "must not expose private local/NAS literature paths");
+      }
+      if (filename === "index.md") {
+        const workId = raw.match(/^workId:\s*["']?([^"'\r\n]+)["']?\s*$/m)?.[1];
+        if (workId !== entry.name) {
+          report(
+            file,
+            1,
+            `workId (${workId ?? "missing"}) must match directory name (${entry.name})`
+          );
+        }
+      }
+    }
+  }
+}
 
 for (const file of postFiles) {
   const raw = fs.readFileSync(file, "utf8");

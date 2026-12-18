@@ -6,7 +6,12 @@ function frontmatter(raw) {
   return raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? "";
 }
 
-export function checkEnglishEditions(posts, jottingsRoot, report) {
+export function checkEnglishEditions(
+  posts,
+  jottingsRoot,
+  report,
+  stacksRoot
+) {
   function checkPair(source, translation) {
     if (!translation) {
       report(source, 1, "is missing its English edition");
@@ -34,5 +39,17 @@ export function checkEnglishEditions(posts, jottingsRoot, report) {
     if (!file.isFile() || file.name === "_template.md" || !file.name.endsWith(".md")) continue;
     const translation = join(jottingsRoot + "-en", file.name);
     checkPair(join(jottingsRoot, file.name), existsSync(translation) ? translation : undefined);
+  }
+
+  if (stacksRoot && existsSync(stacksRoot)) {
+    for (const entry of readdirSync(stacksRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
+      const source = join(stacksRoot, entry.name, "index.md");
+      if (!existsSync(source)) continue;
+      const original = readFileSync(source, "utf8");
+      if (/^draft:\s*true\s*$/m.test(frontmatter(original))) continue;
+      const translation = join(stacksRoot, entry.name, "_en.md");
+      checkPair(source, existsSync(translation) ? translation : undefined);
+    }
   }
 }
