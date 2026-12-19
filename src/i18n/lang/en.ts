@@ -34,6 +34,7 @@ export default {
     page: "Page",
   },
   views: {
+    all: "All",
     timeline: "Timeline",
     areas: "Areas",
     categories: "Categories",

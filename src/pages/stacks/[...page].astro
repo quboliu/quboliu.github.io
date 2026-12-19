@@ -40,21 +40,21 @@ const pageDesc = english
   <Breadcrumb />
 
   <Main pageTitle={t.pages.stacksTitle} pageDesc={pageDesc} class="stacks-main">
-    <StacksViewNavigation active="timeline" />
+    <StacksViewNavigation active="all" />
 
     <p class="text-muted-foreground mb-5 font-mono text-xs tabular-nums">
       {
         english
-          ? `${page.total} ${page.total === 1 ? "book" : "books"} in the stacks · click any card to read`
-          : `已收录 ${page.total} 本书籍 · 按追加时间倒序 · 点击卡片原地展开`
+          ? `${page.total} ${page.total === 1 ? "book" : "books"} · newest published first · click any card to read`
+          : `已收录 ${page.total} 本书籍 · 按出版时间倒序 · 点击卡片原地展开`
       }
     </p>
 
     <InfinitePostList nextUrl={page.url.next}>
       <div data-post-list class="stack-gallery-grid">
         {
-          page.data.map(({ entry, sequenceLabel }) => (
-            <StackMiniCard entry={entry} sequenceLabel={sequenceLabel} />
+          page.data.map(({ entry, yearLabel }) => (
+            <StackMiniCard entry={entry} yearLabel={yearLabel} />
           ))
         }
       </div>

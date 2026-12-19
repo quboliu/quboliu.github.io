@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-type View = "timeline" | "categories";
+type View = "all" | "categories";
 
 type Props = {
   active: View;
@@ -15,9 +15,9 @@ const t = useTranslations(locale);
 
 const views = [
   {
-    key: "timeline" as const,
+    key: "all" as const,
     href: getRelativeLocaleUrl(locale, "stacks"),
-    label: t.views.timeline,
+    label: t.views.all,
   },
   {
     key: "categories" as const,

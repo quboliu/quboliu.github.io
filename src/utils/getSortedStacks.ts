@@ -4,35 +4,32 @@ import config from "@/config";
 
 export type SequencedStack = {
   entry: CollectionEntry<"stacks">;
-  sequenceNumber: number;
-  sequenceLabel: string;
+  yearLabel: string;
 };
 
 /**
- * Assign stable 1-based sequence numbers in append order (oldest = #001),
- * then return cards newest-first for the continuously appended Stacks feed.
+ * Sort Stacks books by publication year descending (newest published first).
+ * Books without a verified publication year appear after dated titles.
  */
 export function getSortedStacks(
   entries: CollectionEntry<"stacks">[]
 ): SequencedStack[] {
   const published = entries.filter(({ data }) => !data.draft);
 
-  const chronological = [...published].sort(
-    (a, b) =>
-      a.data.addedDatetime.getTime() - b.data.addedDatetime.getTime() ||
-      a.id.localeCompare(b.id)
-  );
-
-  const sequenced = chronological.map((entry, index) => {
-    const sequenceNumber = index + 1;
-    return {
-      entry,
-      sequenceNumber,
-      sequenceLabel: `#${String(sequenceNumber).padStart(3, "0")}`,
-    };
+  const sorted = [...published].sort((a, b) => {
+    const yearA = a.data.year ?? -1;
+    const yearB = b.data.year ?? -1;
+    if (yearB !== yearA) return yearB - yearA;
+    const addedDiff =
+      b.data.addedDatetime.getTime() - a.data.addedDatetime.getTime();
+    if (addedDiff !== 0) return addedDiff;
+    return a.id.localeCompare(b.id);
   });
 
-  return sequenced.reverse();
+  return sorted.map(entry => ({
+    entry,
+    yearLabel: entry.data.year ? String(entry.data.year) : "",
+  }));
 }
 
 export async function getEnglishStack(id: string) {

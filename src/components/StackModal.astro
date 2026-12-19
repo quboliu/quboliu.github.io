@@ -18,14 +18,11 @@ const english = locale === "en";
     <div class="stack-modal__bar">
       <div class="flex min-w-0 flex-wrap items-center gap-2">
         <span
-          data-stack-modal-number
-          class="text-muted-foreground font-mono text-xs tabular-nums"></span>
+          data-stack-modal-year
+          class="text-muted-foreground hidden font-mono text-xs tabular-nums"
+        ></span>
         <a data-stack-modal-category href="#" class="stack-category-pill hidden"
         ></a>
-        <span
-          data-stack-modal-date
-          class="text-muted-foreground font-mono text-xs tabular-nums max-sm:hidden"
-        ></span>
       </div>
 
       <div class="flex shrink-0 items-center gap-1">
@@ -83,10 +80,7 @@ const english = locale === "en";
     if (!dialog) return;
 
     const bodyEl = dialog.querySelector<HTMLElement>("[data-stack-modal-body]");
-    const numberEl = dialog.querySelector<HTMLElement>(
-      "[data-stack-modal-number]"
-    );
-    const dateEl = dialog.querySelector<HTMLElement>("[data-stack-modal-date]");
+    const yearEl = dialog.querySelector<HTMLElement>("[data-stack-modal-year]");
     const categoryEl = dialog.querySelector<HTMLAnchorElement>(
       "[data-stack-modal-category]"
     );
@@ -105,8 +99,7 @@ const english = locale === "en";
 
     if (
       !bodyEl ||
-      !numberEl ||
-      !dateEl ||
+      !yearEl ||
       !categoryEl ||
       !permalinkEl ||
       !prevBtn ||
@@ -141,8 +134,14 @@ const english = locale === "en";
       if (!template) return false;
 
       activeCard = card;
-      numberEl!.textContent = card.dataset.stackNumber ?? "";
-      dateEl!.textContent = card.dataset.stackDate ?? "";
+      const pubYear = card.dataset.stackYear ?? "";
+      if (pubYear) {
+        yearEl!.textContent = pubYear;
+        yearEl!.classList.remove("hidden");
+      } else {
+        yearEl!.textContent = "";
+        yearEl!.classList.add("hidden");
+      }
 
       const categoryName = card.dataset.stackCategory ?? "";
       const categoryHref = card.dataset.stackCategoryHref ?? "#";

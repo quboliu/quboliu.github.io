@@ -5,16 +5,15 @@ import StackBookCover from "@/components/StackBookCover.astro";
 import StackDetailContent from "@/components/StackDetailContent.astro";
 import { getStackCategoryBySlug } from "@/data/stackCategories";
 import { getEditionLocale } from "@/utils/contentEdition";
-import { toPostDate } from "@/utils/formatPostDate";
 import { getEnglishStack, getStackUrl } from "@/utils/getSortedStacks";
 
 type Props = {
   entry: CollectionEntry<"stacks">;
-  sequenceLabel: string;
+  yearLabel: string;
   showCategory?: boolean;
 };
 
-const { entry, sequenceLabel, showCategory = true } = Astro.props;
+const { entry, yearLabel, showCategory = true } = Astro.props;
 const locale = getEditionLocale(Astro.url.pathname);
 const english = locale === "en";
 
@@ -28,13 +27,10 @@ const {
   title: originalTitle,
   titleZh,
   authors,
-  year,
   edition,
   cover,
   category: categorySlug,
-  addedDatetime,
   oneLiner: originalOneLiner,
-  timezone,
 } = entry.data;
 
 const title = englishEdition?.data.title ?? originalTitle;
@@ -42,20 +38,16 @@ const oneLiner = englishEdition?.data.oneLiner ?? originalOneLiner;
 const category = getStackCategoryBySlug(categorySlug, english);
 const categoryHref = `${getRelativeLocaleUrl(locale, "stacks/categories")}#area-${categorySlug}`;
 const detailHref = getStackUrl(entry.id, locale);
-const addedDate = toPostDate(addedDatetime, timezone).format("YYYY-MM-DD");
-const catalogNumber = sequenceLabel.replace(/^#/, "№ ");
 const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
 const proseLang = english ? "en" : "zh-CN";
-const metaMeta = [authors.join(", "), edition, year ? String(year) : undefined]
-  .filter(Boolean)
-  .join(" · ");
+const metaLine = [authors.join(", "), edition].filter(Boolean).join(" · ");
+const hasEyebrow = Boolean(yearLabel || (showCategory && category));
 ---
 
 <article
   class="stack-mini-card group"
   data-stack-card={workId}
-  data-stack-number={catalogNumber}
-  data-stack-date={addedDate}
+  data-stack-year={yearLabel}
   data-stack-category={category?.name ?? ""}
   data-stack-category-href={categoryHref}
   data-stack-url={detailHref}
@@ -71,22 +63,24 @@ const metaMeta = [authors.join(", "), edition, year ? String(year) : undefined]
   </div>
 
   <div class="stack-mini-card__info-col">
-    <div class="stack-mini-card__eyebrow">
-      <span class="font-mono tabular-nums">{catalogNumber}</span>
-      {
-        showCategory && category && (
-          <>
+    {
+      hasEyebrow && (
+        <div class="stack-mini-card__eyebrow">
+          {yearLabel && <span class="font-mono tabular-nums">{yearLabel}</span>}
+          {yearLabel && showCategory && category && (
             <span aria-hidden="true">·</span>
+          )}
+          {showCategory && category && (
             <a
               href={categoryHref}
               class="stack-mini-card__cat-link relative z-10"
             >
               {category.name}
             </a>
-          </>
-        )
-      }
-    </div>
+          )}
+        </div>
+      )
+    }
 
     <h3 class="stack-mini-card__title">
       <button
@@ -107,7 +101,7 @@ const metaMeta = [authors.join(", "), edition, year ? String(year) : undefined]
       )
     }
 
-    <p class="stack-mini-card__authors">{metaMeta}</p>
+    <p class="stack-mini-card__authors">{metaLine}</p>
 
     <p class="stack-mini-card__thesis" lang={proseLang}>
       {oneLiner}
@@ -115,10 +109,6 @@ const metaMeta = [authors.join(", "), edition, year ? String(year) : undefined]
   </div>
 
   <template data-stack-detail>
-    <StackDetailContent
-      entry={entry}
-      sequenceLabel={sequenceLabel}
-      mode="modal"
-    />
+    <StackDetailContent entry={entry} yearLabel={yearLabel} mode="modal" />
   </template>
 </article>

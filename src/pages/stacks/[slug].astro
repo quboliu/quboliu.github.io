@@ -77,7 +77,7 @@ const olderTitle = older
     <div class="w-full">
       <StackDetailContent
         entry={item.entry}
-        sequenceLabel={item.sequenceLabel}
+        yearLabel={item.yearLabel}
         mode="detail"
       />
 
@@ -95,8 +95,8 @@ const olderTitle = older
                 <IconArrowLeft class="inline-block size-5 shrink-0 translate-y-0.5 rtl:rotate-180" />
                 <div>
                   <span class="text-muted-foreground block font-mono text-xs">
-                    {english ? "Newer in Stacks" : "上一本（更新）"} ·{" "}
-                    {newer.sequenceLabel}
+                    {english ? "Newer published" : "上一本（较新出版）"}
+                    {newer.yearLabel ? ` · ${newer.yearLabel}` : ""}
                   </span>
                   <div class="text-accent text-sm font-medium">
                     {newerTitle}
@@ -114,8 +114,8 @@ const olderTitle = older
               >
                 <div>
                   <span class="text-muted-foreground block font-mono text-xs">
-                    {older.sequenceLabel} ·{" "}
-                    {english ? "Older in Stacks" : "下一本（更早）"}
+                    {older.yearLabel ? `${older.yearLabel} · ` : ""}
+                    {english ? "Older published" : "下一本（较早出版）"}
                   </span>
                   <div class="text-accent text-sm font-medium">
                     {olderTitle}

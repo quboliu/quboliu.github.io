@@ -80,10 +80,10 @@ const pageDesc = english
               </header>
 
               <div class="stack-gallery-grid">
-                {category.books.map(({ entry, sequenceLabel }) => (
+                {category.books.map(({ entry, yearLabel }) => (
                   <StackMiniCard
                     entry={entry}
-                    sequenceLabel={sequenceLabel}
+                    yearLabel={yearLabel}
                     showCategory={false}
                   />
                 ))}

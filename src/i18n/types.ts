@@ -32,6 +32,7 @@ export interface UIStrings {
     page: string;
   };
   views: {
+    all: string;
     timeline: string;
     areas: string;
     categories: string;

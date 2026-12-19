@@ -13,11 +13,11 @@ import { toTransitionName } from "@/utils/toTransitionName";
 
 type Props = {
   entry: CollectionEntry<"stacks">;
-  sequenceLabel: string;
+  yearLabel: string;
   mode?: "modal" | "detail";
 };
 
-const { entry, sequenceLabel, mode = "detail" } = Astro.props;
+const { entry, yearLabel, mode = "detail" } = Astro.props;
 const locale = getEditionLocale(Astro.url.pathname);
 const english = locale === "en";
 
@@ -67,7 +67,6 @@ const updatedDate =
     ? toPostDate(modDatetime, timezone).format("YYYY-MM-DD")
     : undefined;
 
-const catalogNumber = sequenceLabel.replace(/^#/, "№ ");
 const publicationDetails = [
   publisher,
   edition,
@@ -127,14 +126,14 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
             )}
           </div>
           <div class="text-muted-foreground flex items-center gap-2 font-mono text-xs tabular-nums">
-            <a
-              href={detailHref}
-              class="text-muted-foreground hover:text-accent no-underline hover:underline"
-            >
-              {catalogNumber}
-            </a>
-            <span aria-hidden="true">·</span>
-            <time datetime={addedDatetime.toISOString()}>{addedDate}</time>
+            {yearLabel && (
+              <a
+                href={detailHref}
+                class="text-muted-foreground hover:text-accent no-underline hover:underline"
+              >
+                {yearLabel}
+              </a>
+            )}
           </div>
         </div>
       )
