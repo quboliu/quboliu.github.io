@@ -1,13 +1,10 @@
 ---
-import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
-import Pagination from "@/components/Pagination.astro";
-import InfinitePostList from "@/components/InfinitePostList.astro";
 import StacksViewNavigation from "@/components/StacksViewNavigation.astro";
 import StackMiniCard from "@/components/StackMiniCard.astro";
 import StackModal from "@/components/StackModal.astro";
@@ -16,15 +13,11 @@ import { getEditionLocale } from "@/utils/contentEdition";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-export const getStaticPaths = (async ({ paginate }) => {
-  const stacks = getSortedStacks(await getCollection("stacks"));
-  return paginate(stacks, { pageSize: 20 });
-}) satisfies GetStaticPaths;
-
-const { page } = Astro.props;
 const locale = getEditionLocale(Astro.url.pathname);
 const english = locale === "en";
 const t = useTranslations(locale);
+
+const stacks = getSortedStacks(await getCollection("stacks"));
 
 const pageDesc = english
   ? t.pages.stacksDesc
@@ -45,25 +38,21 @@ const pageDesc = english
     <p class="text-muted-foreground mb-5 font-mono text-xs tabular-nums">
       {
         english
-          ? `${page.total} ${page.total === 1 ? "book" : "books"} · newest published first · click any card to read`
-          : `已收录 ${page.total} 本书籍 · 按出版时间倒序 · 点击卡片原地展开`
+          ? `${stacks.length} ${stacks.length === 1 ? "book" : "books"} · newest published first · click any card to read`
+          : `已收录 ${stacks.length} 本书籍 · 按出版时间倒序 · 点击卡片原地展开`
       }
     </p>
 
-    <InfinitePostList nextUrl={page.url.next}>
-      <div data-post-list class="stack-gallery-grid">
-        {
-          page.data.map(({ entry, yearLabel }) => (
-            <StackMiniCard entry={entry} yearLabel={yearLabel} />
-          ))
-        }
-      </div>
-    </InfinitePostList>
+    <div class="stack-gallery-grid">
+      {
+        stacks.map(({ entry, yearLabel }) => (
+          <StackMiniCard entry={entry} yearLabel={yearLabel} />
+        ))
+      }
+    </div>
   </Main>
 
   <StackModal />
 
-  <Pagination id="post-pagination" {page} />
-
-  <Footer noMarginTop={page.lastPage > 1} />
+  <Footer />
 </Layout>

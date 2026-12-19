@@ -150,6 +150,7 @@ const t = useTranslations(Astro.currentLocale);
 
         try {
           const response = await fetch(next, {
+            cache: "no-cache",
             headers: { Accept: "text/html" },
             signal,
           });
