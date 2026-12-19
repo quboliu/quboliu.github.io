@@ -3,24 +3,36 @@ title: "Go Language Design and Implementation"
 oneLiner: "Compiler rewrites and runtime data structures explain behavior that a Go programmer can observe in a short program."
 prerequisites: "Familiarity with Go syntax, channels, pointers, and basic data structures."
 readingApproach: "Compile a select with one communication case, add another channel, and compare the results with Chapter 5."
-sourceDigest: "d929301505621f3289b30596e4cbca1e8ff1ce31148d9215431eee0007b9900d"
+sourceDigest: "7fcaf6612f881a4c70ddc0b71097ed01b88667eceb6a9f02a9d2f14273f5d076"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-When a goroutine can receive from either of two channels, does the first case in the source win? Would swapping the cases also change the order in which the runtime locks the channels? In the discussion of select, Draven shows two orderings. One determines which communication to try first. The other determines which channel to lock first. They cover the same objects but serve different purposes.
+Does a select with one receive case need machinery for choosing among channels? What happens if the programmer adds a default branch and no data is ready? Compile two programs that differ by just that line. The first can become an ordinary receive. The second needs a way to attempt a receive without blocking. A single keyword can send execution down very different paths long before the runtime sees a channel.
 
-Understanding this implementation requires following a program from source to execution. The book introduces debugging and compilation, takes apart structures such as slices and hash tables, then shows how language features and keywords use those structures. Following a channel operation further changes the question from choosing a case to suspending and waking a goroutine. That leads into scheduling and memory management.
+The book starts by building and debugging Go itself. It locates type checking, rewriting, and machine code generation in the compiler and applies that sequence to containers, functions, interfaces, and keywords. Inside the runtime a channel operation can park a goroutine, and growing a slice can require an allocation. These examples connect familiar statements to scheduling and memory management. The last two chapters follow plugins, generated code, and standard library calls back into applications. The hash table layout, calling convention, and scheduling details belong to the implementation examined in this edition. Comparing generated output again when changing toolchains helps separate enduring language behavior from a compiler’s choice of implementation. Even a small example can reveal where that choice changes.
 
-The author often reduces a program to a single observable behavior, then reconstructs the mechanism with diagrams and selected source code. With only one communication case, the compiler can turn a select into an ordinary send or receive. Add several channels and follow the code that registers and removes waiters. The extra bookkeeping makes clear how much work the simpler case avoids.
+## Mental Models
 
-## Key Pillars
+- **Vary one detail**: Change a branch or argument and compare intermediate code and call targets.
+- **Separate stages**: Identify what the compiler can decide and what requires runtime information.
+- **Follow state changes**: Track queues, capacities, and pointers through a call.
 
-- **Compiler rewrites** – The number of communication cases and the presence of a default case both affect the execution path chosen by the compiler.
-- **Random polling** – Shuffling the inspection order prevents a ready case from getting systematic priority simply because it appears first in the source.
-- **Ordered locking** – Ordering locks by channel address keeps two select operations from taking the same locks in opposite directions and waiting on each other.
-- **Wakeup cleanup** – Once communication succeeds on one channel, the runtime removes the same goroutine’s waiting records from the others.
+## Core Theses
 
-## Distinctive Value & Scope
+- **Case structure affects cost**: One communication case can collapse to a direct operation while multiple cases require coordination.
+- **Growth can relocate elements**: Exhausting capacity requires new storage while earlier slices can retain the original array.
+- **Blocking involves scheduling**: When communication cannot proceed the runtime can park the goroutine and schedule other work.
+- **Heap allocation has future costs**: Reachable objects remain part of the collector’s work in subsequent cycles.
 
-This book helps readers turn an observation into a useful place to set a breakpoint. The print edition follows Go 1.15. Details such as polling helper names and hash table layouts belong to that implementation. Consult the language specification to establish which behaviors a program can rely on.
+## Chapter Guide
+
+1. **Chapter 1 — Debugging Source Code**: Build modified Go sources and prepare to inspect intermediate output.
+2. **Chapter 2 — Compilation Principles**: Trace tokens, parsing, type checking, and intermediate representations to machine code.
+3. **Chapter 3 — Data Structures**: Relate array, slice, hash table, and string layouts to common operations.
+4. **Chapter 4 — Language Features**: Examine values across calls through calling conventions, interface dispatch, and reflection.
+5. **Chapter 5 — Common Keywords**: Compare compiler rewrites and runtime support for loops, selection, defer, and panic recovery.
+6. **Chapter 6 — Concurrent Programming**: Connect contexts, synchronization, timers, and channels to scheduling.
+7. **Chapter 7 — Memory Management**: Move from heap allocation and collection to goroutine stack management.
+8. **Chapter 8 — Metaprogramming**: Compare loading plugins at runtime with generating code before compilation.
+9. **Chapter 9 — Standard Library**: Follow JSON decoding, HTTP requests, and database operations into the library.
