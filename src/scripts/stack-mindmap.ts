@@ -107,8 +107,9 @@ const FONT_FAMILY =
 const CODE_FONT_FAMILY =
   'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace';
 
-const FOLD_RADIUS = 4.6;
+const FOLD_RADIUS = 5;
 const OUTGOING_OFFSET = 1;
+const BRANCH_STROKE_WIDTH = 3.8;
 
 function getColorScheme(): "light" | "dark" {
   return document.documentElement.getAttribute("data-theme") === "dark"
@@ -117,10 +118,7 @@ function getColorScheme(): "light" | "dark" {
 }
 
 function strokeWidthForDepth(depth: number): number {
-  if (depth <= 0) return 2.2;
-  if (depth === 1) return 3.6;
-  if (depth === 2) return 2.6;
-  return 1.9;
+  return depth <= 0 ? 2.4 : BRANCH_STROKE_WIDTH;
 }
 
 function sCurve(from: Anchor, to: Anchor): string {
@@ -229,7 +227,7 @@ function createEditorialTheme(root: MarkmapNode): Theme {
               y: 0,
               w: box.width,
               h: box.height,
-              r: 9,
+              r: 3,
               fill: "var(--mm-root-bg)",
               stroke: color,
               strokeWidth: 2,
@@ -245,7 +243,7 @@ function createEditorialTheme(root: MarkmapNode): Theme {
           y: 0,
           w: box.width,
           h: box.height,
-          r: isPrimary ? 8 : 7,
+          r: isPrimary ? 3 : 2.5,
           fill: isPrimary
             ? `var(--mm-fill-strong-${idx})`
             : `var(--mm-fill-soft-${idx})`,
@@ -275,7 +273,7 @@ function createEditorialTheme(root: MarkmapNode): Theme {
             r: FOLD_RADIUS,
             fill: ctx.folded ? color : "var(--mm-toggle-bg)",
             stroke: color,
-            strokeWidth: 2,
+            strokeWidth: 2.2,
           },
         ];
       },
