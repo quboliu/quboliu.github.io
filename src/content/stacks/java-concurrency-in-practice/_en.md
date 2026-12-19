@@ -3,24 +3,45 @@ title: "Java Concurrency in Practice"
 oneLiner: "An integer factoring service exposes the rules for protecting shared state and leads into decisions about task submission, cancellation, and shutdown."
 prerequisites: "Familiarity with Java classes, exceptions, collections, basic thread operations, and generic code."
 readingApproach: "Compare the caches in Chapter 5. Draw two requests missing the same key, then inspect failure paths using the cancellation rules in Chapter 7."
-sourceDigest: "467ac8dc3b296e04784c46821221c094074ad04b37fc58b00078c6c686187acf"
+sourceDigest: "dcf149f9a9f88cef018359da4c51675a4c3663277f339a4d4f35651d59bfa1cb"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-An integer factoring service wants to cache the last number it received and the corresponding factors. Giving each field its own atomic reference makes individual reads and writes atomic. The service can still send one number’s factors to a caller who submitted a different number. The two fields describe a single computation, and that relationship determines how much state an update must protect.
+A factorization service keeps the last number it received and the corresponding factors in two atomic references. Interleave updates from two requests and the cache can hold one number alongside the factors of another. Each reference supports atomic reads and writes, yet a caller gets the wrong answer. Brian Goetz and his coauthors start by identifying the pieces of state that must change together.
 
-The authors begin inside objects. Which data can stay within one thread, which objects can be shared after construction, and which operations must hold the same lock? At application scale the focus shifts to dependencies among tasks. Who runs a task, how long it waits, and how it cleans up after interruption all affect whether a service can shut down promptly. Later chapters examine deadlock, throughput, testing, and the Java memory model.
+The discussion grows from invariants inside one object to publishing objects, composing concurrent collections and sharing a computation across requests. At the service level, someone must decide when to accept work, who can cancel it and what happens to queued tasks during shutdown. A task that occupies a worker while waiting for a child submitted to the same pool can stall a program even in the absence of lock contention.
 
-Chapter 5 repeatedly revises a cache for expensive computations. Locking the entire computation forces unrelated requests to queue. A concurrent map allows two requests to discover the same missing key. Storing a handle to the computation itself and using conditional insertion to select the worker lets subsequent callers wait for a result already in progress.
+The later chapters examine liveness, throughput and correctness separately before exploring explicit locks, synchronizers, nonblocking algorithms and the Java Memory Model. The examples use the executors and concurrency utilities of their day. Interpreting the performance experiments calls for particular care about the virtual machine version and the workload under test.
 
-## Key Pillars
+## Mental Models
 
-- **Safe publication** ensures that a thread receiving a reference can see the initialized state. Letting the reference escape during construction can undermine that guarantee.
-- **Compound actions** require a common coordination policy. Another thread can invalidate a check in the gap before insertion.
-- **Cooperative cancellation** depends on tasks responding to interruption. Code catching an interruption must decide whether to propagate the exception or restore interrupt status for its caller.
-- **Thread starvation** can stall a bounded pool. If every worker waits for a subtask queued in that same pool, no worker can run those subtasks.
+- **Inventory invariants**: List the writers of each field, group fields that must agree and name the lock guarding them.
+- **Trace references**: Follow objects from constructor to collection to client, checking for exposed arrays and partially constructed instances.
+- **Map dependencies**: Include workers, queue slots and locks. Does a waiter hold a resource needed to satisfy its own condition?
 
-## Distinctive Value & Scope
+## Core Theses
 
-Several flawed versions of one service expose the extra constraints needed when combining thread-safe components. The book’s treatment of executors and synchronizers supports reviews of shared state and task dependencies. Scheduling and diagnosing virtual threads requires more recent material.
+- **Visibility leaves compound updates exposed**: Two threads can read the same volatile counter value and lose one increment.
+- **Publish immutable snapshots**: Packaging a number and defensively copied factors together lets one safely published reference deliver a consistent pair.
+- **Cancellation is cooperative**: Interruption conveys a request. Tasks need response points, a policy for interrupted waits and cleanup for acquired resources.
+- **Pool capacity affects liveness**: If every worker awaits a queued subtask, a larger queue still leaves nobody to run it.
+
+## Chapter Guide
+
+1. **Chapter 1 — Introduction**: The benefits of threads come with safety, liveness and performance risks.
+2. **Chapter 2 — Thread Safety**: Successive factorizer designs establish one locking policy for related fields.
+3. **Chapter 3 — Sharing Objects**: Trace visibility, escape, thread confinement and safe publication.
+4. **Chapter 4 — Composing Objects**: Determine when components can take responsibility for thread safety.
+5. **Chapter 5 — Building Blocks**: Blocking queues and synchronizers lead to a cache that shares computations.
+6. **Chapter 6 — Task Execution**: Executors separate work from scheduling policy and expose opportunities for parallelism.
+7. **Chapter 7 — Cancellation and Shutdown**: Coordinate interruption, service termination, abnormal thread exits and JVM shutdown.
+8. **Chapter 8 — Applying Thread Pools**: Task dependencies, waiting time and queue capacity inform executor configuration.
+9. **Chapter 9 — GUI Applications**: Move expensive work into the background and return updates to the event thread.
+10. **Chapter 10 — Avoiding Liveness Hazards**: Transfers expose lock-order deadlocks. Starvation and livelock explain other failures to progress.
+11. **Chapter 11 — Performance and Scalability**: Estimate limits from serial work and compare ways to reduce contention.
+12. **Chapter 12 — Testing Concurrent Programs**: A bounded buffer supports separate tests of integrity and throughput.
+13. **Chapter 13 — Explicit Locks**: Compare interruptible acquisition, fairness policies and read-write locks.
+14. **Chapter 14 — Building Custom Synchronizers**: Condition queues motivate waiting protocols and the design of AbstractQueuedSynchronizer.
+15. **Chapter 15 — Atomic Variables and Non-blocking Synchronization**: Compare-and-set underpins retry loops and nonblocking structures.
+16. **Chapter 16 — The Java Memory Model**: Happens-before relationships explain publication and visibility of initialization.
