@@ -332,11 +332,11 @@ html.stack-modal-open {
 .stack-sheet__toc {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 1.15rem;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0.55rem 1.25rem;
-  background: color-mix(in srgb, var(--foreground) 1.2%, var(--background));
+  padding: 0 1.25rem;
+  background: var(--background);
   border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   flex-shrink: 0;
 }
@@ -353,22 +353,22 @@ html.stack-modal-open {
 @media (min-width: 640px) {
   .stack-modal__jump,
   .stack-sheet__toc {
-    padding: 0.58rem 2rem;
-    gap: 0.5rem;
+    padding: 0 2rem;
+    gap: 1.35rem;
   }
 }
 
 .stack-jump-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.28rem 0.68rem;
-  border: 1px solid transparent;
-  border-radius: 9999px;
+  gap: 0.35rem;
+  padding: 0.58rem 0.1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--muted-foreground);
   font-family: var(--font-main);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.35;
   white-space: nowrap;
@@ -376,26 +376,23 @@ html.stack-modal-open {
   cursor: pointer;
   transition:
     color 150ms ease,
-    background-color 150ms ease,
     border-color 150ms ease;
 }
 
 .stack-jump-pill:hover {
   color: var(--heading);
-  background: color-mix(in srgb, var(--foreground) 4%, var(--background));
   text-decoration: none;
 }
 
 .stack-jump-pill.is-active {
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--background));
-  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-bottom-color: var(--accent);
 }
 
 .stack-jump-pill__num {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  opacity: 0.68;
+  opacity: 0.6;
   font-variant-numeric: tabular-nums;
 }
 
@@ -483,17 +480,17 @@ html.stack-modal-open {
 
 /* ===== Shared Detail Sheet (Modal + Standalone Page) ===== */
 .stack-sheet--detail {
-  border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
-  border-radius: 0.8rem;
   background: var(--background);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 4%, transparent);
-  overflow: hidden;
 }
 
 .stack-sheet__header {
-  padding: 1.4rem 1.4rem 1.35rem;
-  background: color-mix(in srgb, var(--foreground) 1.8%, var(--background));
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  padding: 1.5rem 1.4rem 1.35rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+}
+
+.stack-sheet--detail .stack-sheet__header {
+  padding-inline: 0;
+  padding-top: 0.5rem;
 }
 
 .stack-sheet__hero {
@@ -515,26 +512,37 @@ html.stack-modal-open {
 }
 
 .stack-sheet__body {
-  padding: 1.45rem 1.4rem 1.55rem;
+  padding: 1.65rem 1.4rem 1.85rem;
+}
+
+.stack-sheet--detail .stack-sheet__body {
+  padding-inline: 0;
+}
+
+.stack-sheet--detail .stack-sheet__toc {
+  padding-inline: 0;
 }
 
 .stack-sheet__footer {
-  padding: 1.05rem 1.4rem 1.25rem;
-  background: color-mix(in srgb, var(--foreground) 1.6%, var(--background));
-  border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  padding: 1.15rem 1.4rem 1.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+}
+
+.stack-sheet--detail .stack-sheet__footer {
+  padding-inline: 0;
 }
 
 @media (min-width: 640px) {
-  .stack-sheet__header {
-    padding: 1.65rem 2rem 1.55rem;
+  .stack-sheet--modal .stack-sheet__header {
+    padding: 1.75rem 2.25rem 1.5rem;
   }
 
-  .stack-sheet__body {
-    padding: 1.65rem 2rem 1.75rem;
+  .stack-sheet--modal .stack-sheet__body {
+    padding: 1.85rem 2.25rem 2rem;
   }
 
-  .stack-sheet__footer {
-    padding: 1.15rem 2rem 1.35rem;
+  .stack-sheet--modal .stack-sheet__footer {
+    padding: 1.25rem 2.25rem 1.5rem;
   }
 }
 
@@ -562,12 +570,10 @@ html.stack-modal-open {
 }
 
 .stack-thesis {
-  margin: 0.9rem 0 0;
-  padding-top: 0.85rem;
-  border-top: 1px dashed color-mix(in srgb, var(--border) 82%, transparent);
+  margin: 0.8rem 0 0;
   color: var(--heading);
   font-size: 0.96rem;
-  line-height: 1.68;
+  line-height: 1.7;
   font-style: normal;
 }
 
@@ -575,17 +581,16 @@ html.stack-modal-open {
   font-family: var(--font-prose-zh);
 }
 
-/* Body prose: generous rhythm, upright Chinese, magazine-style 4-section architecture. */
+/* Body prose: clean, quiet minimalist article typography without boxes or heavy rules. */
 .stack-prose {
-  font-size: 0.95rem;
-  line-height: 1.68;
-  counter-reset: stack-sec;
+  font-size: 0.96rem;
+  line-height: 1.72;
 }
 
 .stack-prose:lang(zh) {
   font-family: var(--font-prose-zh);
   font-style: normal;
-  line-height: 1.8;
+  line-height: 1.84;
 }
 
 .stack-prose:lang(zh) :is(em, i) {
@@ -593,36 +598,15 @@ html.stack-modal-open {
 }
 
 .stack-prose > h2 {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: 2rem;
-  margin-bottom: 0.95rem;
+  margin-top: 2.1rem;
+  margin-bottom: 0.85rem;
   scroll-margin-top: 1.25rem;
   font-family: var(--font-main);
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
   color: var(--heading);
-  counter-increment: stack-sec;
-}
-
-.stack-prose > h2::before {
-  content: counter(stack-sec, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-  opacity: 0.85;
-}
-
-.stack-prose > h2::after {
-  content: "";
-  flex: 1 1 auto;
-  height: 1px;
-  background: color-mix(in srgb, var(--border) 78%, transparent);
 }
 
 .stack-prose > h2:first-child {
@@ -630,42 +614,27 @@ html.stack-modal-open {
 }
 
 .stack-prose > p {
-  margin-block: 0.75rem;
+  margin-block: 0.85rem;
 }
 
 .stack-prose > p:last-child {
   margin-bottom: 0;
 }
 
-/* Section 02 (Mental Models / 思维视角): 2-column Swiss hairline card grid. */
 .stack-prose > ul {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
-  margin-block: 0.75rem 0.9rem;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 640px) {
-  .stack-prose > ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8rem;
-  }
+  margin-block: 0.75rem 1.1rem;
+  padding-inline-start: 1.35rem;
+  list-style: disc;
 }
 
 .stack-prose > ul > li {
-  margin: 0;
-  padding: 0.85rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
-  border-radius: 0.5rem;
-  background: color-mix(in srgb, var(--foreground) 1.5%, var(--background));
-  font-size: 0.905rem;
-  line-height: 1.68;
+  margin-block: 0.55rem;
+  padding-inline-start: 0.2rem;
+  line-height: 1.76;
 }
 
 .stack-prose > ul > li::marker {
-  content: none;
+  color: var(--muted-foreground);
 }
 
 .stack-prose > ul > li > strong:first-child {
@@ -673,79 +642,21 @@ html.stack-modal-open {
   font-weight: 650;
 }
 
-/* Section 03 (Core Theses / 核心论断): single-column indexed proposition statements. */
-.stack-prose > h2:nth-of-type(3) + ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  counter-reset: stack-thesis;
-}
-
-.stack-prose > h2:nth-of-type(3) + ul > li {
-  position: relative;
-  padding: 0.8rem 1rem 0.8rem 2.75rem;
-  border: 1px solid color-mix(in srgb, var(--border) 66%, transparent);
-  border-left: 2.5px solid color-mix(in srgb, var(--accent) 55%, var(--border));
-  border-radius: 0.45rem;
-  background: color-mix(in srgb, var(--accent) 2.2%, var(--background));
-  counter-increment: stack-thesis;
-}
-
-.stack-prose > h2:nth-of-type(3) + ul > li::before {
-  content: counter(stack-thesis, decimal-leading-zero);
-  position: absolute;
-  left: 0.85rem;
-  top: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-  opacity: 0.78;
-}
-
-/* Section 04 (Chapter Guide / 逐章导览): structured chapter-by-chapter ledger. */
 .stack-prose > ol {
-  margin-block: 0.75rem 0.5rem;
-  padding: 0;
-  list-style: none;
-  counter-reset: stack-chapter;
-  border-top: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  margin-block: 0.75rem 0.6rem;
+  padding-inline-start: 1.65rem;
+  list-style: decimal;
 }
 
 .stack-prose > ol > li {
-  position: relative;
-  margin: 0;
-  padding: 0.75rem 0.25rem 0.75rem 2.85rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
-  font-size: 0.9rem;
-  line-height: 1.68;
-  counter-increment: stack-chapter;
+  margin-block: 0.6rem;
+  padding-inline-start: 0.25rem;
+  line-height: 1.76;
 }
 
 .stack-prose > ol > li::marker {
-  content: none;
-}
-
-.stack-prose > ol > li::before {
-  content: counter(stack-chapter, decimal-leading-zero);
-  position: absolute;
-  left: 0.1rem;
-  top: 0.82rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.85rem;
-  padding: 0.08rem 0.32rem;
-  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-  border-radius: 0.3rem;
-  background: color-mix(in srgb, var(--foreground) 2.5%, var(--background));
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.35;
   color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
 }
 
 .stack-prose > ol > li > strong:first-child {
@@ -879,11 +790,34 @@ html.stack-modal-open {
 }
 
 .paparazzi-sheet--detail {
-  border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
-  border-radius: 0.8rem;
   background: var(--background);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 4%, transparent);
-  overflow: hidden;
+}
+
+.paparazzi-sheet--detail .stack-sheet__header {
+  padding-inline: 0;
+  padding-top: 0.5rem;
+}
+
+.paparazzi-sheet--detail .stack-sheet__body {
+  padding-inline: 0;
+}
+
+.paparazzi-sheet--modal .stack-sheet__header {
+  padding: 1.5rem 1.4rem 1.35rem;
+}
+
+.paparazzi-sheet--modal .stack-sheet__body {
+  padding: 1.65rem 1.4rem 1.85rem;
+}
+
+@media (min-width: 640px) {
+  .paparazzi-sheet--modal .stack-sheet__header {
+    padding: 1.75rem 2.25rem 1.5rem;
+  }
+
+  .paparazzi-sheet--modal .stack-sheet__body {
+    padding: 1.85rem 2.25rem 2rem;
+  }
 }
 
 .paparazzi-sheet__hero {
