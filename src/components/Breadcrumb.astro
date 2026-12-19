@@ -52,15 +52,11 @@ const navLabels: Record<string, string> = {
 // if breadcrumb is Home > Posts > [page] <etc>, replace Posts with the
 // localized page label. Named views such as /posts/areas/ remain expanded.
 if (
-  ["posts", "reposts", "stacks"].includes(breadcrumbList[0]) &&
+  ["posts", "reposts"].includes(breadcrumbList[0]) &&
   (!breadcrumbList[1] || !isNaN(Number(breadcrumbList[1])))
 ) {
   const sectionLabel =
-    breadcrumbList[0] === "reposts"
-      ? t.nav.reposts
-      : breadcrumbList[0] === "stacks"
-        ? t.nav.stacks
-        : t.nav.posts;
+    breadcrumbList[0] === "reposts" ? t.nav.reposts : t.nav.posts;
   breadcrumbList.splice(
     0,
     2,
@@ -131,7 +127,8 @@ if (breadcrumbList[0] === "areas") {
                 "opacity-75",
                 {
                   capitalize: !lastLabel,
-                  lowercase: !lastLabel && breadcrumbList[0] === "tags" && index > 0,
+                  lowercase:
+                    !lastLabel && breadcrumbList[0] === "tags" && index > 0,
                 },
               ]}
               aria-current="page"

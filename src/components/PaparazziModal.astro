@@ -125,6 +125,32 @@ const english = locale === "en";
     return task;
   }
 
+  function hydrateModalAvatars(root: HTMLElement) {
+    root
+      .querySelectorAll<HTMLImageElement>("[data-avatar-image]")
+      .forEach(image => {
+        const fallback = image.parentElement?.querySelector<HTMLElement>(
+          "[data-avatar-fallback]"
+        );
+        const candidates = JSON.parse(
+          image.dataset.avatarCandidates ?? "[]"
+        ) as string[];
+        let idx = 0;
+        const tryNext = () => {
+          idx += 1;
+          const next = candidates[idx];
+          if (next) {
+            image.src = next;
+            return;
+          }
+          image.classList.add("hidden");
+          fallback?.classList.remove("hidden");
+        };
+        image.addEventListener("error", tryNext);
+        if (image.complete && image.naturalWidth === 0) tryNext();
+      });
+  }
+
   function prefetchDossier(card: HTMLElement | undefined) {
     const url = card?.dataset.paparazziUrl;
     if (!url || dossierCache.has(url) || dossierInflight.has(url)) return;
@@ -354,6 +380,7 @@ const english = locale === "en";
       const cached = dossierCache.get(url);
       if (cached) {
         const clone = cached.cloneNode(true) as HTMLElement;
+        hydrateModalAvatars(clone);
         bodyEl!.replaceChildren(clone);
         bodyEl!.scrollTop = 0;
         buildJumpBar(clone);
@@ -366,6 +393,7 @@ const english = locale === "en";
         const sheet = await fetchDossierSheet(url);
         if (token !== renderToken || activeCard !== card) return false;
         const clone = sheet.cloneNode(true) as HTMLElement;
+        hydrateModalAvatars(clone);
         bodyEl!.replaceChildren(clone);
         bodyEl!.scrollTop = 0;
         buildJumpBar(clone);

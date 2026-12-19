@@ -24,6 +24,13 @@ const paparazziPages = (
 const getSlug = (id: string) => id.split("/").at(-1) ?? id;
 const getInitials = (name: string) =>
   Array.from(name.trim()).slice(0, 2).join("").toUpperCase() || "?";
+const normalizeLabel = (value: string) =>
+  value
+    .replaceAll("（", "(")
+    .replaceAll("）", ")")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
 
 const unclassifiedPages = paparazziPages.filter(
   page => !page.data.paparazziTier
@@ -77,7 +84,9 @@ const tieredPaparazziPages = PAPARAZZI_TIERS.map(tier => ({
                 const href = getRelativeLocaleUrl(locale, `paparazzi/${slug}`);
                 const subjectName = page.data.subjectName ?? page.data.title;
                 const showSubTitle =
-                  page.data.title && page.data.title !== subjectName;
+                  Boolean(page.data.title) &&
+                  normalizeLabel(page.data.title) !==
+                    normalizeLabel(subjectName);
                 const avatarSources = page.data.avatarCandidates.map(
                   candidate => candidate.source
                 );
