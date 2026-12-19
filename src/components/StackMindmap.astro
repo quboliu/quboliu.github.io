@@ -1,20 +1,24 @@
 ---
 import { parse } from "@markmap/parse";
+import {
+  STACK_MINDMAP_TEMPLATE,
+  type MindmapLayoutMode,
+} from "@/data/mindmapTemplate";
 
 type Props = {
   markdown: string;
   english: boolean;
   bookTitle: string;
   foldLevel?: number;
-  defaultLayout?: "tree" | "two-sided";
+  defaultLayout?: MindmapLayoutMode;
 };
 
 const {
   markdown,
   english,
   bookTitle,
-  foldLevel = 2,
-  defaultLayout = "tree",
+  foldLevel = STACK_MINDMAP_TEMPLATE.layout.defaultFoldLevel,
+  defaultLayout = STACK_MINDMAP_TEMPLATE.layout.defaultMode,
 } = Astro.props;
 
 const { root } = parse(markdown);

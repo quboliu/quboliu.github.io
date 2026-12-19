@@ -936,7 +936,10 @@ html.stack-mindmap-fullscreen {
 .stack-mindmap__stage {
   position: relative;
   width: 100%;
-  height: clamp(320px, 46vh, 460px);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  min-height: 440px;
+  max-height: min(76vh, 780px);
   border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
   border-radius: 0.5rem;
   background: var(--background);
@@ -944,7 +947,8 @@ html.stack-mindmap-fullscreen {
 }
 
 .stack-sheet--detail .stack-mindmap__stage {
-  height: clamp(360px, 54vh, 520px);
+  min-height: 500px;
+  max-height: min(86vh, 880px);
 }
 
 .stack-mindmap__svg {
@@ -999,8 +1003,10 @@ html.stack-mindmap-fullscreen {
 
 .stack-mindmap.is-fullscreen .stack-mindmap__stage {
   flex: 1 1 auto;
+  aspect-ratio: auto;
   height: auto;
   min-height: 0;
+  max-height: none;
   border-color: color-mix(in srgb, var(--border) 55%, transparent);
 }
 
@@ -1009,8 +1015,11 @@ html.stack-mindmap-fullscreen {
 }
 
 @media (max-width: 540px) {
-  .stack-mindmap__stage {
-    height: 310px;
+  .stack-mindmap__stage,
+  .stack-sheet--detail .stack-mindmap__stage {
+    aspect-ratio: 1 / 1;
+    min-height: 320px;
+    max-height: 70vh;
   }
 
   .stack-mindmap__hint {

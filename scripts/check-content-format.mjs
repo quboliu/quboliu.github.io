@@ -77,6 +77,29 @@ if (fs.existsSync(stacksRoot)) {
         }
       }
     }
+
+    const zhMindmap = path.join(stacksRoot, entry.name, "mindmap.md");
+    const enMindmap = path.join(stacksRoot, entry.name, "mindmap_en.md");
+    const hasZhMindmap = fs.existsSync(zhMindmap);
+    const hasEnMindmap = fs.existsSync(enMindmap);
+    if (hasZhMindmap !== hasEnMindmap) {
+      report(
+        hasZhMindmap ? enMindmap : zhMindmap,
+        1,
+        "missing paired bilingual mindmap file (mindmap.md and mindmap_en.md must both exist)"
+      );
+    }
+    for (const file of [zhMindmap, enMindmap]) {
+      if (!fs.existsSync(file)) continue;
+      const raw = fs.readFileSync(file, "utf8");
+      if (
+        /file:\/\/\/(?:share\/literature|Volumes\/IronFleet)|\/home\/xuntingmu\/literature/i.test(
+          raw
+        )
+      ) {
+        report(file, 1, "must not expose private local/NAS literature paths");
+      }
+    }
   }
 }
 

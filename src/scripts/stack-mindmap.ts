@@ -14,102 +14,13 @@ import {
   pointerGestures,
   type Gestures,
 } from "@markmap/view";
+import {
+  STACK_MINDMAP_TEMPLATE,
+  type MindmapBranchPalette,
+  type MindmapLayoutMode,
+} from "@/data/mindmapTemplate";
 
-type LayoutMode = "tree" | "two-sided";
-
-interface BranchPalette {
-  stroke: string;
-  fillStrong: string;
-  borderStrong: string;
-  fillSoft: string;
-}
-
-const LIGHT_PALETTE: readonly BranchPalette[] = [
-  {
-    stroke: "#2563eb", // vivid cobalt blue
-    fillStrong: "#cfe2ff",
-    borderStrong: "#8ab6fb",
-    fillSoft: "#e6f0ff",
-  },
-  {
-    stroke: "#10b981", // bright emerald
-    fillStrong: "#c2f4de",
-    borderStrong: "#5ee1b0",
-    fillSoft: "#e0f9ee",
-  },
-  {
-    stroke: "#f59e0b", // golden amber
-    fillStrong: "#fde49c",
-    borderStrong: "#f8c448",
-    fillSoft: "#fef2cc",
-  },
-  {
-    stroke: "#ef4444", // coral red
-    fillStrong: "#fecaca",
-    borderStrong: "#f89494",
-    fillSoft: "#fee6e6",
-  },
-  {
-    stroke: "#8b5cf6", // vivid violet
-    fillStrong: "#ddd6fe",
-    borderStrong: "#b9a6fc",
-    fillSoft: "#ede8ff",
-  },
-  {
-    stroke: "#06b6d4", // bright cyan
-    fillStrong: "#baf0fa",
-    borderStrong: "#5cdcf0",
-    fillSoft: "#ddf8fc",
-  },
-];
-
-const DARK_PALETTE: readonly BranchPalette[] = [
-  {
-    stroke: "#60a5fa", // bright sky blue
-    fillStrong: "#113757",
-    borderStrong: "#3b82f6",
-    fillSoft: "#0b2c45",
-  },
-  {
-    stroke: "#34d399", // luminous emerald
-    fillStrong: "#0b403f",
-    borderStrong: "#10b981",
-    fillSoft: "#073235",
-  },
-  {
-    stroke: "#fbbf24", // warm sun gold
-    fillStrong: "#3f361c",
-    borderStrong: "#d97706",
-    fillSoft: "#2d281b",
-  },
-  {
-    stroke: "#fb7185", // bright coral rose
-    fillStrong: "#452134",
-    borderStrong: "#f43f5e",
-    fillSoft: "#331c2c",
-  },
-  {
-    stroke: "#a78bfa", // luminous violet
-    fillStrong: "#2d2857",
-    borderStrong: "#8b5cf6",
-    fillSoft: "#202045",
-  },
-  {
-    stroke: "#22d3ee", // electric cyan
-    fillStrong: "#093f52",
-    borderStrong: "#06b6d4",
-    fillSoft: "#063140",
-  },
-];
-
-const FONT_FAMILY =
-  '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
-const CODE_FONT_FAMILY =
-  'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace';
-
-const FOLD_RADIUS = 5;
-const OUTGOING_OFFSET = 1;
-const BRANCH_STROKE_WIDTH = 3.8;
+const T = STACK_MINDMAP_TEMPLATE;
 
 function getColorScheme(): "light" | "dark" {
   return document.documentElement.getAttribute("data-theme") === "dark"
@@ -117,25 +28,34 @@ function getColorScheme(): "light" | "dark" {
     : "light";
 }
 
-function strokeWidthForDepth(depth: number): number {
-  return depth <= 0 ? 2.4 : BRANCH_STROKE_WIDTH;
-}
-
 function sCurve(from: Anchor, to: Anchor): string {
   const mx = (from.x + to.x) / 2;
   return `M${from.x},${from.y}C${mx},${from.y},${mx},${to.y},${to.x},${to.y}`;
 }
 
+function buildPaletteTokens(
+  palette: readonly MindmapBranchPalette[]
+): Record<string, string> {
+  const entries: [string, string][] = [];
+  palette.forEach((item, idx) => {
+    entries.push([`mm-branch-${idx}`, item.stroke]);
+    entries.push([`mm-fill-strong-${idx}`, item.fillStrong]);
+    entries.push([`mm-border-strong-${idx}`, item.borderStrong]);
+    entries.push([`mm-fill-soft-${idx}`, item.fillSoft]);
+  });
+  return Object.fromEntries(entries);
+}
+
 /**
- * Editorial Ink theme tailored to the blog's light (#ffffff) and dark (#01242e)
- * palettes. Primary branches receive deterministic sequential colors with zero
- * hash collisions, root sits inside a restrained capsule, and sub-nodes use
- * crisp underlines with delicate fold dots.
+ * Shared rainbow rectangular-bar theme driven entirely by `STACK_MINDMAP_TEMPLATE`.
+ * Primary branches get deterministic sequential rainbow hues with zero hash collisions;
+ * labels sit inside tinted rectangular bars connected at their vertical center endpoints.
  */
-function createEditorialTheme(root: MarkmapNode): Theme {
+function createStackMindmapTheme(root: MarkmapNode): Theme {
+  const paletteLength = T.light.palette.length;
   const branchOrder = new Map<string, number>();
   root.children.forEach((child, idx) => {
-    branchOrder.set(child.id, idx % LIGHT_PALETTE.length);
+    branchOrder.set(child.id, idx % paletteLength);
   });
 
   const branchIdxOf = (path: readonly string[]): number => {
@@ -148,74 +68,40 @@ function createEditorialTheme(root: MarkmapNode): Theme {
     return `var(--mm-branch-${branchIdxOf(path)})`;
   };
 
-  const buildPaletteTokens = (palette: readonly BranchPalette[]) => {
-    const entries: [string, string][] = [];
-    palette.forEach((item, idx) => {
-      entries.push([`mm-branch-${idx}`, item.stroke]);
-      entries.push([`mm-fill-strong-${idx}`, item.fillStrong]);
-      entries.push([`mm-border-strong-${idx}`, item.borderStrong]);
-      entries.push([`mm-fill-soft-${idx}`, item.fillSoft]);
-    });
-    return Object.fromEntries(entries);
-  };
-
-  const lightBranchTokens = buildPaletteTokens(LIGHT_PALETTE);
-  const darkBranchTokens = buildPaletteTokens(DARK_PALETTE);
+  const {
+    branchStrokeWidth,
+    rootBorderWidth,
+    primaryBorderWidth,
+    foldRadius,
+    foldStrokeWidth,
+    outgoingOffset,
+    cornerRadius,
+    nodePadding,
+    nodeMinHeight,
+  } = T.geometry;
 
   return {
-    name: "editorial-ink",
+    name: "stack-rainbow-bars",
     tokens: {
-      "mm-text": "#1e293b",
-      "mm-bg": "#ffffff",
-      "mm-toggle-bg": "#ffffff",
-      "mm-root-bg": "#f1f5f9",
-      "mm-root-stroke": "#334155",
-      "mm-link": "#2563eb",
-      "mm-code-bg": "rgba(15, 23, 42, 0.075)",
-      "mm-code-text": "#1e293b",
-      "mm-mark-bg": "#fff3c4",
-      "mm-checkbox": "#4b5563",
-      "mm-note-dot": "#8b95a1",
-      "mm-syntax-keyword": "#cf222e",
-      "mm-syntax-string": "#0a3069",
-      "mm-syntax-comment": "#6e7781",
-      "mm-syntax-number": "#0550ae",
-      "mm-syntax-title": "#8250df",
-      "mm-syntax-attr": "#116329",
-      ...lightBranchTokens,
+      ...T.light.tokens,
+      ...buildPaletteTokens(T.light.palette),
     },
     darkTokens: {
-      "mm-text": "#eaf2f5",
-      "mm-bg": "#01242e",
-      "mm-toggle-bg": "#01242e",
-      "mm-root-bg": "#0a3a4a",
-      "mm-root-stroke": "#9ac4d6",
-      "mm-link": "#8cc2dd",
-      "mm-code-bg": "rgba(255, 255, 255, 0.11)",
-      "mm-code-text": "#e2f3fa",
-      "mm-mark-bg": "#594b1a",
-      "mm-checkbox": "#9ab3be",
-      "mm-note-dot": "#7da0ad",
-      "mm-syntax-keyword": "#ff7b72",
-      "mm-syntax-string": "#a5d6ff",
-      "mm-syntax-comment": "#8b949e",
-      "mm-syntax-number": "#79c0ff",
-      "mm-syntax-title": "#d2a8ff",
-      "mm-syntax-attr": "#7ee787",
-      ...darkBranchTokens,
+      ...T.dark.tokens,
+      ...buildPaletteTokens(T.dark.palette),
     },
     font: {
-      family: FONT_FAMILY,
-      size: 13.5,
+      family: T.typography.fontFamily,
+      size: T.typography.fontSize,
       weight: 400,
       style: "normal",
-      lineHeight: 20,
+      lineHeight: T.typography.lineHeight,
     },
-    codeFontFamily: CODE_FONT_FAMILY,
+    codeFontFamily: T.typography.codeFontFamily,
     textFill: "var(--mm-text)",
     node: {
-      padding: [6, 12, 6, 12],
-      minHeight: 32,
+      padding: nodePadding,
+      minHeight: nodeMinHeight,
       textAlign: (ctx: NodeContext) => (ctx.depth === 0 ? "center" : "start"),
       render(_node, box, ctx) {
         const color = colorOf(ctx.path, ctx.depth);
@@ -227,10 +113,10 @@ function createEditorialTheme(root: MarkmapNode): Theme {
               y: 0,
               w: box.width,
               h: box.height,
-              r: 3,
+              r: cornerRadius.root,
               fill: "var(--mm-root-bg)",
               stroke: color,
-              strokeWidth: 2,
+              strokeWidth: rootBorderWidth,
             },
           ];
         }
@@ -243,14 +129,14 @@ function createEditorialTheme(root: MarkmapNode): Theme {
           y: 0,
           w: box.width,
           h: box.height,
-          r: isPrimary ? 3 : 2.5,
+          r: isPrimary ? cornerRadius.primary : cornerRadius.sub,
           fill: isPrimary
             ? `var(--mm-fill-strong-${idx})`
             : `var(--mm-fill-soft-${idx})`,
           ...(isPrimary
             ? {
                 stroke: `var(--mm-border-strong-${idx})`,
-                strokeWidth: 1.4,
+                strokeWidth: primaryBorderWidth,
               }
             : {}),
         };
@@ -260,20 +146,20 @@ function createEditorialTheme(root: MarkmapNode): Theme {
         const cy = box.height / 2;
         const cx =
           ctx.direction === "left"
-            ? -OUTGOING_OFFSET
-            : box.width + OUTGOING_OFFSET;
+            ? -outgoingOffset
+            : box.width + outgoingOffset;
         return [
           block,
           {
             kind: "rect" as const,
-            x: cx - FOLD_RADIUS,
-            y: cy - FOLD_RADIUS,
-            w: FOLD_RADIUS * 2,
-            h: FOLD_RADIUS * 2,
-            r: FOLD_RADIUS,
+            x: cx - foldRadius,
+            y: cy - foldRadius,
+            w: foldRadius * 2,
+            h: foldRadius * 2,
+            r: foldRadius,
             fill: ctx.folded ? color : "var(--mm-toggle-bg)",
             stroke: color,
-            strokeWidth: 2.2,
+            strokeWidth: foldStrokeWidth,
           },
         ];
       },
@@ -283,7 +169,7 @@ function createEditorialTheme(root: MarkmapNode): Theme {
           if (side === "left") return { x: rect.x, y, side };
           if (side === "right") return { x: rect.x + rect.width, y, side };
         } else {
-          const offset = side === ctx.direction ? OUTGOING_OFFSET : 0;
+          const offset = side === ctx.direction ? outgoingOffset : 0;
           if (side === "left") {
             return { x: rect.x - offset, y, side };
           }
@@ -305,7 +191,7 @@ function createEditorialTheme(root: MarkmapNode): Theme {
             kind: "path",
             d: sCurve(from, to),
             stroke: colorOf(ctx.node.path, ctx.node.depth),
-            strokeWidth: strokeWidthForDepth(ctx.node.depth),
+            strokeWidth: branchStrokeWidth,
           },
         ];
       },
@@ -399,33 +285,42 @@ function mountMindmap(container: HTMLElement): void {
     return;
   }
 
-  const initialFold = Number.parseInt(container.dataset.foldLevel ?? "2", 10);
-  const foldLevel = Number.isFinite(initialFold) ? initialFold : 2;
+  const initialFold = Number.parseInt(
+    container.dataset.foldLevel ?? String(T.layout.defaultFoldLevel),
+    10
+  );
+  const foldLevel = Number.isFinite(initialFold)
+    ? initialFold
+    : T.layout.defaultFoldLevel;
   const english = container.dataset.locale === "en";
 
-  let layoutMode: LayoutMode =
-    container.dataset.layout === "two-sided" ? "two-sided" : "tree";
+  let layoutMode: MindmapLayoutMode =
+    container.dataset.layout === "two-sided"
+      ? "two-sided"
+      : container.dataset.layout === "tree"
+        ? "tree"
+        : T.layout.defaultMode;
   let fullscreen = false;
   let fitTimer: number | undefined;
   let lastWidth = 0;
   let lastHeight = 0;
 
-  const theme = createEditorialTheme(root);
+  const theme = createStackMindmapTheme(root);
   const gestures = createSafeGestures(() => fullscreen);
 
   const buildOptions = () => ({
     theme,
     layout: layoutMode === "two-sided" ? twoSidedLayout : treeLayout,
     colorScheme: getColorScheme(),
-    levelGap: 72,
-    siblingGap: 12,
-    wrapWidth: english ? 280 : 275,
-    fitPadding: 28,
-    fitMaxScale: 1.15,
-    minScale: 0.25,
-    maxScale: 2.6,
+    levelGap: T.layout.levelGap,
+    siblingGap: T.layout.siblingGap,
+    wrapWidth: english ? T.layout.wrapWidth.en : T.layout.wrapWidth.zh,
+    fitPadding: T.layout.fitPadding,
+    fitMaxScale: T.layout.fitMaxScale,
+    minScale: T.layout.minScale,
+    maxScale: T.layout.maxScale,
     foldLevel,
-    duration: 280,
+    duration: T.layout.duration,
     gestures,
   });
 
@@ -515,7 +410,7 @@ function mountMindmap(container: HTMLElement): void {
       markInteracted();
       const action = btn.dataset.mmAction;
       if (action === "layout-tree" || action === "layout-two-sided") {
-        const nextLayout: LayoutMode =
+        const nextLayout: MindmapLayoutMode =
           action === "layout-two-sided" ? "two-sided" : "tree";
         if (nextLayout !== layoutMode) {
           layoutMode = nextLayout;
