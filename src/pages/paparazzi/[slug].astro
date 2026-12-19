@@ -4,9 +4,12 @@ import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
+import Avatar from "@/components/Avatar.astro";
 import config from "@/config";
+import { PAPARAZZI_TIERS } from "@/data/paparazziTiers";
+import { AREAS } from "@/data/areas";
+import { getAssetPath } from "@/utils/withBase";
 
 export const getStaticPaths = (async () => {
   const paparazziPages = await getCollection("pages", ({ id }) =>
@@ -21,6 +24,23 @@ export const getStaticPaths = (async () => {
 
 const { page } = Astro.props;
 const { Content } = await render(page);
+const slug = page.id.split("/").at(-1) ?? page.id;
+const isCompany = page.data.paparazziSection === "companies-products";
+const subjectName = page.data.subjectName ?? page.data.title;
+const showSubTitle = page.data.title && page.data.title !== subjectName;
+const getInitials = (name: string) =>
+  Array.from(name.trim()).slice(0, 2).join("").toUpperCase() || "?";
+
+const badgeLabel = isCompany
+  ? AREAS.find(a => a.slug === page.data.paparazziArea)?.name
+  : PAPARAZZI_TIERS.find(t => t.slug === page.data.paparazziTier)?.name;
+
+const logoSrc =
+  isCompany && page.data.logo
+    ? /^https?:\/\//.test(page.data.logo)
+      ? page.data.logo
+      : getAssetPath(page.data.logo)
+    : undefined;
 ---
 
 <Layout
@@ -31,25 +51,83 @@ const { Content } = await render(page);
 >
   <Header />
 
-  <Breadcrumb />
+  <Breadcrumb lastLabel={subjectName} />
 
-  <Main
-    pageTitle={page.data.title}
-    pageDesc={page.data.description}
-    class={page.data.paparazziSection === "companies-products"
-      ? "app-prose company-dossier"
-      : "app-prose"}
-  >
-    {
-      page.data.paparazziSection === "companies-products" ? (
-        <div lang="zh-CN">
+  <main id="main-content" class="app-layout mt-4 pb-10">
+    <article
+      data-paparazzi-sheet={slug}
+      class="paparazzi-sheet paparazzi-sheet--detail"
+    >
+      <header class="stack-sheet__header">
+        <div class="paparazzi-sheet__hero">
+          {
+            isCompany && logoSrc ? (
+              <span class="paparazzi-avatar paparazzi-avatar--logo paparazzi-avatar--lg">
+                <img
+                  src={logoSrc}
+                  alt={`${subjectName} logo`}
+                  class="h-full w-full object-contain"
+                  width="80"
+                  height="80"
+                  decoding="async"
+                />
+              </span>
+            ) : (
+              <span class="paparazzi-avatar paparazzi-avatar--person paparazzi-avatar--lg">
+                <Avatar
+                  candidates={page.data.avatarCandidates}
+                  alt={`${subjectName} avatar`}
+                  fallback={getInitials(subjectName)}
+                />
+              </span>
+            )
+          }
+
+          <div class="min-w-0 flex-1">
+            {
+              badgeLabel && (
+                <div class="mb-1.5" data-paparazzi-detail-only>
+                  <span class="stack-category-pill">{badgeLabel}</span>
+                </div>
+              )
+            }
+            <h1
+              data-paparazzi-sheet-heading
+              class="text-heading text-2xl leading-snug font-bold tracking-[-0.015em] sm:text-[1.65rem]"
+            >
+              {subjectName}
+            </h1>
+            {
+              showSubTitle && (
+                <p class="text-muted-foreground mt-0.5 font-mono text-xs">
+                  {page.data.title}
+                </p>
+              )
+            }
+            {
+              page.data.description && (
+                <p class="stack-thesis" lang="zh-CN">
+                  {page.data.description}
+                </p>
+              )
+            }
+          </div>
+        </div>
+      </header>
+
+      <div class="stack-sheet__body">
+        <div
+          class:list={[
+            "app-prose paparazzi-prose max-w-none",
+            { "company-dossier": isCompany },
+          ]}
+          lang="zh-CN"
+        >
           <Content />
         </div>
-      ) : (
-        <Content />
-      )
-    }
-  </Main>
+      </div>
+    </article>
+  </main>
 
   <Footer />
 </Layout>

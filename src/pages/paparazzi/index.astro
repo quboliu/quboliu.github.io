@@ -7,6 +7,7 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import PaparazziNavigation from "@/components/PaparazziNavigation.astro";
+import PaparazziModal from "@/components/PaparazziModal.astro";
 import Avatar from "@/components/Avatar.astro";
 import config from "@/config";
 import { PAPARAZZI_TIERS } from "@/data/paparazziTiers";
@@ -52,14 +53,15 @@ const tieredPaparazziPages = PAPARAZZI_TIERS.map(tier => ({
 
   <Main
     pageTitle="Paparazzi"
-    pageDesc="Independent dossiers tracking notable blogs and projects — separate from Posts. Public avatars are tried in priority order, with initials as the final fallback."
+    pageDesc="Independent dossiers tracking notable blogs and projects — click any card to read the dossier in place."
+    class="stacks-main"
   >
     <PaparazziNavigation active="people" />
-    <div class="grid grid-cols-1 gap-y-1 sm:gap-y-1.5">
+    <div class="space-y-8">
       {
         tieredPaparazziPages.map(({ name, description, pages }) => (
           <section
-            class="border-border w-full border-t pt-5 first:border-t-0 first:pt-0"
+            class="border-border w-full border-t pt-6 first:border-t-0 first:pt-0"
             aria-label={name}
           >
             <h2 class="text-foreground text-lg font-semibold">
@@ -68,12 +70,14 @@ const tieredPaparazziPages = PAPARAZZI_TIERS.map(tier => ({
                 ({pages.length})
               </span>
             </h2>
-            <p class="text-muted-foreground mb-3 text-sm">{description}</p>
-            <ul class="grid grid-cols-2 gap-x-0 gap-y-2 sm:grid-cols-3 sm:gap-x-0.5 sm:gap-y-2 md:grid-cols-4">
+            <p class="text-muted-foreground mb-4 text-sm">{description}</p>
+            <div class="stack-gallery-grid">
               {pages.map(page => {
                 const slug = getSlug(page.id);
                 const href = getRelativeLocaleUrl(locale, `paparazzi/${slug}`);
                 const subjectName = page.data.subjectName ?? page.data.title;
+                const showSubTitle =
+                  page.data.title && page.data.title !== subjectName;
                 const avatarSources = page.data.avatarCandidates.map(
                   candidate => candidate.source
                 );
@@ -82,35 +86,58 @@ const tieredPaparazziPages = PAPARAZZI_TIERS.map(tier => ({
                   : "No public avatar found; using initials";
 
                 return (
-                  <li class="group flex justify-center text-center">
-                    <a
-                      href={href}
-                      class="flex flex-col items-center no-underline"
-                      aria-label={`Open ${subjectName} dossier`}
+                  <article
+                    class="stack-mini-card paparazzi-card group"
+                    data-paparazzi-card={slug}
+                    data-paparazzi-url={href}
+                    data-paparazzi-title={subjectName}
+                    data-paparazzi-badge={name}
+                  >
+                    <span
+                      class="paparazzi-avatar paparazzi-avatar--person"
+                      title={avatarTitle}
                     >
-                      <span
-                        class="border-border bg-background relative block h-[84px] w-[84px] overflow-hidden rounded-full border shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-24 sm:w-24"
-                        title={avatarTitle}
-                      >
-                        <Avatar
-                          candidates={page.data.avatarCandidates}
-                          alt={`${subjectName} avatar`}
-                          fallback={getInitials(subjectName)}
-                        />
-                      </span>
-                      <span class="text-foreground text-sm leading-tight font-semibold">
-                        {subjectName}
-                      </span>
-                    </a>
-                  </li>
+                      <Avatar
+                        candidates={page.data.avatarCandidates}
+                        alt={`${subjectName} avatar`}
+                        fallback={getInitials(subjectName)}
+                      />
+                    </span>
+
+                    <div class="stack-mini-card__info-col">
+                      <h3 class="stack-mini-card__title">
+                        <button
+                          type="button"
+                          data-paparazzi-trigger
+                          class="stack-mini-card__trigger"
+                          aria-haspopup="dialog"
+                          aria-label={`Open ${subjectName} dossier`}
+                        >
+                          {subjectName}
+                        </button>
+                      </h3>
+
+                      {showSubTitle && (
+                        <p class="paparazzi-card__sub">{page.data.title}</p>
+                      )}
+
+                      {page.data.description && (
+                        <p class="stack-mini-card__thesis" lang="zh-CN">
+                          {page.data.description}
+                        </p>
+                      )}
+                    </div>
+                  </article>
                 );
               })}
-            </ul>
+            </div>
           </section>
         ))
       }
     </div>
   </Main>
+
+  <PaparazziModal />
 
   <Footer />
 </Layout>
