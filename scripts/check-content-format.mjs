@@ -3,8 +3,10 @@ import path from "node:path";
 import process from "node:process";
 import { checkBilingualFormat } from "./bilingual-format.mjs";
 import { checkEnglishEditions } from "./check-english-editions.mjs";
+import { checkJottingFormat } from "./jotting-format.mjs";
 
 const postsRoot = path.resolve("src/content/posts");
+const jottingsRoot = path.resolve("src/content/jottings");
 const stacksRoot = path.resolve("src/content/stacks");
 const errors = [];
 
@@ -49,12 +51,16 @@ function checkLocalAsset(file, line, rawTarget) {
   }
 }
 
-checkEnglishEditions(
-  postFiles,
-  path.resolve("src/content/jottings"),
-  report,
-  stacksRoot
-);
+checkEnglishEditions(postFiles, jottingsRoot, report, stacksRoot);
+
+for (const root of [jottingsRoot, jottingsRoot + "-en"]) {
+  for (const name of fs.globSync("**/*.md", { cwd: root })) {
+    const file = path.join(root, name);
+    for (const issue of await checkJottingFormat(fs.readFileSync(file, "utf8"))) {
+      report(file, issue.line, issue.message);
+    }
+  }
+}
 
 if (fs.existsSync(stacksRoot)) {
   for (const entry of fs.readdirSync(stacksRoot, { withFileTypes: true })) {
