@@ -4,24 +4,32 @@ subtitle: "The Complete Guide to Programming Reliable and Efficient Software Usi
 oneLiner: "Build a web framework from Go types and standard library packages, then put its design to work in a sporting goods store."
 prerequisites: "Experience programming in another language and familiarity with functions, objects, and basic web interactions."
 readingApproach: "Work through the language and library examples in order. Trace the shopping cart back to the session service and repositories."
-sourceDigest: "860d97bacc53c2808399a5bfb63c7497f98d9fb2b55d1a6375f32e9153357eda"
+sourceDigest: "bcca674ff266fe890121b2cc7ccc753212471f82ae438bd55ec8d910e18b3d33"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-A shopper adds an item to a cart and opens another page. The header still needs to show the correct count. Which data should survive the first request, and how will the next request find it? Adam Freeman takes apart the work a web framework typically handles, starting with methods on a struct and ending with a store responding to its customers.
+An invitation to a New Year’s Eve party needs a form, a way to validate replies and a list of people who will attend. A sporting goods store needs pages of products, category filters, a cart that remembers selections and an area where administrators can manage orders. Adam Freeman uses these two applications to frame a question that runs through the book. Which jobs can all those pages share?
 
-Three parts build the foundations for that store. The first moves from copying values, pointers, and method sets to interface composition and concurrency. The second uses the standard library to handle streams, templates, HTTP requests, and databases. Three consecutive chapters explore how programs can inspect and manipulate types at runtime. The third part builds a general web platform and puts it to work in SportsStore.
+After the first application, Part I takes the program apart into values, pointers, functions and interfaces. Part II assembles them again through the standard library, moving from strings and streams to templates, network requests and database transactions. Three consecutive chapters on reflection show how a program can inspect unfamiliar struct fields, prepare arguments and call methods whose concrete types become known only at runtime.
 
-The store starts with a temporary product repository. Once the catalog and shopping interactions take shape, Freeman introduces a database. Comparing the listings before and after the change reveals which calls still work and which objects need new configuration. The platform’s dependency injection machinery now has a specific job to do.
+Part III builds the platform before opening the shop. Following a cart action through a handler, a session and a repository reveals the repetition the platform removes. It also shows how resolving dependencies automatically can defer errors until runtime. The educational advantage of this homegrown platform is that every layer remains open to inspection.
 
-## Key Pillars
+## Mental Models
 
-- **Method sets** determine whether a value or a pointer satisfies an interface. Check the receivers before passing a concrete object to a function that knows only the interface.
-- **Data streams** reduce reading and writing to small sets of methods so the same processing code can accept different sources.
-- **Runtime inspection** supplies type and parameter information through reflection. This helps explain how a framework prepares the services a handler needs before invoking it.
-- **Session middleware** connects the current visit to existing state. The cart handler and the summary widget can then work with the same contents across requests.
+- **Work backward from a running page**: Submit an RSVP and identify the contributions of templates, types and handlers.
+- **Trace copies**: Diagram structs, slices and pointers after a call to predict which changes the caller sees. Change the capacity of a slice and check whether that prediction survives an append.
+- **Test reuse with a second feature**: Compare catalogue and administration pages to identify shared processing steps.
 
-## Distinctive Value & Scope
+## Core Theses
 
-The continuous path from language rules to application code makes this a useful guide for anyone curious about what happens when a framework supplies services automatically. Freeman builds the platform chapter by chapter for teaching. A project using another framework will have its own lifecycle and configuration conventions to check.
+- **Copies can share data**: Copying a slice copies its descriptor while both slices may still refer to the same array. Updating an existing element through one slice can change what the other reads.
+- **Method sets govern assignment**: A pointer receiver can make a pointer satisfy an interface that its value type cannot satisfy.
+- **Reflection needs runtime checks**: Verify field settability or argument types before a dynamic assignment or call.
+- **State has different lifetimes**: Filters can travel in the URL while cart selections must survive multiple requests. When a shopper switches categories, an item added on the previous page still needs to appear at checkout.
+
+## Chapter Guide
+
+1. **Part I (Chapters 1–15) — Understanding the Go Language**: The RSVP site introduces the tools. Values, collections, functions and composition lead into communicating results through channels and handling errors.
+2. **Part II (Chapters 16–31) — Using the Go Standard Library**: Text, time, sorting and streams lead to JSON, files, templates, HTTP and databases. Three chapters on reflection precede coordination, tests, benchmarks and logging.
+3. **Part III (Chapters 32–38) — Applying Go**: Build dependency injection, middleware, sessions and authorization. Exercise the platform through SportsStore pagination, cart management, checkout, administration and deployment.
