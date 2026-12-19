@@ -4,24 +4,37 @@ subtitle: "Enterprise Investment Hit $37B in 2025, Tripling in One Year"
 oneLiner: "Separate enterprise spending on applications and infrastructure to see what purchasing, production, and usage figures actually measure."
 prerequisites: "Know the difference between annual spending, market share, and the fraction of deals that reach production."
 readingApproach: "Group the dollar amounts on the first two pages by market segment. Write a denominator beside each percentage before following the link to the full report."
-sourceDigest: "ca55bd62a13b888f3ce4a0c0e4f04eeef4a120ceac4145ff357e9efba739d909"
+sourceDigest: "86271efcbfce4dc462646883d4947f0e806158e99ad82f1f8d13b5e79df01172"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-A company buys a coding assistant, developers use it every day, and a separate vendor serves the underlying model. Who captured the software budget? Who handled the requests? Which experiments reached production? In announcing its annual survey, Menlo Ventures separates these questions into estimates of spending, procurement, and deployment.
+An engineering team adopts a coding assistant, developers use it every day and the company renews the contract. What does each observation establish? This announcement summarizes findings from a Menlo Ventures study drawing on a survey of nearly five hundred enterprise decision makers in the United States. It follows spending, purchasing decisions and the transition to production.
 
-The four-page release draws on a survey of nearly 500 US enterprise decision makers. Menlo estimates that enterprise investment in generative AI rose from $11.5 billion the previous year to $37 billion in 2025. Applications accounted for $19 billion. Infrastructure, including foundation models, training, and tools, took the remaining $18 billion. The two markets are close in size but differ in the kinds of suppliers that lead them.
+Menlo estimates that enterprise investment reached 37 billion dollars in 2025. Applications received 19 billion and infrastructure accounted for the remaining 18 billion. Employees can start using a product well before a corporate procurement team gets involved. Startups captured a majority of the application market, while usage of underlying language model APIs clustered around a small group of providers.
 
-Coding tools illustrate the distinction. The release gives a dollar figure for the category, the proportion of developers using AI daily, and the share of the category captured by startups. Read together, the three figures suggest separate tests for frequent use, willingness to pay, and the ability of new suppliers to win business.
+The four pages also distinguish workflows that follow a prescribed sequence from agents that choose what to do next. Each percentage has its own denominator. The fraction of deals reaching production tells a buyer little about the financial return on an individual project. The announcement itself directs interested readers to the full study for the details of sampling and market estimation behind these annual figures.
 
-## Key Pillars
+## Mental Models
 
-- **Procurement** counts solutions. Enterprises purchased 76% of them externally. That figure leaves open how much of the budget went to internal development.
-- **Product-led growth** accounts for 27% of spending. Tools employees adopt outside formal procurement make that expenditure particularly hard to count.
-- **Production conversion** takes deals as its denominator. Menlo says 47% reached production. Recovering the cost of each project is a separate question.
-- **Agents** account for just 16% of deployments under the release’s classification. Many applications still follow a predetermined sequence of steps.
+- **Split the budget**: Separate application purchases from spending on models, training and tools.
+- **Trace adoption**: Follow individual trials to company contracts to identify who picked the product.
+- **Restore denominators**: Label each share with its unit of deals, deployments, solutions or dollars.
+- **Check the baseline**: Compare the previous estimate of 11.5 billion dollars with this year’s total to see the starting point behind the reported tripling.
 
-## Distinctive Value & Scope
+## Core Theses
 
-The release is useful for checking market sizes and the units behind headline claims. Startups captured 63% of the application market. Extending that conclusion to infrastructure would take separate evidence. Assessing how well the sample represents other regions or how much an individual buyer earned on its investment requires the full survey and company operating data.
+- **Applications lead narrowly**: Estimated application spending exceeded infrastructure spending by one billion dollars.
+- **Purchasing predominates**: Companies bought 76% of solutions while continuing to fund internal development.
+- **Concentration differs by layer**: Startups held 63% of applications while three providers accounted for 88% of enterprise model usage.
+- **Production differs from autonomy**: 47% of deals reached production and 16% of deployments met the study’s agent definition.
+- **Trials drive purchases**: Menlo attributes 27% of spending to product led growth and estimates a share closer to 40% when it includes tools employees use outside formal purchasing channels.
+- **Healthcare leads vertical applications**: Of the estimated 3.5 billion dollars spent on industry specific applications, healthcare accounted for 1.5 billion dollars, exceeding the combined spending of the next four industries.
+
+## Chapter Guide
+
+1. **Enterprise Spend and Adoption Trends**: Purchasing, product adoption, production conversion and vendor type explain application sales.
+2. **AI Infrastructure and Market Consolidation**: The release tracks API shares, open model adoption and agent deployments.
+3. **About Menlo Ventures**: The firm describes its portfolio and investments in companies active in these markets.
+4. **Media Contact**: The release identifies authors available for interviews and links to graphics.
+5. **Attachments**: Five captions cover spending layers, coding, provider shifts, historical growth and vertical markets.
