@@ -4,24 +4,39 @@ subtitle: "Kernel Fundamentals and the Principles of High Performance"
 oneLiner: "Linux packet paths reveal how queues, wakeups, and kernel resources shape latency and connection capacity."
 prerequisites: "Ability to read C structures and function calls, plus familiarity with sockets, scheduling, and the TCP handshake."
 readingApproach: "Combine Chapters 2 and 3 into a receive path diagram, then use Chapter 5 to remove the stages bypassed by local communication."
-sourceDigest: "510eac25d50cb415bb2cd92f4e3edabd0a97c171119ed7d430ef3ea2efd6117f"
+sourceDigest: "e29121ecabe6c5d621d16eec3810b83b4290b5efe1b1fda8b4efe45a56296ed1"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Once a packet reaches the network card, how long before a process blocked in a read can run again? Zhang Yanfei breaks the wait into distinct stages. The device writes data into memory, the driver and protocol stack deliver it to a socket receive queue, and the waiting task needs a chance to run before it can consume the data. Each stage can contribute to latency.
+The network card has received a packet. Why is the process waiting on the socket still asleep? Several handoffs intervene. The card places data in memory, the driver signals work, and soft interrupt processing moves the packet through the stack. Once data reaches the socket receive queue, a waiter can wake up. Even then the scheduler has to give the process time to run.
 
-The book traces reception first, then approaches socket creation, blocking, and event notification from the process side. After following transmission, Zhang moves both endpoints onto one machine and checks which operations disappear. The unit of analysis then grows from one packet to a population of persistent connections. Capacity estimates must account for kernel objects, socket buffers, file descriptors, and available ports.
+Zhang Yanfei starts on the receive path, compares blocking reads with readiness notification, and follows transmission in the opposite direction until the driver reclaims buffers. Moving both endpoints onto one machine and following the local route separates work imposed by physical hardware from the cost of protocol processing and process scheduling.
 
-Practical questions guide the reading of kernel functions. For epoll, first identify the sockets a process registers with the kernel. Follow the callback triggered by incoming data to see how an entry reaches the ready list. Finally return to the wait function to identify which task wakes and what information reaches the application. These steps allow a direct comparison with a blocking read.
+The second half investigates capacity through connection setup, memory measurements, and an experiment with a million connections. The last chapter extends the path into containers. The source walkthrough reflects Linux 3.10 and the igb driver. The book distinguishes work the network card performs from work that runs on the host CPU. Estimating capacity on another machine calls for measuring its idle connection footprint and then accounting for data queued under the intended workload.
 
-## Key Pillars
+## Mental Models
 
-- **Polling budgets** limit the work done in one round of receive processing. Under sustained traffic some packets may have to wait for another round.
-- **Task wakeup** makes a waiter eligible to run. Scheduling delay can still separate packet arrival from the moment the application reads the bytes.
-- **Local communication** can bypass physical hardware while retaining protocol processing. Measurements also include the cost of scheduling the two endpoints.
-- **Connection capacity** depends on which resource runs out first. Idle connections and an equal number of connections with growing backlogs can put very different demands on memory.
+- **Identify the executor**: Label device work, hard interrupts, soft interrupts, and process context to locate CPU costs.
+- **Work back from the waiter**: Locate the wait queue and trace the callbacks and wakeups triggered by arrival.
+- **Use a local control**: Cross out hardware operations missing on loopback and retain the protocol stages common to both experiments.
 
-## Distinctive Value & Scope
+## Core Theses
 
-The book gives readers a practical way to trace a performance symptom to kernel functions, especially when identifying the queue where work waits. Most examples use Linux 3.10 and assume Intel’s igb driver. Check both the kernel release and driver implementation when reproducing an experiment.
+- **Readiness leaves data in place**: An epoll callback makes a ready item available to the waiter. The application still has to read the socket.
+- **Send can return before reclamation**: A call can return once the kernel accepts data. The driver later reclaims resources after device completion.
+- **Capacity depends on endpoint combinations**: A server port serves many distinct peers. Outgoing connections to one destination can run short of local ports.
+- **Idle cost is a baseline**: Control blocks and sockets establish a baseline. Outstanding sends and unread receives consume additional memory.
+
+## Chapter Guide
+
+1. **Chapter 1 — Introduction**: Frames questions about persistent connections, CPU usage, and loopback and sets out experimental conventions.
+2. **Chapter 2 — How the Kernel Receives Packets**: Follows receive queue setup through interrupts, polling, and entry into the stack.
+3. **Chapter 3 — How the Kernel Cooperates with User Processes**: Compares wait queues, callbacks, and wakeups for blocking receives and epoll.
+4. **Chapter 4 — How the Kernel Sends Packets**: Traces sends through transport, routing, and neighbor handling to ring reclamation by the driver.
+5. **Chapter 5 — Local Network I/O in Depth**: Compares remote and local exchanges to show how local routing returns packets to the receive path.
+6. **Chapter 6 — TCP Connection Establishment in Depth**: Matches listen and connect calls to handshake queue changes and examines overflow.
+7. **Chapter 7 — How Much Memory Does a TCP Connection Use?**: Measures idle connection costs through kernel objects and allocator statistics.
+8. **Chapter 8 — How Many TCP Connections Can One Machine Support?**: Tests descriptor and port budgets against a million connections, distinguishing client and server limits.
+9. **Chapter 9 — Network Performance Recommendations**: Examines tuning opportunities in requests, reception, transmission, process coordination, setup, and teardown.
+10. **Chapter 10 — Container Network Virtualization**: Traces external traffic through virtual Ethernet pairs, network namespaces, and bridges.

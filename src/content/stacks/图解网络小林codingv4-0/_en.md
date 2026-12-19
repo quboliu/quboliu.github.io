@@ -3,24 +3,36 @@ title: "Computer Networking Illustrated"
 oneLiner: "Hand-drawn timelines show what a browser, an operating system, and a remote peer can observe from page load to cable failure."
 prerequisites: "A basic understanding of how browsers request resources and servers respond."
 readingApproach: "Read the walkthrough of a page load, then cover the bottom half of each timeline and predict what happens after packet loss or a power failure."
-sourceDigest: "602c64a1306ce2da60de25a0e48f7bde8b1e96a4d168a4d7dd35cbdf92174a6b"
+sourceDigest: "bccae5ec961d96cd29e4b5dbb1535e8ac888da0b8de733c73536ba3593977c86"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Does an established connection survive when someone unplugs the network cable? A person at the computer can see the loose plug. The remote host has only incoming packets and elapsed time to go on. Xiaolin breaks this familiar interview question into smaller ones. Does either end have data to send? Has either end enabled probes to check an idle connection?
+A server stops responding. Does the client see the same thing after a process crash, a power failure, and a disconnected cable? When a process exits, a running kernel can still close its sockets. After a power failure the peer may have only a missing acknowledgment or an unanswered probe to go on. An idle connection can retain its old state for a surprisingly long time.
 
-The opening articles follow a web request from name resolution to transmission by the network card. How a browser reuses connections and requests several resources at once provides a way into successive versions of HTTP. At the transport layer the same visit breaks down into a handshake, data transfer, and shutdown. By the time the collection returns to IP, readers can explain why a ping to the loopback address still works with the cable unplugged.
+Xiaolin starts with a URL and draws the route from the browser through the protocol stack to the network card. A page needs multiple resources, which makes connection reuse and concurrent requests useful ways to compare HTTP versions. In the transport chapters the arrows acquire sequence and acknowledgment numbers. Take away one arrow and the reader has to work out what happens next to a window, a queue, or a timer.
 
-Diagrams show ordinary exchanges as arrows in both directions. Take one arrow away and watch the remaining messages change the state at each end. During shutdown, suppose the last acknowledgment disappears. Following the timeline to see which side retransmits its FIN gives a concrete reason for the active closer to wait.
+Version 4.0 pairs interview questions with packet traces and returns to the loopback address to explain what remains reachable offline. Reading the diagrams requires separating behavior a protocol allows from a choice made by the system in one experiment. Queue limits and probe intervals can change what the observer sees.
 
-## Key Pillars
+## Mental Models
 
-- **Connection reuse** saves later HTTP requests the cost of establishing another connection. TCP keepalive probes serve a separate purpose by checking an idle peer.
-- **Byte numbering** places successive application writes in a continuous sequence. The acknowledgment number identifies the next byte the receiver expects.
-- **Receive windows** reflect available space. An application that delays reading can slow down the sender even on an uncongested network.
-- **Failure modes** determine what evidence reaches the peer. A kernel can handle open sockets after a process exits. A machine that loses power cannot send a final notification.
+- **Draw each peer separately**: Update the receiver when an arrow arrives. Leave facts the sender has yet to learn on the far side.
+- **Remove one packet**: Delete an acknowledgment from a normal exchange and identify the first timer to expire and the peer retaining the data.
+- **Locate the wait**: Separate time spent queueing requests, filling transport gaps, and processing application data during a page stall.
 
-## Distinctive Value & Scope
+## Core Theses
 
-These articles reward readers who supply the missing assumptions in a question and test predictions against captures. Individual pieces stand alone, so concepts recur in different settings. Record system parameters when reproducing an example, especially before treating an observed waiting time as a general rule.
+- **Reuse and probing serve different ends**: HTTP persistence lets requests share a connection. TCP keepalive probes an idle peer for a response.
+- **Delivery order constrains multiplexing**: HTTP/2 streams share a TCP byte sequence. Loss can delay later bytes belonging to other streams.
+- **Establishment can precede acceptance**: The kernel can queue an established connection before the server calls accept to take it.
+- **Acknowledgments have a boundary**: A TCP acknowledgment covers bytes at the receiving stack. The application may still have to read and process them.
+
+## Chapter Guide
+
+1. **Preface**: Introduces the intended audience, suggested reading order, and ways to report corrections.
+2. **Foundations (2.1–2.3)**: Connects the layered model, name resolution, and Linux packet handling through a page load.
+3. **HTTP (3.1–3.9)**: Compares reuse, handshake costs, and concurrency across HTTP versions before considering RPC and WebSocket.
+4. **TCP (4.1–4.18, 4.20–4.24)**: Moves from handshake queues, retransmission, and flow control to outages and reordered shutdowns, then tests assumptions with QUIC and listener experiments.
+5. **IP (5.1–5.3)**: Follows addressing and routing decisions to explain why loopback echo requests succeed offline.
+6. **Learning Notes (6.1–6.2)**: Offers a study sequence and advice on illustrating exchanges.
+7. **Acknowledgments and Support**: Discusses the drawings, credits contributing authors, and describes reader support.
