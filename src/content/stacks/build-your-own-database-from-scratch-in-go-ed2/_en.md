@@ -4,24 +4,44 @@ subtitle: "From B+Tree To SQL"
 oneLiner: "Build a database in Go and follow an update from a tree page through crash recovery, concurrent transactions, and SQL."
 prerequisites: "Familiarity with Go slices, callbacks, file operations, and binary search."
 readingApproach: "Implement splits, commits, and page reuse in order. Replay the two transactions in Chapter 12 while keeping an old snapshot open."
-sourceDigest: "5524889269e4a1c69405f23b1a3c45f56923fb24d5990f29c64686c691b0aa8f"
+sourceDigest: "27367e458feda748c6cbb03120b451a790a8a1b31e414db90e0a1636139e65b3"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Adding a few bytes to a record can overflow its page. Splitting the node changes a pointer in its parent, and the change can propagate all the way to the root. If the process dies halfway through writing those pages, where should the next reader start? Smith uses this question to connect file operations to database design.
+If a machine loses power halfway through a write, can the program still read the last committed value? The Go implementation copies a path through a tree from leaf to root. The old root still leads to a complete set of records. Once the new pages are durable, the program can publish their root in a metadata page. That small update changes which version of the entire tree a reader sees.
 
-The first implementation packs keys and values into fixed-size pages. Callbacks let the tree fetch, allocate, and release pages. Copying the path on an update lets two roots share untouched subtrees. Commit makes new pages durable before publishing the root in the metadata. Once the store starts recycling space, a page absent from the latest tree may still belong to an older reader.
+The same tree then stores relational tables. Primary key columns become the key and the remaining columns become the value. Prefixes give each table and index a distinct region of the key space. A numerical range must occupy a contiguous run of bytes, which takes some care with negative integers and variable-length strings. Once readers can hold older roots, even the decision to reuse a free page depends on transaction history.
 
-Tables and indexes share an ordered key space. The book builds a range scan interface well before introducing the parser that turns queries into operations on that interface. Tracing a conditional update back down the stack reveals how the executor locates a row and how a single logical change affects several index entries.
+The closing chapters connect scans, filters, and projections through iterators. Readers can follow a query down to individual pages and use the result as an embedded key-value store, a relational interface, or a small SQL-like language. A network service remains a follow-up exercise.
 
-## Key Pillars
+## Mental Models
 
-- **Page layout** uses offsets to locate variable-length records. A split must leave enough room for the actual bytes on each side.
-- **Ordered encoding** makes comparisons on bytes agree with numeric order, including the position of negative integers relative to positive ones.
-- **Transaction views** combine a snapshot with pending writes. A range scan merges two ordered iterators and suppresses keys marked for deletion.
-- **Read dependencies** can hide in a return value. Reporting whether a deletion succeeded tells the caller something about the previous state of the key.
+- **Follow durable pointers**: Stop before and after each flush and trace the tree reachable from the metadata page.
+- **Design keys from scans**: List the records a scan must visit together, then choose prefixes and column order to place them together.
+- **Trace one row**: Locate the transitions from bytes to columns, from candidates to matches, and from matches to output expressions.
 
-## Distinctive Value & Scope
+## Core Theses
 
-Testing tree operations alongside the ordering of durable writes makes it clear why each requires different evidence. The small query language keeps the storage mechanisms visible throughout. A full query optimizer and the fault testing needed to operate a production service lie beyond the implementation.
+- **Publication requires ordering**: Every page reachable through a newly published root must already be durable for recovery to work.
+- **Reclamation depends on readers**: A replaced page must remain intact while an older snapshot can still reach it.
+- **Indexes participate in commits**: Changing a column can require removing an old entry, inserting a new one, and updating the base record atomically.
+- **Iterators bound intermediate storage**: Pulling one row at a time lets a limit stop the underlying scan early.
+
+## Chapter Guide
+
+1. **Chapter 0 — Introduction**: Three design questions organize the project around durability, indexing, and relational access.
+2. **Chapter 1 — From Files To Databases**: Compare in-place writes, atomic renames, and append logs at each synchronization boundary.
+3. **Chapter 2 — Indexing Data Structures**: Compare hash tables, sorted arrays, trees, and log structures for lookups, scans, and updates.
+4. **Chapter 3 — B-Tree & Crash Recovery**: Map a balanced multiway tree to disk pages and preserve a recoverable old path.
+5. **Chapter 4 — B+Tree Node and Insertion**: Lay out headers, offsets, and records and split overflowing nodes by byte size.
+6. **Chapter 5 — B+Tree Deletion and Testing**: Merge neighboring nodes after deletion and test tree contents and ordering.
+7. **Chapter 6 — Append-Only KV Store**: Back the tree with a file and handle failures during the two stages of publication.
+8. **Chapter 7 — Free List: Recyle & Reuse**: Link free page numbers on disk and restrict which ones the current update can consume.
+9. **Chapter 8 — Tables on KV**: Store schemas and encode key and nonkey columns separately for row operations.
+10. **Chapter 9 — Range Queries**: Combine tree traversal with order-preserving encodings for bounded composite scans.
+11. **Chapter 10 — Secondary Indexes**: Store indexed fields with primary keys and follow them back to complete records.
+12. **Chapter 11 — Atomic Transactions**: Stage several key changes for a single commit or discard them together.
+13. **Chapter 12 — Concurrency Control**: Pin reader snapshots and consult commit history to detect writer conflicts.
+14. **Chapter 13 — SQL Parser**: Define the grammar and parse nested expressions and statements by recursive descent.
+15. **Chapter 14 — Query Language**: Chain iterators for range scans, filtering, offsets, limits, and expression evaluation.
