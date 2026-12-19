@@ -18,21 +18,21 @@ import {
 type LayoutMode = "tree" | "two-sided";
 
 const LIGHT_BRANCH_COLORS = [
-  "#2f6bc9", // cobalt ink
-  "#1d756d", // deep teal
-  "#b45339", // muted terracotta
-  "#6f508c", // plum slate
-  "#9c6d24", // warm ochre
-  "#3f7350", // pine sage
+  "#2563eb", // vivid cobalt blue
+  "#10b981", // bright emerald
+  "#f59e0b", // golden amber
+  "#ef4444", // coral red
+  "#8b5cf6", // vivid violet
+  "#06b6d4", // bright cyan
 ] as const;
 
 const DARK_BRANCH_COLORS = [
-  "#7cb5ee", // sky slate
-  "#5ec9be", // seafoam
-  "#e59279", // soft coral
-  "#c1a2df", // lavender
-  "#e0bd6d", // amber sand
-  "#84c496", // mint sage
+  "#60a5fa", // bright sky blue
+  "#34d399", // luminous emerald
+  "#fbbf24", // warm sun gold
+  "#fb7185", // bright coral rose
+  "#a78bfa", // luminous violet
+  "#22d3ee", // electric cyan
 ] as const;
 
 const FONT_FAMILY =
@@ -40,7 +40,8 @@ const FONT_FAMILY =
 const CODE_FONT_FAMILY =
   'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace';
 
-const FOLD_RADIUS = 4.2;
+const FOLD_RADIUS = 4.6;
+const OUTGOING_OFFSET = 2;
 
 function getColorScheme(): "light" | "dark" {
   return document.documentElement.getAttribute("data-theme") === "dark"
@@ -49,10 +50,10 @@ function getColorScheme(): "light" | "dark" {
 }
 
 function strokeWidthForDepth(depth: number): number {
-  if (depth <= 0) return 1.4;
-  if (depth === 1) return 2.0;
-  if (depth === 2) return 1.45;
-  return 1.1;
+  if (depth <= 0) return 2.2;
+  if (depth === 1) return 3.6;
+  if (depth === 2) return 2.6;
+  return 1.9;
 }
 
 function sCurve(from: Anchor, to: Anchor): string {
@@ -146,7 +147,7 @@ function createEditorialTheme(root: MarkmapNode): Theme {
     codeFontFamily: CODE_FONT_FAMILY,
     textFill: "var(--mm-text)",
     node: {
-      padding: [4, 10, 5, 10],
+      padding: [4, 9, 4, 9],
       minHeight: 28,
       textAlign: (ctx: NodeContext) =>
         ctx.depth === 0 ? "center" : alignFor(ctx.direction),
@@ -160,51 +161,51 @@ function createEditorialTheme(root: MarkmapNode): Theme {
               y: 0,
               w: box.width,
               h: box.height,
-              r: 6,
+              r: 7,
               fill: "var(--mm-root-bg)",
               stroke: color,
-              strokeWidth: 1.4,
+              strokeWidth: 1.8,
             },
           ];
         }
 
-        const sw = strokeWidthForDepth(ctx.depth);
-        const y = box.height - 0.5;
-        const cx = ctx.direction === "left" ? 0 : box.width;
-        const underline = {
-          kind: "path" as const,
-          d: `M0,${y}H${box.width}`,
-          stroke: color,
-          strokeWidth: sw,
-        };
+        // Endpoint-label style: text sits at the tip of the incoming branch curve
+        // with no underline beneath it; collapsible parents display a colored dot
+        // at their outgoing endpoint where child branches radiate out.
+        if (!ctx.hasChildren) return [];
 
-        if (!ctx.hasChildren) return [underline];
-
+        const cy = box.height / 2;
+        const cx =
+          ctx.direction === "left"
+            ? -OUTGOING_OFFSET
+            : box.width + OUTGOING_OFFSET;
         return [
-          underline,
           {
             kind: "rect" as const,
             x: cx - FOLD_RADIUS,
-            y: y - FOLD_RADIUS,
+            y: cy - FOLD_RADIUS,
             w: FOLD_RADIUS * 2,
             h: FOLD_RADIUS * 2,
             r: FOLD_RADIUS,
             fill: ctx.folded ? color : "var(--mm-toggle-bg)",
             stroke: color,
-            strokeWidth: 1.5,
+            strokeWidth: 2,
           },
         ];
       },
       anchor(rect: Rect, side: Anchor["side"], ctx: NodeContext): Anchor {
-        const y =
-          ctx.depth === 0
-            ? rect.y + rect.height / 2
-            : rect.y + rect.height - 0.5;
-        if (side === "left") {
-          return { x: rect.x, y, side };
-        }
-        if (side === "right") {
-          return { x: rect.x + rect.width, y, side };
+        const y = rect.y + rect.height / 2;
+        if (ctx.depth === 0) {
+          if (side === "left") return { x: rect.x, y, side };
+          if (side === "right") return { x: rect.x + rect.width, y, side };
+        } else {
+          const offset = side === ctx.direction ? OUTGOING_OFFSET : 0;
+          if (side === "left") {
+            return { x: rect.x - offset, y, side };
+          }
+          if (side === "right") {
+            return { x: rect.x + rect.width + offset, y, side };
+          }
         }
         const center: Point = {
           x: rect.x + rect.width / 2,
@@ -332,8 +333,8 @@ function mountMindmap(container: HTMLElement): void {
     theme,
     layout: layoutMode === "two-sided" ? twoSidedLayout : treeLayout,
     colorScheme: getColorScheme(),
-    levelGap: 62,
-    siblingGap: 11,
+    levelGap: 72,
+    siblingGap: 12,
     wrapWidth: english ? 280 : 275,
     fitPadding: 28,
     fitMaxScale: 1.15,

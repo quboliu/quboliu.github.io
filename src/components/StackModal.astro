@@ -250,6 +250,12 @@ const english = locale === "en";
 
     function syncActiveJumpFromScroll() {
       if (sectionNodes.length === 0) return;
+      const atBottom =
+        bodyEl!.scrollTop + bodyEl!.clientHeight >= bodyEl!.scrollHeight - 8;
+      if (atBottom) {
+        setActiveJump(sectionNodes.length - 1);
+        return;
+      }
       const containerTop = bodyEl!.getBoundingClientRect().top;
       let activeIdx = 0;
       for (let i = 0; i < sectionNodes.length; i++) {

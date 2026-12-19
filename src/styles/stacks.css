@@ -851,7 +851,7 @@ html.stack-mindmap-fullscreen {
 }
 
 .stack-mindmap {
-  margin: 0 0 2.15rem;
+  margin: 2.35rem 0 0;
 }
 
 .stack-mindmap__header {
@@ -953,6 +953,11 @@ html.stack-mindmap-fullscreen {
   height: 100%;
   user-select: none;
   touch-action: pan-y;
+}
+
+.stack-mindmap__svg path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .stack-mindmap__hint {

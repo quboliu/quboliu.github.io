@@ -40,10 +40,10 @@ const mindmapMarkdown = fs.existsSync(mindmapPath)
   ? fs.readFileSync(mindmapPath, "utf8").trim()
   : "";
 const sectionHeadings = [
+  ...headings.filter(h => h.depth === 2),
   ...(mindmapMarkdown
     ? [{ slug: "mindmap", text: english ? "Mind Map" : "思维导图" }]
     : []),
-  ...headings.filter(h => h.depth === 2),
 ];
 
 const {
@@ -266,6 +266,9 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
   }
 
   <div class="stack-sheet__body">
+    <div class="app-prose stack-prose max-w-none" lang={proseLang}>
+      <Content />
+    </div>
     {
       mindmapMarkdown && (
         <StackMindmap
@@ -275,9 +278,6 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
         />
       )
     }
-    <div class="app-prose stack-prose max-w-none" lang={proseLang}>
-      <Content />
-    </div>
   </div>
 
   {
