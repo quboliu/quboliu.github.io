@@ -3,24 +3,33 @@ title: "A Beginner’s Operating System Dream"
 oneLiner: "Build a tiny kernel twice, first in assembly and then with C, to inspect startup and interrupt handling."
 prerequisites: "Ability to read simple C programs and willingness to work through hexadecimal addresses and register values."
 readingApproach: "Compare the timer interrupt entries in Parts One and Three. Mark the stack contents before and after the call into C."
-sourceDigest: "e5f4a181311d1ff26b8e71317147baaefc1c01b34591a4c568a872b289918b75"
+sourceDigest: "5d18745ddf0240b65e1a77c8a8d27dca611420d68798ba37e631aeea39e8d099"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Where do you put a greeting program on a machine with no operating system, and who executes its first instruction? Li Zhiqiang starts at the power button and follows a traditional PC boot sequence until the problem fits into one sector. Once the expected characters appear on screen, there is a way to tell whether execution reached a particular point.
+Two tasks take turns printing characters. Press a key and one stops. Press it again and the task resumes. Even this modest demonstration requires the kernel to remember where each task left off and to let both timer and keyboard interrupts influence what runs next. SnailOS makes the decisions of a small scheduler visible on the screen.
 
-Part One builds a kernel prototype in assembly. Exceptions, timer ticks, and keyboard interrupts introduce the need to suspend execution, handle an event, and return. Part Two sets up a development environment on Windows and uses GRUB 2 to load the kernel. Part Three revisits familiar features with a mixture of assembly and C.
+Part A starts with a boot sector and builds up the assembly program through segment descriptors, protected mode, display routines, interrupts, and task switching. Part B pauses kernel development to set up tools and boot media on Windows. Part C repeats the experiment with C taking over some of the logic while assembly handles the low-level entry points. Comparing the two listings reveals which stack operations the compiler now performs on the programmer’s behalf.
 
-Implementing a feature twice reveals what the compiler takes over. Lay the two interrupt entries side by side. Circle what the processor pushes automatically and mark the registers saved explicitly by the entry code. By the time an ordinary function call becomes possible, an assembly routine has already prepared the environment the function expects.
+The author closes with two unresolved general protection faults. One occurs under repeated keyboard input and the other when task zero is selected for suspension. The book leaves their causes open. Alternating characters on the screen establish that some sequences of events work, leaving other interleavings to be investigated.
 
-## Key Pillars
+## Mental Models
 
-- **The boot sector** holds just 512 bytes. Compare its load address with the origin used by the assembler to check where data references land.
-- **Exception entries** direct the processor to a designated routine. Identify the exception number first, then work back to the instruction that triggered it.
-- **Timer interrupts** provide periodic observation points in running code. The delay example in Part Three increments a counter once every thirty timer interrupts.
-- **Keyboard input** begins with scan codes. Pressing and releasing a key can both generate data, which the handler must distinguish before displaying a character.
+- **Read the schedule on screen**: Give each task a distinctive character and watch which ones run after an interrupt.
+- **Account for the stack**: Sketch the stack at assembly entry, at the call into C, and on interrupt return.
+- **Follow the image update**: Trace the object files into the virtual disk and check that the emulator boots the kernel just built.
+- **Compare implementations**: Locate the same hardware action in both listings to separate processor requirements from language conventions.
 
-## Distinctive Value & Scope
+## Core Theses
 
-These self-study notes preserve the author’s experiments with tools and conjectures, making them easy to retrace. SnailOS 0.00 demonstrates a kernel prototype. Treat the author’s guesses about early hardware history separately from behavior that the experiments let you observe.
+- **Load addresses matter**: A mismatch between assumed and actual placement can send data references to the wrong bytes.
+- **Selectors need tables**: The selected descriptor supplies the bounds and access rights of a segment.
+- **Suspension can preserve state**: Temporarily removing a task state segment pointer from consideration leaves the saved context available for resumption.
+- **Interrupts have a return protocol**: After a C routine returns, the assembly wrapper still has to restore the interrupted context.
+
+## Chapter Guide
+
+1. **Part A — Building an Operating System Prototype in Assembly**: Build from boot code to timer-driven scheduling and change task eligibility with keyboard input.
+2. **Part B — Setting Up the Desired Development Environment on Windows**: Prepare the tools and GRUB menu that make the compiled kernel bootable. Follow the Makefile as objcopy converts the kernel format, WinImage updates the virtual disk, and Bochs starts the guest.
+3. **Part C — Switching to Mixed Assembly and C Programming**: Trace calls across the assembly and C boundary in the revised interrupt and task code, then follow myprintf as it reads variable arguments, converts numbers, and emits individual characters under the assumed calling convention.
