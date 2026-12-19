@@ -9,7 +9,8 @@ import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
 import InfinitePostList from "@/components/InfinitePostList.astro";
 import StacksViewNavigation from "@/components/StacksViewNavigation.astro";
-import StackCard from "@/components/StackCard.astro";
+import StackMiniCard from "@/components/StackMiniCard.astro";
+import StackModal from "@/components/StackModal.astro";
 import { getSortedStacks } from "@/utils/getSortedStacks";
 import { getEditionLocale } from "@/utils/contentEdition";
 import { useTranslations } from "@/i18n";
@@ -17,7 +18,7 @@ import config from "@/config";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const stacks = getSortedStacks(await getCollection("stacks"));
-  return paginate(stacks, { pageSize: 10 });
+  return paginate(stacks, { pageSize: 20 });
 }) satisfies GetStaticPaths;
 
 const { page } = Astro.props;
@@ -27,7 +28,7 @@ const t = useTranslations(locale);
 
 const pageDesc = english
   ? t.pages.stacksDesc
-  : "个人藏书的结构化开篇摘要卡片——随新书入库持续追加。";
+  : "个人藏书的结构化开篇摘要卡片——点击卡片在原地展开完整书摘，随新书入库持续追加。";
 ---
 
 <Layout
@@ -44,25 +45,23 @@ const pageDesc = english
     <p class="text-muted-foreground mb-5 font-mono text-xs tabular-nums">
       {
         english
-          ? `${page.total} ${page.total === 1 ? "book" : "books"} cataloged · newest first`
-          : `已收录 ${page.total} 本书籍摘要卡 · 按追加时间倒序`
+          ? `${page.total} ${page.total === 1 ? "book" : "books"} in the stacks · click any card to read`
+          : `已收录 ${page.total} 本书籍 · 按追加时间倒序 · 点击卡片原地展开`
       }
     </p>
 
     <InfinitePostList nextUrl={page.url.next}>
-      <div data-post-list class="space-y-8">
+      <div data-post-list class="stack-gallery-grid">
         {
           page.data.map(({ entry, sequenceLabel }) => (
-            <StackCard
-              entry={entry}
-              sequenceLabel={sequenceLabel}
-              mode="feed"
-            />
+            <StackMiniCard entry={entry} sequenceLabel={sequenceLabel} />
           ))
         }
       </div>
     </InfinitePostList>
   </Main>
+
+  <StackModal />
 
   <Pagination id="post-pagination" {page} />
 

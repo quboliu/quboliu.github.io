@@ -1,0 +1,305 @@
+---
+import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import IconX from "@/assets/icons/IconX.svg";
+import { getEditionLocale } from "@/utils/contentEdition";
+
+const locale = getEditionLocale(Astro.url.pathname);
+const english = locale === "en";
+---
+
+<dialog
+  id="stack-modal"
+  data-stack-modal
+  aria-labelledby="stack-modal-title"
+  class="stack-modal"
+>
+  <div class="stack-modal__panel">
+    <div class="stack-modal__bar">
+      <div class="flex min-w-0 flex-wrap items-center gap-2">
+        <span
+          data-stack-modal-number
+          class="text-muted-foreground font-mono text-xs tabular-nums"></span>
+        <a data-stack-modal-category href="#" class="stack-category-pill hidden"
+        ></a>
+        <span
+          data-stack-modal-date
+          class="text-muted-foreground font-mono text-xs tabular-nums max-sm:hidden"
+        ></span>
+      </div>
+
+      <div class="flex shrink-0 items-center gap-1">
+        <button
+          type="button"
+          data-stack-modal-prev
+          class="stack-modal__icon-btn"
+          aria-label={english ? "Previous book" : "上一本书"}
+          title={english ? "Previous (←)" : "上一本 (←)"}
+        >
+          <IconArrowLeft class="size-4" />
+        </button>
+        <button
+          type="button"
+          data-stack-modal-next
+          class="stack-modal__icon-btn"
+          aria-label={english ? "Next book" : "下一本书"}
+          title={english ? "Next (→)" : "下一本 (→)"}
+        >
+          <IconArrowRight class="size-4" />
+        </button>
+        <a
+          data-stack-modal-permalink
+          href="#"
+          class="stack-modal__permalink"
+          title={english ? "Open standalone page" : "打开独立书页"}
+        >
+          {english ? "Page ↗" : "独立页 ↗"}
+        </a>
+        <button
+          type="button"
+          data-stack-modal-close
+          class="stack-modal__icon-btn"
+          aria-label={english ? "Close" : "关闭"}
+          title={english ? "Close (Esc)" : "关闭 (Esc)"}
+        >
+          <IconX class="size-4" />
+        </button>
+      </div>
+    </div>
+
+    <div data-stack-modal-body class="stack-modal__scroll"></div>
+  </div>
+</dialog>
+
+<script>
+  let stackModalController: AbortController | undefined;
+
+  function initStackModal() {
+    stackModalController?.abort();
+    stackModalController = new AbortController();
+
+    const dialog =
+      document.querySelector<HTMLDialogElement>("[data-stack-modal]");
+    if (!dialog) return;
+
+    const bodyEl = dialog.querySelector<HTMLElement>("[data-stack-modal-body]");
+    const numberEl = dialog.querySelector<HTMLElement>(
+      "[data-stack-modal-number]"
+    );
+    const dateEl = dialog.querySelector<HTMLElement>("[data-stack-modal-date]");
+    const categoryEl = dialog.querySelector<HTMLAnchorElement>(
+      "[data-stack-modal-category]"
+    );
+    const permalinkEl = dialog.querySelector<HTMLAnchorElement>(
+      "[data-stack-modal-permalink]"
+    );
+    const prevBtn = dialog.querySelector<HTMLButtonElement>(
+      "[data-stack-modal-prev]"
+    );
+    const nextBtn = dialog.querySelector<HTMLButtonElement>(
+      "[data-stack-modal-next]"
+    );
+    const closeBtn = dialog.querySelector<HTMLButtonElement>(
+      "[data-stack-modal-close]"
+    );
+
+    if (
+      !bodyEl ||
+      !numberEl ||
+      !dateEl ||
+      !categoryEl ||
+      !permalinkEl ||
+      !prevBtn ||
+      !nextBtn ||
+      !closeBtn
+    ) {
+      return;
+    }
+
+    const { signal } = stackModalController;
+    let activeCard: HTMLElement | null = null;
+    let lastFocused: HTMLElement | null = null;
+
+    const getCards = () =>
+      Array.from(document.querySelectorAll<HTMLElement>("[data-stack-card]"));
+
+    function setScrollLock(locked: boolean) {
+      document.documentElement.classList.toggle("stack-modal-open", locked);
+    }
+
+    function updateNavButtons() {
+      const cards = getCards();
+      const index = activeCard ? cards.indexOf(activeCard) : -1;
+      prevBtn!.disabled = index <= 0;
+      nextBtn!.disabled = index < 0 || index >= cards.length - 1;
+    }
+
+    function renderCard(card: HTMLElement, syncHash = true) {
+      const template = card.querySelector<HTMLTemplateElement>(
+        "template[data-stack-detail]"
+      );
+      if (!template) return false;
+
+      activeCard = card;
+      numberEl!.textContent = card.dataset.stackNumber ?? "";
+      dateEl!.textContent = card.dataset.stackDate ?? "";
+
+      const categoryName = card.dataset.stackCategory ?? "";
+      const categoryHref = card.dataset.stackCategoryHref ?? "#";
+      if (categoryName) {
+        categoryEl!.textContent = categoryName;
+        categoryEl!.href = categoryHref;
+        categoryEl!.classList.remove("hidden");
+      } else {
+        categoryEl!.classList.add("hidden");
+      }
+
+      permalinkEl!.href = card.dataset.stackUrl ?? "#";
+      bodyEl!.replaceChildren(template.content.cloneNode(true));
+      bodyEl!.scrollTop = 0;
+      updateNavButtons();
+
+      const workId = card.dataset.stackCard;
+      if (syncHash && workId && location.hash !== `#${workId}`) {
+        history.replaceState(null, "", `#${workId}`);
+      }
+
+      return true;
+    }
+
+    function openCard(card: HTMLElement, syncHash = true) {
+      if (!renderCard(card, syncHash)) return;
+      if (!dialog!.open) {
+        lastFocused =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+        setScrollLock(true);
+        dialog!.showModal();
+        closeBtn!.focus({ preventScroll: true });
+      }
+    }
+
+    function closeModal(clearHash = true) {
+      if (dialog!.open) {
+        dialog!.close();
+      }
+      setScrollLock(false);
+      if (clearHash && activeCard) {
+        const workId = activeCard.dataset.stackCard;
+        if (workId && location.hash === `#${workId}`) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      }
+      activeCard = null;
+      lastFocused?.focus({ preventScroll: true });
+      lastFocused = null;
+    }
+
+    function stepCard(delta: number) {
+      if (!activeCard) return;
+      const cards = getCards();
+      const index = cards.indexOf(activeCard);
+      const target = cards[index + delta];
+      if (target) {
+        renderCard(target, true);
+      }
+    }
+
+    document.addEventListener(
+      "click",
+      event => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const trigger = target.closest<HTMLElement>("[data-stack-trigger]");
+        if (trigger) {
+          const card = trigger.closest<HTMLElement>("[data-stack-card]");
+          if (card) {
+            event.preventDefault();
+            openCard(card, true);
+          }
+          return;
+        }
+
+        const card = target.closest<HTMLElement>("[data-stack-card]");
+        if (card && !target.closest("a, button")) {
+          openCard(card, true);
+        }
+      },
+      { signal }
+    );
+
+    closeBtn.addEventListener("click", () => closeModal(true), { signal });
+    prevBtn.addEventListener("click", () => stepCard(-1), { signal });
+    nextBtn.addEventListener("click", () => stepCard(1), { signal });
+
+    dialog.addEventListener(
+      "click",
+      event => {
+        if (event.target === dialog) {
+          closeModal(true);
+        }
+      },
+      { signal }
+    );
+
+    dialog.addEventListener(
+      "close",
+      () => {
+        setScrollLock(false);
+        if (activeCard) {
+          const workId = activeCard.dataset.stackCard;
+          if (workId && location.hash === `#${workId}`) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        }
+        activeCard = null;
+        lastFocused?.focus({ preventScroll: true });
+        lastFocused = null;
+      },
+      { signal }
+    );
+
+    dialog.addEventListener(
+      "keydown",
+      event => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          stepCard(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          stepCard(1);
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener("post-feed:appended", updateNavButtons, {
+      signal,
+    });
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        setScrollLock(false);
+      },
+      { signal }
+    );
+
+    function openFromHash() {
+      const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (!hash) return;
+      const card = getCards().find(el => el.dataset.stackCard === hash);
+      if (card) {
+        openCard(card, false);
+      }
+    }
+
+    window.addEventListener("hashchange", openFromHash, { signal });
+    openFromHash();
+  }
+
+  document.addEventListener("astro:page-load", initStackModal);
+  initStackModal();
+</script>

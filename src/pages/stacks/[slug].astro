@@ -5,7 +5,7 @@ import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Footer from "@/components/Footer.astro";
-import StackCard from "@/components/StackCard.astro";
+import StackDetailContent from "@/components/StackDetailContent.astro";
 import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import {
@@ -75,7 +75,7 @@ const olderTitle = older
     data-pagefind-body
   >
     <div class="w-full">
-      <StackCard
+      <StackDetailContent
         entry={item.entry}
         sequenceLabel={item.sequenceLabel}
         mode="detail"

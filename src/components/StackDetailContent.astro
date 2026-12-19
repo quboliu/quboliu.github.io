@@ -13,10 +13,10 @@ import { toTransitionName } from "@/utils/toTransitionName";
 type Props = {
   entry: CollectionEntry<"stacks">;
   sequenceLabel: string;
-  mode?: "feed" | "detail";
+  mode?: "modal" | "detail";
 };
 
-const { entry, sequenceLabel, mode = "feed" } = Astro.props;
+const { entry, sequenceLabel, mode = "detail" } = Astro.props;
 const locale = getEditionLocale(Astro.url.pathname);
 const english = locale === "en";
 
@@ -102,44 +102,41 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
 ---
 
 <article
-  id={`stack-${workId}`}
+  id={mode === "detail" ? `stack-${workId}` : undefined}
   class:list={[
-    "stack-card",
-    mode === "detail" ? "stack-card--detail" : "stack-card--feed",
+    "stack-sheet",
+    mode === "modal" ? "stack-sheet--modal" : "stack-sheet--detail",
   ]}
 >
-  <header class="stack-card__header">
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-2">
-        {
-          category && (
-            <a href={categoryHref} class="stack-category-pill">
-              {category.name}
+  <header class="stack-sheet__header">
+    {
+      mode === "detail" && (
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            {category && (
+              <a href={categoryHref} class="stack-category-pill">
+                {category.name}
+              </a>
+            )}
+            {updatedDate && (
+              <span class="text-muted-foreground font-mono text-xs tabular-nums">
+                {english ? `Updated ${updatedDate}` : `更新于 ${updatedDate}`}
+              </span>
+            )}
+          </div>
+          <div class="text-muted-foreground flex items-center gap-2 font-mono text-xs tabular-nums">
+            <a
+              href={detailHref}
+              class="text-muted-foreground hover:text-accent no-underline hover:underline"
+            >
+              {catalogNumber}
             </a>
-          )
-        }
-        {
-          updatedDate && (
-            <span class="text-muted-foreground font-mono text-xs tabular-nums">
-              {english ? `Updated ${updatedDate}` : `更新于 ${updatedDate}`}
-            </span>
-          )
-        }
-      </div>
-
-      <div
-        class="text-muted-foreground flex items-center gap-2 font-mono text-xs tabular-nums"
-      >
-        <a
-          href={mode === "feed" ? detailHref : `#stack-${workId}`}
-          class="text-muted-foreground hover:text-accent no-underline hover:underline"
-        >
-          {catalogNumber}
-        </a>
-        <span aria-hidden="true">·</span>
-        <time datetime={addedDatetime.toISOString()}>{addedDate}</time>
-      </div>
-    </div>
+            <span aria-hidden="true">·</span>
+            <time datetime={addedDatetime.toISOString()}>{addedDate}</time>
+          </div>
+        </div>
+      )
+    }
 
     <div
       class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
@@ -155,14 +152,11 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
                 {title}
               </h1>
             ) : (
-              <h2 class="text-heading text-xl leading-snug font-bold tracking-[-0.01em] sm:text-[1.35rem]">
-                <a
-                  href={detailHref}
-                  style={{ viewTransitionName: toTransitionName(workId) }}
-                  class="text-heading hover:text-accent no-underline hover:underline"
-                >
-                  {title}
-                </a>
+              <h2
+                id="stack-modal-title"
+                class="text-heading text-xl leading-snug font-bold tracking-[-0.01em] sm:text-[1.5rem]"
+              >
+                {title}
               </h2>
             )
           }
@@ -219,61 +213,41 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
     </p>
   </header>
 
-  <div class="stack-card__body">
+  <div class="stack-sheet__body">
     <div class="app-prose stack-prose max-w-none" lang={proseLang}>
       <Content />
     </div>
   </div>
 
   {
-    (hasReadingGuide || mode === "feed") && (
-      <footer class="stack-card__footer">
-        {hasReadingGuide && (
-          <dl class="stack-guide" lang={proseLang}>
-            {prerequisites && (
-              <div class="stack-guide__row">
-                <dt>{english ? "Prerequisites" : "前置基础"}</dt>
-                <dd>{prerequisites}</dd>
-              </div>
-            )}
-            {readingApproach && (
-              <div class="stack-guide__row">
-                <dt>{english ? "How to read" : "建议读法"}</dt>
-                <dd>{readingApproach}</dd>
-              </div>
-            )}
-            {resolvedRelatedPosts.length > 0 && (
-              <div class="stack-guide__row">
-                <dt>{english ? "Related posts" : "站内关联"}</dt>
-                <dd class="flex flex-wrap items-center gap-1.5">
-                  {resolvedRelatedPosts.map(post => (
-                    <a href={post.href} class="stack-related-chip">
-                      {post.title}
-                    </a>
-                  ))}
-                </dd>
-              </div>
-            )}
-          </dl>
-        )}
-
-        {mode === "feed" && (
-          <div
-            class:list={[
-              "flex justify-end",
-              {
-                "border-border/70 mt-3.5 border-t pt-3": hasReadingGuide,
-              },
-            ]}
-          >
-            <a
-              href={detailHref}
-              class="text-accent text-xs font-medium no-underline hover:underline"
-            >
-              {english ? "Open standalone card →" : "进入独立书页 →"}
-            </a>
-          </div>
-        )}
+    hasReadingGuide && (
+      <footer class="stack-sheet__footer">
+        <dl class="stack-guide" lang={proseLang}>
+          {prerequisites && (
+            <div class="stack-guide__row">
+              <dt>{english ? "Prerequisites" : "前置基础"}</dt>
+              <dd>{prerequisites}</dd>
+            </div>
+          )}
+          {readingApproach && (
+            <div class="stack-guide__row">
+              <dt>{english ? "How to read" : "建议读法"}</dt>
+              <dd>{readingApproach}</dd>
+            </div>
+          )}
+          {resolvedRelatedPosts.length > 0 && (
+            <div class="stack-guide__row">
+              <dt>{english ? "Related posts" : "站内关联"}</dt>
+              <dd class="flex flex-wrap items-center gap-1.5">
+                {resolvedRelatedPosts.map(post => (
+                  <a href={post.href} class="stack-related-chip">
+                    {post.title}
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )}
+        </dl>
       </footer>
     )
   }

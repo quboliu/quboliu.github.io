@@ -7,12 +7,10 @@ import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import AreaNavigation from "@/components/AreaNavigation.astro";
 import StacksViewNavigation from "@/components/StacksViewNavigation.astro";
+import StackMiniCard from "@/components/StackMiniCard.astro";
+import StackModal from "@/components/StackModal.astro";
 import { getStackCategories } from "@/data/stackCategories";
-import {
-  getEnglishStack,
-  getSortedStacks,
-  getStackUrl,
-} from "@/utils/getSortedStacks";
+import { getSortedStacks } from "@/utils/getSortedStacks";
 import { getEditionLocale } from "@/utils/contentEdition";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -23,30 +21,10 @@ const t = useTranslations(locale);
 
 const allStacks = getSortedStacks(await getCollection("stacks"));
 
-const localizedStacks = await Promise.all(
-  allStacks.map(async item => {
-    const englishEdition = english
-      ? await getEnglishStack(item.entry.id)
-      : undefined;
-    if (english && !englishEdition) {
-      throw new Error(`Missing English stack card for ${item.entry.id}`);
-    }
-    return {
-      ...item,
-      displayTitle: englishEdition?.data.title ?? item.entry.data.title,
-      titleZh: !english ? item.entry.data.titleZh : undefined,
-      oneLiner: englishEdition?.data.oneLiner ?? item.entry.data.oneLiner,
-      href: getStackUrl(item.entry.id, locale),
-    };
-  })
-);
-
 const categories = getStackCategories(english)
   .map(category => ({
     ...category,
-    books: localizedStacks.filter(
-      item => item.entry.data.category === category.slug
-    ),
+    books: allStacks.filter(item => item.entry.data.category === category.slug),
   }))
   .filter(category => category.books.length > 0)
   .sort((a, b) => b.books.length - a.books.length || a.order - b.order);
@@ -59,7 +37,7 @@ const categoryLinks = categories.map(({ slug, name, books }) => ({
 
 const pageDesc = english
   ? t.pages.stacksCategoriesDesc
-  : "按学科门类检索个人书库中的书籍摘要卡片。";
+  : "按学科门类陈列个人书库中的书籍摘要卡——点击任意卡片在原地展开详情。";
 ---
 
 <Layout
@@ -76,7 +54,7 @@ const pageDesc = english
     <div class="xl:archive-filter-columns grid gap-8">
       <AreaNavigation areas={categoryLinks} />
 
-      <div class="mx-auto w-full max-w-[800px] min-w-0 space-y-12 xl:mx-0">
+      <div class="min-w-0 space-y-12">
         {
           categories.map(category => (
             <section
@@ -101,54 +79,23 @@ const pageDesc = english
                 </p>
               </header>
 
-              <ul class="space-y-3 p-0" role="list">
-                {category.books.map(book => (
-                  <li class="stack-catalog-item">
-                    <div class="flex items-baseline justify-between gap-3">
-                      <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                          <a
-                            href={book.href}
-                            class="text-heading hover:text-accent font-semibold no-underline hover:underline"
-                          >
-                            {book.displayTitle}
-                          </a>
-                          {book.titleZh &&
-                            book.titleZh !== book.displayTitle && (
-                              <span class="text-muted-foreground text-sm">
-                                {book.titleZh}
-                              </span>
-                            )}
-                        </div>
-                        <p class="text-muted-foreground mt-0.5 text-xs">
-                          {book.entry.data.authors.join(", ")}
-                          {book.entry.data.edition
-                            ? ` · ${book.entry.data.edition}`
-                            : ""}
-                          {book.entry.data.year
-                            ? ` · ${book.entry.data.year}`
-                            : ""}
-                        </p>
-                      </div>
-                      <span class="text-muted-foreground shrink-0 font-mono text-xs tabular-nums">
-                        {book.sequenceLabel.replace(/^#/, "№ ")}
-                      </span>
-                    </div>
-                    <p
-                      class="text-foreground/90 mt-2 text-sm leading-relaxed"
-                      lang={english ? "en" : "zh-CN"}
-                    >
-                      {book.oneLiner}
-                    </p>
-                  </li>
+              <div class="stack-gallery-grid">
+                {category.books.map(({ entry, sequenceLabel }) => (
+                  <StackMiniCard
+                    entry={entry}
+                    sequenceLabel={sequenceLabel}
+                    showCategory={false}
+                  />
                 ))}
-              </ul>
+              </div>
             </section>
           ))
         }
       </div>
     </div>
   </Main>
+
+  <StackModal />
 
   <Footer />
 </Layout>

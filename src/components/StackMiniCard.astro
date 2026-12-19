@@ -1,0 +1,132 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import StackDetailContent from "@/components/StackDetailContent.astro";
+import { getStackCategoryBySlug } from "@/data/stackCategories";
+import { getEditionLocale } from "@/utils/contentEdition";
+import { toPostDate } from "@/utils/formatPostDate";
+import { getEnglishStack, getStackUrl } from "@/utils/getSortedStacks";
+
+type Props = {
+  entry: CollectionEntry<"stacks">;
+  sequenceLabel: string;
+  showCategory?: boolean;
+};
+
+const { entry, sequenceLabel, showCategory = true } = Astro.props;
+const locale = getEditionLocale(Astro.url.pathname);
+const english = locale === "en";
+
+const englishEdition = english ? await getEnglishStack(entry.id) : undefined;
+if (english && !englishEdition) {
+  throw new Error(`Missing English stack card for ${entry.id}`);
+}
+
+const {
+  workId,
+  title: originalTitle,
+  titleZh,
+  authors,
+  publisher,
+  year,
+  edition,
+  category: categorySlug,
+  addedDatetime,
+  oneLiner: originalOneLiner,
+  timezone,
+} = entry.data;
+
+const title = englishEdition?.data.title ?? originalTitle;
+const oneLiner = englishEdition?.data.oneLiner ?? originalOneLiner;
+const category = getStackCategoryBySlug(categorySlug, english);
+const categoryHref = `${getRelativeLocaleUrl(locale, "stacks/categories")}#area-${categorySlug}`;
+const detailHref = getStackUrl(entry.id, locale);
+const addedDate = toPostDate(addedDatetime, timezone).format("YYYY-MM-DD");
+const catalogNumber = sequenceLabel.replace(/^#/, "№ ");
+const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
+const proseLang = english ? "en" : "zh-CN";
+
+const editionTag = [edition, year ? String(year) : undefined]
+  .filter(Boolean)
+  .join(" · ");
+const shortPub = [publisher, editionTag].filter(Boolean).join(" · ");
+---
+
+<article
+  class="stack-mini-card group"
+  data-stack-card={workId}
+  data-stack-number={catalogNumber}
+  data-stack-date={addedDate}
+  data-stack-category={category?.name ?? ""}
+  data-stack-category-href={categoryHref}
+  data-stack-url={detailHref}
+  data-stack-title={title}
+>
+  <div class="stack-mini-card__top">
+    {
+      showCategory && category ? (
+        <a href={categoryHref} class="stack-category-pill relative z-10">
+          {category.name}
+        </a>
+      ) : (
+        <span class="text-muted-foreground font-mono text-xs tabular-nums">
+          {addedDate}
+        </span>
+      )
+    }
+
+    <span class="text-muted-foreground font-mono text-xs tabular-nums">
+      {catalogNumber}
+    </span>
+  </div>
+
+  <div class="stack-mini-card__main">
+    <h3 class="stack-mini-card__title">
+      <button
+        type="button"
+        data-stack-trigger
+        class="stack-mini-card__trigger"
+        aria-haspopup="dialog"
+      >
+        {title}
+      </button>
+    </h3>
+
+    {
+      showAlternateZh && (
+        <p class="stack-mini-card__zh" lang="zh-CN">
+          {titleZh}
+        </p>
+      )
+    }
+
+    <p class="stack-mini-card__authors">
+      <span>{authors.join(", ")}</span>
+      {shortPub && <span class="opacity-75"> · {shortPub}</span>}
+    </p>
+  </div>
+
+  <p class="stack-mini-card__thesis" lang={proseLang}>
+    {oneLiner}
+  </p>
+
+  <div class="stack-mini-card__bottom">
+    <time
+      datetime={addedDatetime.toISOString()}
+      class="text-muted-foreground font-mono text-xs tabular-nums"
+    >
+      {showCategory ? addedDate : editionTag || addedDate}
+    </time>
+    <span class="stack-mini-card__hint" aria-hidden="true">
+      {english ? "Read card" : "展开摘要"} →
+    </span>
+  </div>
+
+  <template data-stack-detail>
+    <StackDetailContent
+      entry={entry}
+      sequenceLabel={sequenceLabel}
+      mode="modal"
+    />
+  </template>
+</article>
