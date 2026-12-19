@@ -3,24 +3,34 @@ title: "Operating Systems Review Guide for the 2025 Graduate Entrance Examinatio
 oneLiner: "Exam problems use timelines, page tables, and resource allocations to teach how system state changes."
 prerequisites: "Familiarity with queues, binary arithmetic, and the memory hierarchy."
 readingApproach: "Draw each state before reading the solution. Group mistakes by the condition you missed and retry with new numbers a few days later."
-sourceDigest: "cf6dc7525bd40276eb0c975b7fead70fe079f1a23f0387f51782da3ffe83509c"
+sourceDigest: "0190cad43e70eae839597faf7277e9a6ce5b98033da82ee28b50502d7a60fca0"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Two students use shortest job first and get different average turnaround times. One sorted the entire list before starting, including jobs that had yet to arrive. This exam guide from Wangdao Forum trains readers to reconstruct the decision behind a calculation. At what instant does the scheduler choose, and which jobs can it consider at that instant?
+A process requests a disk read and another process gets the CPU. When the disk finishes, does the first process immediately resume? The review guide breaks that question into steps that fit on paper. Mark the transitions into and out of the blocked state, check the ready queue under the stated preemption rule, and only then fill in the execution timeline.
 
-The opening chapter connects operating system services to the way programs enter the kernel. Processes and threads compete for processor time, but synchronization can keep a process waiting even when a processor is idle. Memory management introduces another reason to wait. A reference to a missing page may require a disk read. The chapters on files and I/O follow the rest of that request as the system locates data, arranges a transfer, and signals completion.
+Five chapters move from privileged instructions, interrupts, and system calls to the management of processors, memory, files, and devices. Exercises and worked answers accompany individual topics. Each chapter ends by revisiting distinctions that often cause mistakes. A single virtual address provides practice in extracting a page number, consulting the translation lookaside buffer, and deciding whether a page fault occurs. Changing one initial condition can change the number of memory accesses.
 
-Each topic comes with exercises and worked answers. For page replacement, try drawing a row for each frame and a column for each reference. Mark every hit. A hit can change the next victim under least recently used replacement while leaving the first-in, first-out queue untouched. That quiet difference often explains a much later discrepancy in fault counts.
+The method works particularly well for diagnosing errors in exam solutions. Write down arrival order, initial head position, and tie breaking rules before computing mean turnaround or disk head travel. Two solutions can then be compared at the exact step where they diverge. Caching and parallel work on real hardware complicate any prediction of elapsed time. Even when two scheduling algorithms move the disk head the same total distance, the last request in the queue can experience quite different waiting times.
 
-## Key Pillars
+## Mental Models
 
-- **Scheduling decisions** depend on whether the policy allows a new arrival to preempt the running job.
-- **Synchronization order** matters when a buffer fills. A producer that reserves space before taking the mutex leaves the consumer free to make room.
-- **Address translation** preserves the low bits that encode the offset within a page. Page size determines how many bits to keep.
-- **Disk scheduling** requires tracking the head from its initial position and direction. A trip to the endpoint costs more than an early reversal.
+- **Record each event**: At arrivals, quantum expirations, and I/O completions, record the running task, ready queue, and reasons for blocking.
+- **Count by layer**: Give translation lookups, page tables, data accesses, and disk transfers separate columns with their own costs.
+- **Test an interleaving**: Change the order of process steps and see whether the synchronization scheme preserves its invariant.
 
-## Distinctive Value & Scope
+## Core Theses
 
-Multiple choice questions expose confused definitions. Longer problems show how changing one condition affects every subsequent decision. The exercises usually specify the algorithm and its costs. Measuring how long a real page fault takes requires runtime evidence to distinguish a cached read from physical disk I/O.
+- **Wakeup restores eligibility**: A satisfied wait makes a process ready. Scheduling policy determines when it runs.
+- **Unsafe states can resolve**: Without a safe sequence, maximum demands cannot all be guaranteed. Smaller actual requests may still allow completion.
+- **A translation miss can find a resident page**: A present page table entry supplies the frame number without a disk transfer.
+- **Indexes occupy storage**: Count allocated indirect blocks at every level as well as unused space in the final data block.
+
+## Chapter Guide
+
+1. **Chapter 1 — Computer System Overview**: Batch processing, time sharing, interrupts, bootstrapping, and virtual machines illustrate how the OS gains control.
+2. **Chapter 2 — Processes and Threads**: Compute turnaround from schedules, coordinate tasks with semaphores, and check resource grants for deadlock avoidance.
+3. **Chapter 3 — Memory Management**: Compare partitioning, paging, and segmentation, then simulate replacement over a page reference string.
+4. **Chapter 4 — File Management**: Follow directory lookup and allocation to locate the block containing a given file offset.
+5. **Chapter 5 — Input/Output Management**: Compare interrupts and DMA, then examine buffering, disk scheduling, and the costs of solid-state storage.
