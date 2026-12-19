@@ -160,8 +160,9 @@ const english = locale === "en";
       updateNavButtons();
 
       const workId = card.dataset.stackCard;
-      if (syncHash && workId && location.hash !== `#${workId}`) {
-        history.replaceState(null, "", `#${workId}`);
+      const currentHash = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (syncHash && workId && currentHash !== workId) {
+        history.replaceState(null, "", `#${encodeURIComponent(workId)}`);
       }
 
       return true;
@@ -187,7 +188,10 @@ const english = locale === "en";
       setScrollLock(false);
       if (clearHash && activeCard) {
         const workId = activeCard.dataset.stackCard;
-        if (workId && location.hash === `#${workId}`) {
+        if (
+          workId &&
+          decodeURIComponent(location.hash.replace(/^#/, "")) === workId
+        ) {
           history.replaceState(null, "", location.pathname + location.search);
         }
       }
@@ -250,7 +254,10 @@ const english = locale === "en";
         setScrollLock(false);
         if (activeCard) {
           const workId = activeCard.dataset.stackCard;
-          if (workId && location.hash === `#${workId}`) {
+          if (
+            workId &&
+            decodeURIComponent(location.hash.replace(/^#/, "")) === workId
+          ) {
             history.replaceState(null, "", location.pathname + location.search);
           }
         }
