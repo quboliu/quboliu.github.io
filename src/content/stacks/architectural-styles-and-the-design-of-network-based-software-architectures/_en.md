@@ -3,24 +3,35 @@ title: "Architectural Styles and the Design of Network-based Software Architectu
 oneLiner: "Fielding derives REST from the demands of an evolving Web and weighs the costs of a uniform interface against its benefits for the network."
 prerequisites: "Basic familiarity with HTTP requests, proxies, and caches."
 readingApproach: "Read the derivation in Chapter 5, revisit the comparison of styles in Chapter 3, and test your understanding against Chapter 6."
-sourceDigest: "92ddd0294f94c67a326e82fdb5b8ecd2f0a94af4d64ca98dba26de7c1928916e"
+sourceDigest: "157a50978f164a6426fa2e8d83d5f44dd15d601dd6d92e9b5238c0d6d355774b"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Browsers, servers, and proxies belong to different organizations. Nobody can make all of them upgrade on the same day. How can a network keep growing while older programs continue to work with new services? Fielding draws on the early development of the Web to ask which restrictions on interactions between components give the system as a whole the properties its participants need.
+A weather report can change every day at a stable address. Yesterday’s forecast can also have a permanent address of its own. Fielding’s distinction between a resource and a representation accounts for both cases. An identifier names a concept whose mapping to values may change over time. A message carries a selected representation. Browsers, proxies, and servers can evolve independently as long as they agree on the rules of interaction.
 
-The dissertation distinguishes runtime architecture from the static organization of a program. Fielding compares network styles in terms of performance, scalability, visibility, and modifiability. Chapter 5 begins with a system free of constraints. It introduces client and server roles, stateless communication, caching, a uniform interface, and layers. At each step Fielding identifies the capability gained and the design freedom surrendered.
+The dissertation defines architecture in terms of a running system. It compares styles based on data flow, replication, hierarchy, mobile code, and peer interaction. Fielding then takes the requirements of a global hypermedia system and derives REST by adding constraints one at a time. Each step has consequences that can be examined separately. Including all the information needed to understand a request makes interactions more visible to intermediaries and can also increase the volume of repetitive data.
 
-Read the last two chapters together to connect the abstract distinction between a resource and a representation with the evolution of identifiers and protocols. An address can keep identifying today’s weather while the content returned changes every morning. Separating what the address identifies from what travels over the network explains how a link can remain useful for years.
+Fielding tests the model against decisions he helped make during URI and HTTP standardization. A uniform interface gives up some of the efficiency of operations tailored to a particular application. Its benefits are especially valuable when participants belong to different organizations and have to accommodate changes they cannot plan together.
 
-## Key Pillars
+## Mental Models
 
-- **Stateless communication** requires a request to carry the information needed to understand it. A server can maintain resource state without retrieving the context of a previous conversation.
-- **Caching** allows reuse of a response marked as cacheable. Avoiding a whole network interaction can save considerable time at the risk of serving a stale representation.
-- **A uniform interface** lets intermediaries understand the semantics of common operations. An interface tailored to one application might transfer the same information more efficiently.
-- **Hypermedia** puts possible next actions in a representation. Clients advance application state by following the links and using the controls they receive.
+- **Observe the running system**: Map the data passing through connectors between components and identify the interactions that configuration permits.
+- **Add constraints incrementally**: Start with an unconstrained system. For each rule, identify the designs it excludes and the properties it induces.
+- **Change vantage points**: Read the same message as a browser, a shared cache, and an origin server. What can each infer?
 
-## Distinctive Value & Scope
+## Core Theses
 
-The dissertation gives reviewers two useful questions to ask about an architectural decision. Which property does this constraint protect? Who would feel its removal? The protocol examples reflect the early Web. Engineers implementing a proxy or cache today will also need current specifications to settle details of behavior.
+- **Identity can outlast a value**: A resource identifier can keep naming the same concept while the mapping to particular values changes.
+- **Statelessness governs session dependence**: Each request supplies the context needed to understand it. Servers retain resource state while clients track application progress.
+- **Caching changes the interaction count**: Reusing a fresh response can eliminate a round trip. Reusing stale data inappropriately compromises reliability.
+- **Uniformity requires hypermedia**: Resource identification, manipulation through representations, and self-descriptive messages work alongside controls that reveal possible next actions.
+
+## Chapter Guide
+
+1. **Chapter 1 — Software Architecture**: Components, connectors, data, and configurations supply a vocabulary for describing families of architectures.
+2. **Chapter 2 — Network-based Application Architectures**: Distinguish network applications from distributed computation and define criteria including performance, scalability, modifiability, and visibility.
+3. **Chapter 3 — Network-based Architectural Styles**: Compare the properties induced by pipes and filters, caches, layered systems, mobile code, and peer interaction.
+4. **Chapter 4 — Designing the Web Architecture: Problems and Insights**: Open participation and independent deployment make coexistence of old and new components a central problem for Web standards.
+5. **Chapter 5 — Representational State Transfer (REST)**: Derive the style from client–server separation through layering and optional code on demand, then examine its architectural views.
+6. **Chapter 6 — Experience and Evaluation**: Examine how the definition of resources in URI and the treatment of caches and intermediaries in HTTP fit the model.

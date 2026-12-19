@@ -4,24 +4,42 @@ subtitle: "An Insider’s Guide (Volume 2)"
 oneLiner: "Reservations, payments, and order matching reveal how duplicate requests, unknown outcomes, and conflicting order affect correctness."
 prerequisites: "Working knowledge of database transactions, message queues, and distributed systems."
 readingApproach: "Read Chapters 7, 11, and 12 together. Diagram recovery from duplicate bookings, payment timeouts, and interrupted wallet transfers."
-sourceDigest: "0e3c9041bcddbc7ec1cf9f3b6c5a8d8b536885965e69e39e3233ced30830e683"
+sourceDigest: "57b49882170f637514f25cdc8c04717138c6262f283351e28521b73a712238ba"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-A customer sees no confirmation after paying. What happens if they press the button again? The original request may never have arrived, or the charge may have succeeded and the response disappeared in transit. Both look identical to the client. Volume 2 asks designers how a service can recognize the same operation and where it can turn to establish the outcome.
+A hotel may sell ten percent more rooms than it has, yet a guest who clicks twice should still receive one reservation. The first rule governs inventory for a room type on a given date. The second requires recognizing a repeated purchase. Xu and Lam use inventory checks and reservation identifiers to separate two concurrency problems that can look identical in a rough sketch.
 
-Early location services contrast nearby businesses with friends on the move, showing how update frequency shapes indexing and communication. Message queues, monitoring, and ad click aggregation introduce questions of event order and time. Hotel reservations, payments, digital wallets, and a stock exchange demand increasingly precise accounts of how concurrent operations take effect.
+The volume opens with nearby businesses, moving friends, and map navigation. The frequency of location changes shapes the choice of index and update channel. Distributed queues, metrics, and advertising clicks introduce a second dimension, time. Which window should receive a late click? Can a published count change? The answers depend on what the number will be used for.
 
-Hotel bookings expose two easily confused problems. One person double-clicks and submits the same reservation twice. Two people compete for the last room with distinct reservations. A reservation identifier can catch the first case. The second still requires concurrency control when inventory changes. Running both scenarios through the same sequence diagram reveals exactly how far each guarantee extends.
+Payments, digital wallets, and a stock exchange put recovery under closer scrutiny. A payment timeout calls for comparison with external records. A transfer needs an auditable history, and a matching engine must be able to reproduce order sequence. Each design starts with explicit assumptions. Changing one of them offers a way to discover exactly where an index, transaction boundary, or recovery procedure stops supporting the intended behavior.
 
-## Key Pillars
+## Mental Models
 
-- **Spatial indexes** narrow the candidate area before distance calculations. A query near the edge of a grid cell also needs to examine neighboring cells.
-- **Idempotency keys** preserve business identity across retries. The recipient needs a record of previous processing to recognize an operation that has already taken effect.
-- **Reconciliation** compares internal transactions with a payment provider’s records to uncover missing notifications and disagreements about status.
-- **A sequencer** establishes an order for commands entering the matching system. Processing and replay after a failure can then follow the same ordering decisions.
+- **Index by update frequency**: Compare relatively stable businesses with moving friends and estimate index maintenance and subscriber traffic separately.
+- **Separate event and processing time**: Mark click time, arrival, and window closure to identify which results a late record affects.
+- **Design an auditable history**: Inventory the evidence in provider records, internal ledgers, and exchange logs and test whether decisions can be reconstructed.
 
-## Distinctive Value & Scope
+## Core Theses
 
-The volume turns abstract consistency requirements into business records that a reader can inspect. Trace a failure and ask what evidence each participant holds. The financial examples explore system design. An actual integration also depends on the institution’s interface agreements, settlement procedures, and compliance requirements.
+- **Deduplication and inventory control differ**: A unique reservation ID filters retries. Two distinct customers competing for the remaining allowance still require concurrency control.
+- **Late data costs time**: Holding windows open captures more clicks. Reconciliation can detect discrepancies beyond the cutoff.
+- **Timeouts leave outcomes open**: A provider may already have acted. Reuse the payment identity and resolve uncertainty through status checks or reconciliation.
+- **Replay depends on order**: Recording input order and applying deterministic matching logic lets recovery reproduce the same exchange state.
+
+## Chapter Guide
+
+1. **Chapter 1 — Proximity Service**: Compare geohashes and quadtrees and search adjacent cells for businesses near boundaries.
+2. **Chapter 2 — Nearby Friends**: Distribute location changes through persistent connections and pub/sub and filter friends by distance.
+3. **Chapter 3 — Google Maps**: Separate map tiles, routing, and travel time estimates to understand mobile data needs.
+4. **Chapter 4 — Distributed Message Queue**: Follow writes, replication, consumer offsets, and reassignment through partitioned logs.
+5. **Chapter 5 — Metrics Monitoring and Alerting System**: Compare push and pull collection and design time-series storage, aggregation, and alert evaluation.
+6. **Chapter 6 — Aggregate Ad Click Events**: Count clicks by window and account for duplicates, late arrivals, and recalculation.
+7. **Chapter 7 — Hotel Reservation System**: Maintain inventory by room type and date and distinguish competing reservations from retries.
+8. **Chapter 8 — Distributed Email Service**: Separate delivery, mailbox storage, attachments, and full-text search.
+9. **Chapter 9 — S3-like Object Storage**: Separate metadata from object data and examine multipart uploads, durability, and garbage collection.
+10. **Chapter 10 — Real-time Gaming Leaderboard**: Find ranks and neighboring players with Redis sorted sets and extend ranking across shards.
+11. **Chapter 11 — Payment System**: Trace pay-ins and payouts and handle uncertain results with idempotency, retries, and reconciliation.
+12. **Chapter 12 — Digital Wallet**: Compare distributed transactions for transfers with an auditable event-sourced design.
+13. **Chapter 13 — Stock Exchange**: Follow orders through sequencing, the order book, and matching, then examine market data and recovery.
