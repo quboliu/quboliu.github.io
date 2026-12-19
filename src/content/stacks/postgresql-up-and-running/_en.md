@@ -4,24 +4,37 @@ subtitle: "A Practical Guide to the Advanced Open Source Database"
 oneLiner: "Explore PostgreSQL types, tools, and extensions through runnable examples that progress from connecting to a server to querying external files."
 prerequisites: "Basic SQL and the ability to create a local test database."
 readingApproach: "Inspect objects with the psql commands in Chapter 3, then try lateral joins in Chapter 7 and foreign tables in Chapter 10."
-sourceDigest: "c14d8f3c526c002fdb678ba41fc0c1aa3413c74121cd8b89bbee8850358c26ed"
+sourceDigest: "b2267f6a27c051655e314650d6eba236444acc34016ab2b48e5799fe88fc8221"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Given a pipe-delimited list of developers, do you need an import program before you can query names and companies? Near the end of the book, Regina Obe and Leo Hsu define two columns, tell PostgreSQL about the header and delimiter, and query the file like an ordinary table. The example brings together several skills developed along the way.
+A list of developers arrives as a text file with a vertical bar between each name and company. How much import code does it take to query the list? In the final chapter Regina Obe and Leo Hsu define two columns, identify the header and specify a delimiter. They can then query the file much as they would an ordinary table. The example brings together schemas, column types, extensions and query syntax introduced in earlier chapters.
 
-The authors establish how servers, databases, and schemas relate, introduce roles and backups, and explore existing objects through command-line and graphical tools. They move from what a column can hold to what a table can enforce, bringing arrays, documents, constraints, and indexes into queries. Functions and execution plans help readers examine where computation happens and what it costs. The final chapter extends the range of data sources to other servers and files.
+The third edition starts by distinguishing an instance from a database and a schema. Readers inspect objects from the command line and through a graphical client. Choosing a column type leads to questions about which errors a constraint can prevent and which operations an index can accelerate. A deliberately broken lateral join exposes the limits of column visibility inside a subquery. Changing one keyword lets readers observe the difference directly. Later chapters cover functions, plans, replication and external data. Readers coming from another relational system can try each feature independently. The administration screens and replication procedures reflect PostgreSQL around the time of version 10.
 
-The lesson on lateral joins begins with a statement that fails. A year in a census facts table determines which category of indicators a subquery on the right should select. That subquery cannot see the year on the left. Adding LATERAL lets it refer to the current left row. Comparing the two runs reveals exactly where the column reference becomes valid.
+## Mental Models
 
-## Key Pillars
+- **Resolve a name**: Check the connection, search path and schema before inspecting the definition and privileges of the resolved object.
+- **Choose types by operation**: List the time comparisons, overlap tests or document searches required before choosing column types.
+- **Learn from a failing query**: Keep the failing statement and change one construct at a time to relate errors and results to scope.
 
-- **Schemas** supply namespaces for tables and functions. When names overlap, the search path explains which object an unqualified reference selects.
-- **Data types** determine the operations available on a column. A binary JSON document supports queries on internal keys and values as well as suitable indexes.
-- **Window functions** let each row draw on its group for rankings or statistics while retaining the individual records for further processing.
-- **Foreign tables** separate column definitions from access methods. Queries use familiar SQL while a foreign data wrapper handles the reads.
+## Core Theses
 
-## Distinctive Value & Scope
+- **Search paths resolve names**: Schemas can contain identically named tables. An unqualified reference resolves to the first matching table on the path.
+- **Constraints apply across clients**: Unique and foreign key constraints enforce common rules across programs writing the same table.
+- **Windows retain detail**: A window can assign ranks or running totals within a partition while retaining individual rows.
+- **Foreign tables share SQL syntax**: Column definitions describe the rows. The wrapper determines how to fetch them and whether writes are possible.
 
-This third edition suits developers bringing experience from another database who want to try several features quickly. It covers PostgreSQL through version 10. Its administration interfaces and replication instructions reflect that release, and a deeper investigation of the optimizer calls for additional material.
+## Chapter Guide
+
+1. **Chapter 1 — The Basics**: Identify objects, services, administration tools and drivers involved in a connection.
+2. **Chapter 2 — Database Administration**: Manage connections, roles, privileges, extensions and backups.
+3. **Chapter 3 — psql**: Inspect objects with meta-commands and compare interactive work with scripted output.
+4. **Chapter 4 — Using pgAdmin**: Explore tables and grants in the browser and read a graphical plan.
+5. **Chapter 5 — Data Types**: Test operators on numbers, text, dates, arrays, ranges and documents.
+6. **Chapter 6 — Tables, Constraints, and Indexes**: Define integrity rules and choose indexes for frequent lookups.
+7. **Chapter 7 — SQL: The PostgreSQL Way**: Combine views, lateral joins, windows and common table expressions in multi-stage queries.
+8. **Chapter 8 — Writing Functions**: Compare parameters, return values and control flow across three function languages.
+9. **Chapter 9 — Query Performance Tuning**: Use plans and statement statistics to evaluate rewrites and parallel execution.
+10. **Chapter 10 — Replication and External Data**: Compare replication with access through foreign tables over files and remote databases.

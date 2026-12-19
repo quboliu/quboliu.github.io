@@ -4,24 +4,39 @@ subtitle: "Solve real-world Database Administration challenges with 180+ practic
 oneLiner: "Practice PostgreSQL administration through specific requests, from tracing a blocked session to testing what a backup can restore."
 prerequisites: "Ability to connect to PostgreSQL from a shell, basic SQL, and some server administration experience."
 readingApproach: "Create a lock wait in two sessions and trace the blocker with Chapter 8. Restore one test table from different backups using Chapter 11."
-sourceDigest: "955fbd48487b8ee862c41ac4957ec5d37d0f066c43f49276e9aa5f7037405dc0"
+sourceDigest: "eae0eed922c4ca192fb70afc50fd1ddcd88c0b077fe043f381cc9aa420e91d4d"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-A team wants one dropped table back. The administrator has a physical backup of an entire cluster. Where should recovery begin? This cookbook organizes its material around requests an administrator might receive. The same request leads to quite different procedures depending on whether a custom-format logical archive or only a physical backup is available.
+An alert reports that several normally quick updates have stopped making progress. In the activity view, the longest running statement may simply be the first victim to join the queue. The diagnostic recipes follow blocking relationships back to the session holding a lock and examine its transaction state. A connection that finished its last query some time ago and is waiting for another command from the client can still hold up every writer behind it.
 
-Early chapters establish which server accepted a connection, where configuration settings originate, and when changes take effect. Tables, permissions, and routine administration lead into monitoring, maintenance, and concurrency. The final chapters cover backup, recovery, replication, and upgrades. The instance details and privileges established earlier now help determine which operations are possible and where to verify their results.
+This collection for PostgreSQL 16 begins by identifying the server behind a connection and the source of its settings. It proceeds through service control, table operations, access privileges and administration scripts. Each recipe lays out the preparation, the actions and the reasoning behind them. The later chapters turn to monitoring, maintenance, performance and recovery. If a table disappears and only a physical backup is available, an administrator can restore the cluster elsewhere and export the one table from that copy. The final chapter extends the same habit of verification to replication and upgrades. How far has a standby replayed the log, and where will the data needed after a switchover come from?
 
-A recipe usually sets out the prerequisites, supplies commands, and explains the result. To investigate blocking, first narrow the list of active sessions to processes waiting for something. Use their process identifiers to find blockers. Seeing the wait event, user, and query text together makes it possible to trace the transaction holding a resource.
+## Mental Models
 
-## Key Pillars
+- **Identify the target**: Record port, release, data directory and server role together to distinguish similar environments.
+- **Follow blocking edges**: Walk from waiter to blocker and inspect transaction age and session state before intervening.
+- **Start with the restore**: Choose an object and target time before inventorying backups, logs, scratch space and checks.
 
-- **Configuration changes** take effect at different times. Check whether a parameter requires a reload or a restart, then inspect the value the running instance actually uses.
-- **Wait diagnosis** distinguishes lock waits from time spent waiting for clients or other events. Elapsed time alone rarely identifies the session that needs attention.
-- **Single-table recovery** can select an object from a custom-format logical archive. With only a physical backup, restore the cluster separately and export the desired table.
-- **Replication slots** retain log records a lagging consumer still needs. If that consumer stops, disk usage on the primary deserves attention.
+## Core Theses
 
-## Distinctive Value & Scope
+- **Settings have scope**: Session overrides can produce different behavior across connections. Check effective values and restart requirements after editing a file.
+- **Stopping and rollback differ**: Stopping on error prevents later commands. Reversing earlier successful changes requires a transaction around compatible commands.
+- **Backup granularity affects time**: Logical archives allow selective restoration. Extracting one table from a physical copy can require a full cluster restore.
+- **Slots retain WAL**: A stalled consumer can delay WAL recycling. Monitor disk headroom alongside replication progress.
 
-The recipes help turn a vague request into a task with a verifiable outcome before a rehearsal. They assume PostgreSQL 16 and the tools chosen for each example. Operations staff and application owners still have to agree on acceptable data loss and downtime.
+## Chapter Guide
+
+1. **Chapter 1 — First Steps**: Connect to a server and check network listeners and authentication for remote use.
+2. **Chapter 2 — Exploring the Database**: Identify role, version, uptime, file locations and object sizes.
+3. **Chapter 3 — Server Configuration**: Trace settings across instance, database and application scopes.
+4. **Chapter 4 — Server Control**: Compare startup, reload and shutdown modes and their effects on sessions.
+5. **Chapter 5 — Tables and Data**: Resolve naming issues and duplicates and prevent recurrence with constraints.
+6. **Chapter 6 — Security**: Review superuser responsibilities and test grants and revocations on tables.
+7. **Chapter 7 — Database Administration**: Pass results through psql variables and control failure and transaction boundaries.
+8. **Chapter 8 — Monitoring and Diagnosis**: Combine activity views, logs and monitoring tools to isolate blocking and long transactions.
+9. **Chapter 9 — Regular Maintenance**: Tune autovacuum and investigate bloat and temporary table churn.
+10. **Chapter 10 — Performance and Concurrency**: Find slow SQL, reduce transferred rows, simplify queries and investigate contention.
+11. **Chapter 11 — Backup and Recovery**: Practice logical and physical restores, point-in-time recovery and backup validation.
+12. **Chapter 12 — Replication and Upgrades**: Monitor streaming replication and compare logical replication, in-place upgrades and online migration.
