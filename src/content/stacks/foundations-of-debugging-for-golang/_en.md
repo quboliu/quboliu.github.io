@@ -3,24 +3,39 @@ title: "Foundations of Debugging for Golang"
 oneLiner: "From code inspection to production metrics, each debugging technique supplies evidence for a particular hypothesis."
 prerequisites: "Ability to run Go tests and read error handling code and simple HTTP services."
 readingApproach: "Attempt the inspection exercises unaided, test a hypothesis with a conditional breakpoint, then instrument the sample service."
-sourceDigest: "b5379eb0a464db886c7a6a6b181ef421612c8cf76765e1e3e8a9fbda9c85a005"
+sourceDigest: "55a2e2ff0789757d561f60770c0161251382a8a0429e5b03186ac8f5e23e4e33"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-A loop processes thousands of records and only one causes trouble. Stepping through every iteration soon exhausts your patience. Once you can describe the suspicious value, you can put that description into a conditional breakpoint and let the program run until it gets there. Turning a vague symptom into a question you can check is the skill Boyle sets out to teach.
+An API sometimes slows down, yet every test on the developer’s machine passes. The most useful next step depends on the evidence still missing. A conditional breakpoint in a test can reveal which branch ran. Locating a delay in a chain of remote calls requires connecting the stages of a request. Matthew Boyle organizes his debugging lessons around choices like these.
 
-The first exercises train the eye to catch familiar patterns in error handling, interfaces, and concurrency that are easy to overlook. In a pair, one developer operates the tools while another questions assumptions. Logs preserve observations from a run. A debugger lets you pause at a particular point, inspect variables along the call stack, and switch to other goroutines to see what they are waiting for.
+Early exercises ask readers to predict what a piece of code will do and then inspect error handling, interfaces, and concurrency. In a pair, one person operates the editor while the other watches for gaps in the reasoning. Logs preserve a history of execution. A debugger lets the pair pause under specific conditions and inspect variables and goroutines. Starting from a test makes it possible to return to the same situation repeatedly.
 
-In production, the cost of pausing a service changes how you collect evidence. Boyle instruments an API with metrics, traces requests across services, and uses profiles to examine resource consumption. For a slowdown, first establish which requests are affected, locate the expensive part of a trace, then investigate which functions occupy the process.
+In production the book adds metrics, distributed traces, and profiles to an application. These describe changes across many requests, the path of a single call, and resource consumption inside a process. Boyle also asks readers to weigh the cost of collecting detail continuously when it may be useful only occasionally.
 
-## Key Pillars
+## Mental Models
 
-- **Reproduction** Launching the debugger from a test that reliably triggers the failure brings each new investigation back to similar initial conditions.
-- **Structured logs** Recording request identifiers and important variables as fields makes it possible to regroup interleaved events during a search.
-- **Metric dimensions** Each distinct combination of label values can create another time series. Estimate storage costs when deciding what to measure.
-- **Sampling** CPU samples, heap snapshots, and goroutine stacks answer different questions. Decide whether you are investigating computation, memory use, or waiting.
+- **Predict before running**: Predict variable values and begin inspection at the first divergence.
+- **Separate control from observation**: Ask the navigator to challenge the hypothesis and reinterpret the evidence after switching roles.
+- **Choose a unit of observation**: Decide whether the question concerns a population, one trace, or process resources before choosing a tool.
 
-## Distinctive Value & Scope
+## Core Theses
 
-Pairing and production tools belong to the same investigation here. The exercises give developers practice explaining to a colleague why a particular next step is worth taking. The editor and monitoring examples provide starting points. Alert thresholds still depend on the traffic patterns of each service.
+- **Tests stabilize the starting point**: Encoding the trigger in a test holds the initial input constant across debugging sessions.
+- **Conditions focus inspection**: Stopping at a particular value skips repeated pauses during ordinary iterations.
+- **Aggregation loses individual paths**: Metrics describe latency distributions. Linked spans identify downstream calls on a particular slow request.
+- **Profiles sample different things**: CPU samples expose hot computation. Goroutine stacks reveal groups of waiting tasks.
+
+## Chapter Guide
+
+1. **Chapter 1 — Welcome!**: The opening introduces the exercises and the route through the book.
+2. **Chapter 2 — What is Debugging and why do we do it?**: A gap between expected and observed behavior defines the investigation.
+3. **Methods of Debugging · Chapter 1 — Debugging by eye**: Inspect error paths, interface use, and concurrency hazards in short exercises.
+4. **Methods of Debugging · Chapter 2 — Pair Programming**: Divide driver and navigator duties, switch roles, and adapt the process to remote work.
+5. **Methods of Debugging · Chapter 3 — Logging**: Move from temporary prints to structured logs and decide what to keep and where.
+6. **Methods of Debugging · Chapter 4 — The Debugger**: Set breakpoints in two development environments, follow panic traces, and inspect goroutines.
+7. **Debugging in Production · Chapter 1 — Metrics**: Instrument an application with Prometheus and use queries and alerts to detect changes.
+8. **Debugging in Production · Chapter 2 — Distributed Tracing**: Record attributes and errors with OpenTelemetry and link calls across services.
+9. **Debugging in Production · Chapter 3 — Profiling & pprof**: Compare heap, CPU, and goroutine reports and consider the cost of ongoing collection.
+10. **Debugging in Production · Chapter 4 — Thank You**: Boyle thanks readers and closes the production debugging section.

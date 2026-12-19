@@ -4,24 +4,43 @@ subtitle: "Build your web applications quickly using the Go programming language
 oneLiner: "Follow a browser request through Vue, a Go API, and a database, then take the application through an automated release."
 prerequisites: "Basic Go and JavaScript programming and familiarity with SQL and HTTP."
 readingApproach: "Run a database query and its API first. Connect a Vue page and compare a normal response with an expired session."
-sourceDigest: "50638beb17f68578b89cc617d07c8d5e3a6ec8c1c33c6530fc78b62192e86535"
+sourceDigest: "8e54a0101286bea0ba7cd5da4fbab1a6e8983fb9f79345f5e714bc22dd768c6f"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-When a user opens a page that requires a login, the browser first decides whether to enter the route. When the subsequent request reaches the server, the backend decides whether to release the data. The checks look repetitive, yet removing either can change what the user sees or what the API allows. Such divisions of responsibility run throughout the book.
+A browser displays a single error after a form submission. Did validation intercept the input, did the browser restrict cross-origin access, or did the server reject the request? Nanik Tolaram and Nick Glynn build a web application in stages so that readers can follow one interaction through the page, the network API, and the database.
 
-Tolaram and Glynn start with database tables and queries, generating code that Go can call. They introduce logs, metrics, and tracing while the request path is still short. Server templates deliver pages before separate endpoints expose structured data. Once a single-page application takes over rendering and navigation, cross-origin requests, session state, and error pages all have a concrete setting.
+The work begins with database design and Go code generated from queries. Logging, metrics, and tracing come early, before the server renders pages, authenticates users, and exposes a structured API. In the browser, readers organize Vue components and routes, add form validation, and handle cross-origin requests and expiring sessions. Building views first on the server and then in the browser reveals which parts of application state move to the client.
 
-Follow one request to check the agreements between layers. Change a field in a query result, regenerate the types, and see whether the component can still read the serialized name. The closing chapters take changes through continuous integration, package applications in containers, explore cloud deployment, and use feature flags to control when users see new behavior.
+The last part asks when a new feature actually becomes visible to users. Feature flags, continuous integration, container images, and cloud resource definitions break that question into separate decisions. The chosen frameworks and cloud platform give readers a concrete route through deployment. Adapting it to another project requires checking individual tool versions and the assumptions of the target environment.
 
-## Key Pillars
+## Mental Models
 
-- **Query generation** The schema and query together determine method parameters and result types. Regeneration after a schema change lets the compiler identify some affected calls.
-- **Tracing** Logs capture individual events, metrics show aggregate changes, and traces connect the time spent in successive parts of a request.
-- **Navigation guards** The frontend can direct users to sign in before entering a page. The server must still check permission for each data access.
-- **Feature flags** A team can deploy new logic and enable it later. The old path also needs testing while the flag is off.
+- **Follow a submission**: Check fields and errors across the form, request, handler, and query.
+- **Locate rendering**: Compare server templates with browser components to locate data fetching and navigation decisions.
+- **Separate release steps**: Verify image creation, service startup, and feature exposure independently.
 
-## Distinctive Value & Scope
+## Core Theses
 
-The book is particularly useful wherever two layers meet. Its coverage of component libraries and cloud tools is selective. Check configuration and commands against the versions in your environment when repeating the exercises.
+- **Queries can constrain code**: Generating typed calls with sqlc can expose schema changes at compile time.
+- **Errors are API data**: A consistent error representation lets the frontend choose feedback from the response.
+- **Route guards govern navigation**: The browser can redirect users to login. The server must still authenticate protected requests.
+- **Exposure can follow deployment**: A flag lets a team deploy an image containing new code before changing who can use it.
+
+## Chapter Guide
+
+1. **Chapter 1 — Building the Database and Model**: Prepare a database in a container and generate CRUD operations with sqlc.
+2. **Chapter 2 — Application Logging**: Compare standard logging with golog and forward local messages to a log server.
+3. **Chapter 3 — Application Metrics and Tracing**: Integrate Jaeger and Prometheus to inspect traces and aggregate metrics.
+4. **Chapter 4 — Serving and Embedding HTML Content**: Route static and dynamic content and embed assets in the executable.
+5. **Chapter 5 — Securing the Backend and Middleware**: Integrate authentication, cookies, and sessions into request handling.
+6. **Chapter 6 — Moving to API-First**: Organize REST endpoints and define JSON representations for data and errors.
+7. **Chapter 7 — Frontend Frameworks**: Compare server rendering with single-page apps and build views with Vue Router.
+8. **Chapter 8 — Frontend Libraries**: Try Vuetify and Bulma and add input formatting and form validation.
+9. **Chapter 9 — Tailwind, Middleware, and CORS**: Style the page, call Go APIs from Vue, and handle cross-origin restrictions.
+10. **Chapter 10 — Session Management**: Combine tokens and navigation guards with redirects and error pages.
+11. **Chapter 11 — Feature Flags**: Design flag configuration and integrate switchable behavior into the application.
+12. **Chapter 12 — Building Continuous Integration**: Use GitHub Actions to automate container image builds and publication.
+13. **Chapter 13 — Dockerizing an Application**: Build images, run containers, and coordinate services with Docker Compose.
+14. **Chapter 14 — Cloud Deployment**: Describe AWS resources with Terraform and practice deployment commands.

@@ -4,24 +4,40 @@ subtitle: "Data-Driven Performance Optimization"
 oneLiner: "Repeated experiments on a file summation program show how performance goals determine what to measure, what to change, and when to stop."
 prerequisites: "Familiarity with file handling, Go benchmarks, the stack, the heap, and garbage collection."
 readingApproach: "Set time and memory limits for the sum in Chapter 10, then consult Chapters 8 and 9 for measurement techniques."
-sourceDigest: "07412b5fe5c42d00061d2b68082d919133e1bec20d45ae08f31ec7a2ac9b427f"
+sourceDigest: "95458aa644ed6038ee724a6deebd214992820489647f90daad89d5c9bb3ebfb1"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-A straightforward way to sum integers in a file is to read it into memory, split it into lines, convert each number, and accumulate the total. Temporary allocations barely visible on a small file can exhaust memory on a large one. A user who cares primarily about time to an answer gives the same problem a different measure of success.
+How much memory does the fastest way to sum a file of integers require? Reading the entire file makes it easy to split lines and divide work among workers. As files grow, temporary slices and string conversions can dominate the resource bill. Bartłomiej Płotka revisits the same summation program through several revisions, naming the metric he wants to improve and measuring the effect of each change.
 
-Płotka asks who pays for resources and what limits on time and memory would be acceptable. Understanding how processors wait for data and what a garbage collector scans helps generate hypotheses. Service metrics identify a gap between observed behavior and a target. Benchmarks isolate a repeatable workload, and profiles connect the expense to particular call paths.
+The book starts with how long users can wait and how many resources a system can afford. It then descends into processor caches, operating system memory management, and the Go runtime. Understanding these mechanisms prepares the reader to choose useful signals, question whether a benchmark represents actual work, and locate code worth changing in a profile.
 
-The summation program keeps returning. One round of changes targets latency, another treats memory as the main constraint, and a third explores whether concurrency can reduce waiting further. Record inputs, allocations, and elapsed time side by side. The resulting comparison shows where costs move when you eliminate a conversion or process several sections of a file concurrently.
+The summation experiments compare eliminating conversions, reading a stream, and distributing work across workers. Reducing peak memory and shortening elapsed time can favor different implementations. The closing patterns cover reducing allocations, reusing storage, and recycling objects. Their value in another application depends on the distribution of its inputs and the objectives agreed upon before the first measurement on the target machine.
 
-## Key Pillars
+## Mental Models
 
-- **Resource budgets** An explicit allowance per request gives maintainers a way to judge whether a change earns its ongoing maintenance cost.
-- **Sample selection** Input size and distribution can shift the hot spots. Timing a convenient small sample may explain very little about production behavior.
-- **Memory profiles** Cumulative allocations reveal the cost of allocation activity. Objects still live at the time of sampling help explain why memory use stays high.
-- **Concurrency costs** Splitting work introduces buffers, coordination, and a final merge. The time saved must cover these additional costs.
+- **Budget resources first**: Set latency and memory limits for a given workload to decide when optimization can stop.
+- **Trace costs downward**: Follow a conversion into allocation, copying, and cache access to form a hypothesis a profile can test.
+- **Change the scale**: Translate a function benchmark into its contribution to a whole request to estimate the visible gain.
 
-## Distinctive Value & Scope
+## Core Theses
 
-Solving the same problem under different constraints makes these experiments especially useful to repeat. Hardware, compiler, and input all influence the reported numbers. Borrow the experimental design and measure your own service before making capacity estimates.
+- **Goals determine efficiency**: Caching spends memory to save computation. The scarcer resource determines whether the exchange pays.
+- **Allocation and retention differ**: Short-lived objects can generate substantial collection work even when little memory remains live at sampling time.
+- **Streaming bounds resident input**: Incremental summation keeps the current chunk and partial sums without retaining the entire file.
+- **Parallelism incurs coordination**: Partitioning, dispatch, and reduction can consume the time saved by parallel computation.
+
+## Chapter Guide
+
+1. **Chapter 1 — Software Efficiency Matters**: User delays and resource waste establish when optimization matters.
+2. **Chapter 2 — Efficient Introduction to Go**: Basic and advanced language features frame the question of how fast Go is.
+3. **Chapter 3 — Conquering Efficiency**: Set goals and choose between architectural, algorithmic, and local changes.
+4. **Chapter 4 — How Go Uses the CPU Resource (or Two)**: Assembly and compiler output illuminate caches, memory stalls, and scheduling.
+5. **Chapter 5 — How Go Uses Memory Resource**: Trace physical memory and operating system mappings into Go memory management.
+6. **Chapter 6 — Efficiency Observability**: Latency instrumentation shows how metric definitions affect interpretation.
+7. **Chapter 7 — Data-Driven Efficiency Assessment**: Compare complexity estimates with benchmarks and examine experimental reliability.
+8. **Chapter 8 — Benchmarking**: Design microbenchmarks and system workloads for different experimental questions.
+9. **Chapter 9 — Data-Driven Bottleneck Analysis**: Use CPU, heap, and goroutine profiles to narrow the search for a cause.
+10. **Chapter 10 — Optimization Examples**: Revise file summation from splitting and parsing through streamed sharding.
+11. **Chapter 11 — Optimization Patterns**: Reduce allocations, reuse and recycle memory, and verify resource cleanup.
