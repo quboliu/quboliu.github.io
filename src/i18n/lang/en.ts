@@ -76,8 +76,9 @@ export default {
 
     stacksTitle: "Stacks",
     stacksDesc:
-      "Structured extended abstracts of books in my personal library — appended as new titles enter the stacks.",
-    stacksCategoriesDesc: "Browse books in the stacks by subject category.",
+      "Structured extended abstracts of books worth reading — click any card to read in place, updated continuously.",
+    stacksCategoriesDesc:
+      "Books worth reading, organized by subject — click any card to read in place.",
 
     areasTitle: "Areas",
     areasDesc: "Browse posts by their primary subject area.",
