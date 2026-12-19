@@ -3,24 +3,47 @@ title: "Linux Device Drivers"
 oneLiner: "A memory-backed character device reveals how a driver keeps state consistent across concurrent calls and hardware events."
 prerequisites: "Familiarity with C pointers, dynamic allocation, and Unix file operations, plus an isolated environment for building modules."
 readingApproach: "Sketch the storage layout of scull, trace two concurrent writes, then inspect where its pipe variant sleeps and wakes callers."
-sourceDigest: "9e90c552c9eaf33cccb7a3f564f5727023afc8c2aba7ea5089e20a50178a4908"
+sourceDigest: "6d1eff5bde806ac4d593d655e122dd97cb9502986406c7760b3bed4ebb6fcc12"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Some of the hardest driver problems require no special hardware. The book’s scull device keeps data in memory so another process can open it and read the bytes back. If two callers write to the same location for the first time, both may discover that storage has yet to be allocated. The race is visible before anyone consults a register manual.
+How much of a device driver can you write without the hardware? The third edition starts with scull, a character device backed by memory. When a write reaches a block boundary, the driver has to locate the next block, arrange storage if necessary, and report how many bytes it accepted. Let a second process open the device and even a pointer update can become a race.
 
-The authors establish module loading and unloading, device numbers, and file operations, then introduce debugging and concurrency control on working code. A pipe variant bounds the storage and forces the driver to arrange for readers and writers to wait. Interrupt handling changes the execution context. Code that could once sleep may now have to return promptly.
+The authors change the device’s behavior in stages. The pipe variant can fill up, leaving writers waiting for readers to free space. Polling and asynchronous notification give applications other ways to learn about the same underlying condition. How much room remains for a write? Readers can settle what an application should observe before dealing with ports, interrupts, and direct memory access.
 
-The later chapters move into physical hardware and specialized subsystems. Follow a device from discovery through driver binding to removal and the connections among allocation, data transfer, and object management become apparent. If an application still holds an open file after unplugging the device, the order of cleanup matters to the safety of the next access.
+Later examples change the unit of work. Network interfaces exchange packets, block devices serve requests, and terminals accept line settings. The code targets an early Linux 2.6 kernel. A useful way to read it today is to annotate each callback with its execution context, the state it shares, and the point at which it can safely release resources.
 
-## Key Pillars
+## Mental Models
 
-- **Mechanism and policy** guide the choice of capabilities to expose. Leaving decisions about use to applications lets one device serve several purposes.
-- **Segmented storage** lets scull allocate space on demand. Several calculations translate a file offset into a particular block and byte within it.
-- **Sleeping and locking** interact closely. A reader must release any lock the producer needs before waiting and check the condition again after reacquiring it.
-- **Deferred execution** lets an interrupt handler finish urgent device operations first. Whether the remaining work needs to sleep helps determine where to run it.
+- **Assign state to objects**: Map device storage, per-open private data, and file position before tracing a second open.
+- **Audit call contexts**: Reach a helper from both interrupt and process paths and ask whether it can block.
+- **Walk initialization backward**: Assume failure after each registration and list the resources still held.
 
-## Distinctive Value & Scope
+## Core Theses
 
-The third edition is particularly useful for learning to design a test device that repeatedly exposes edge cases. It targets early Linux 2.6. Device models and bus interfaces have evolved, so consult comparable drivers in the target source tree when porting examples.
+- **Registration exposes the device**: Initialize locks and data before registration makes callbacks reachable.
+- **Waiters must let producers run**: A sleeping reader holding the writer’s mutex can prevent the data it needs from ever arriving.
+- **Physical contiguity costs flexibility**: Consecutive virtual addresses can span scattered frames. Large physically contiguous allocations have fewer options.
+- **Removal and destruction differ**: Disconnect must stop new hardware access while existing references may still need driver state.
+
+## Chapter Guide
+
+1. **Chapter 1 — An Introduction to Device Drivers**: Separate mechanism from policy and classify devices.
+2. **Chapter 2 — Building and Running Modules**: Build and load a small module, following symbol resolution, parameters, and cleanup.
+3. **Chapter 3 — Char Drivers**: Use device numbers to reach scull and trace open, read, write, and release across its storage layout.
+4. **Chapter 4 — Debugging Techniques**: Investigate scull through logging, queries, monitoring, and failure reports.
+5. **Chapter 5 — Concurrency and Race Conditions**: Compare semaphores, spinlocks, and completions for exclusion and coordination.
+6. **Chapter 6 — Advanced Char Driver Operations**: Add control commands, blocking operations, polling, and asynchronous notification.
+7. **Chapter 7 — Time, Delays, and Deferred Work**: Compare spinning with sleeping and defer work with timers, tasklets, or work queues.
+8. **Chapter 8 — Allocating Memory**: Choose allocators by context, object size, and contiguity.
+9. **Chapter 9 — Communicating with Hardware**: Compare resource reservation and access for ports and memory-mapped registers.
+10. **Chapter 10 — Interrupt Handling**: Use a parallel port to split interrupt work and identify the source on a shared line.
+11. **Chapter 11 — Data Types in the Kernel**: Check width, byte order, and alignment in portable code.
+12. **Chapter 12 — PCI Drivers**: Follow PCI matching, configuration space, and resource assignment across bus designs.
+13. **Chapter 13 — USB Drivers**: Build transfers around interfaces and endpoints and follow submission, completion, and disconnect.
+14. **Chapter 14 — The Linux Device Model**: Connect buses, devices, drivers, and hotplug through kernel objects and sysfs.
+15. **Chapter 15 — Memory Mapping and DMA**: Compare address handling for user mappings, direct I/O, and DMA.
+16. **Chapter 16 — Block Drivers**: Trace disk registration, request handling, and completion.
+17. **Chapter 17 — Network Drivers**: Follow socket buffers through transmit and receive paths in snull.
+18. **Chapter 18 — TTY Drivers**: Use a small terminal driver to connect callbacks, line settings, and control operations.
