@@ -10,6 +10,7 @@ publisher: "O'Reilly Media"
 edition: "2nd Edition"
 category: "distributed-systems"
 addedDatetime: 2026-12-18T10:05:00+08:00
+cover: "./cover.jpg"
 oneLiner: "沿一次写入从数据库追到副本、索引和缓存，辨别哪些延迟可以容忍，哪些错误会永久破坏数据完整性。"
 prerequisites: "有 Web 应用开发经验，熟悉关系数据库和 SQL，了解 TCP 和 HTTP 更有帮助。"
 readingApproach: "先读第 2 章的社交网络案例，再对照第 8、10 章辨析事务与单次读写的保证。读第 12、13 章时，画出索引重建和请求重试的时序图。"

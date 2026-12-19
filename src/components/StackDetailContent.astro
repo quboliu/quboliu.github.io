@@ -1,6 +1,7 @@
 ---
 import { getEntry, render, type CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import StackBookCover from "@/components/StackBookCover.astro";
 import { getStackCategoryBySlug } from "@/data/stackCategories";
 import { getEditionLocale } from "@/utils/contentEdition";
 import { toPostDate } from "@/utils/formatPostDate";
@@ -37,6 +38,7 @@ const {
   publisher,
   year,
   edition,
+  cover,
   category: categorySlug,
   addedDatetime,
   modDatetime,
@@ -111,7 +113,7 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
   <header class="stack-sheet__header">
     {
       mode === "detail" && (
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
             {category && (
               <a href={categoryHref} class="stack-category-pill">
@@ -138,23 +140,30 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
       )
     }
 
-    <div
-      class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
-    >
-      <div class="min-w-0">
+    <div class="stack-sheet__hero">
+      <div class="stack-sheet__cover">
+        <StackBookCover
+          cover={cover}
+          title={title}
+          author={authors[0]}
+          size="detail"
+        />
+      </div>
+
+      <div class="min-w-0 flex-1">
         <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
           {
             mode === "detail" ? (
               <h1
                 style={{ viewTransitionName: toTransitionName(workId) }}
-                class="text-heading text-2xl leading-snug font-bold tracking-[-0.01em] sm:text-[1.75rem]"
+                class="text-heading text-2xl leading-snug font-bold tracking-[-0.015em] sm:text-[1.7rem]"
               >
                 {title}
               </h1>
             ) : (
               <h2
                 id="stack-modal-title"
-                class="text-heading text-xl leading-snug font-bold tracking-[-0.01em] sm:text-[1.5rem]"
+                class="text-heading text-xl leading-snug font-bold tracking-[-0.015em] sm:text-[1.45rem]"
               >
                 {title}
               </h2>
@@ -181,36 +190,39 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
           )
         }
 
-        <p class="text-muted-foreground mt-2 text-sm leading-relaxed">
+        <div
+          class="text-muted-foreground mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-relaxed"
+        >
           <span class="text-foreground/90 font-medium">
             {authors.join(", ")}
           </span>
           {
             publicationDetails.length > 0 && (
-              <span> · {publicationDetails.join(" · ")}</span>
+              <span>· {publicationDetails.join(" · ")}</span>
             )
           }
+          {
+            officialUrl && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent no-underline hover:underline"
+                >
+                  {english ? "Official ↗" : "官方主页 ↗"}
+                </a>
+              </>
+            )
+          }
+        </div>
+
+        <p class="stack-thesis" lang={proseLang}>
+          {oneLiner}
         </p>
       </div>
-
-      {
-        officialUrl && (
-          <a
-            href={officialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="stack-official-link shrink-0 self-start"
-          >
-            <span>{english ? "Official" : "官方主页"}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        )
-      }
     </div>
-
-    <p class="stack-thesis" lang={proseLang}>
-      {oneLiner}
-    </p>
   </header>
 
   <div class="stack-sheet__body">

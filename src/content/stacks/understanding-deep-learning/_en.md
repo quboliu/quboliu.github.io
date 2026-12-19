@@ -3,7 +3,7 @@ title: "Understanding Deep Learning"
 oneLiner: "Which functions can a network represent, which solutions does training find, and how can a model that memorizes its training set still predict unseen examples?"
 prerequisites: "Introductory linear algebra, calculus, and probability. Appendices B and C review matrix calculus and probability distributions for the later chapters on generation and reinforcement learning."
 readingApproach: "Read Chapters 2–9 in order. Use Notebooks 4.1 and 8.3 to reproduce the experiments on function composition and double descent. Derive the variational bound in Chapter 17 before tackling diffusion."
-sourceDigest: "a4f6bcd40ef5ecdcbe0d0932e46186b3d16d689ab772bbb8e5e05af72c518997"
+sourceDigest: "8311594651607628e7851a715ff8a5c0a1a15a2644036b364ad0cd943b2fa71c"
 ---
 
 ## Extended Abstract

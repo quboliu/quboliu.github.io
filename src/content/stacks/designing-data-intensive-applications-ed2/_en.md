@@ -4,7 +4,7 @@ subtitle: "The Big Ideas Behind Reliable, Scalable, and Maintainable Systems"
 oneLiner: "Following a write through replicas, indexes, and caches reveals which delays an application can tolerate and which errors permanently compromise data integrity."
 prerequisites: "Experience building web applications and familiarity with relational databases and SQL. A basic grasp of TCP and HTTP helps."
 readingApproach: "Start with the social network in Chapter 2. Compare the guarantees for transactions and individual operations in Chapters 8 and 10, then draw timelines for index rebuilds and request retries in Chapters 12 and 13."
-sourceDigest: "b6285aafa1b187eb80753c9410ce5d69fdcd059c3e1b0caca40d2e02e87cc4f3"
+sourceDigest: "336d51e80f23bad33ccefced55125d40e4444c8c006f18f4262b1510cbeaf4f6"
 ---
 
 ## Extended Abstract

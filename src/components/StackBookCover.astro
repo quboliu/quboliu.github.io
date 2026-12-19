@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+type Props = {
+  cover?: ImageMetadata;
+  title: string;
+  author: string;
+  size?: "card" | "detail";
+};
+
+const { cover, title, author, size = "card" } = Astro.props;
+const targetWidth = size === "detail" ? 280 : 220;
+---
+
+<div
+  class:list={[
+    "stack-book-cover",
+    size === "detail" ? "stack-book-cover--detail" : "stack-book-cover--card",
+  ]}
+>
+  {
+    cover ? (
+      <div class="stack-book-cover__frame">
+        <Image
+          src={cover}
+          alt={`${title} cover`}
+          width={targetWidth}
+          format="webp"
+          quality={86}
+          loading={size === "detail" ? "eager" : "lazy"}
+          decoding="async"
+          class="stack-book-cover__img"
+        />
+        <span class="stack-book-cover__spine" aria-hidden="true" />
+      </div>
+    ) : (
+      <div class="stack-book-cover__fallback" aria-hidden="true">
+        <span class="stack-book-cover__spine" />
+        <span class="stack-book-cover__fallback-title">{title}</span>
+        <span class="stack-book-cover__fallback-author">{author}</span>
+      </div>
+    )
+  }
+</div>

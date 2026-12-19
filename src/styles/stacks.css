@@ -1,4 +1,4 @@
-/* Minimalist editorial gallery cards + in-place detail modal for Stacks. */
+/* Editorial monograph gallery cards with tactile book covers + in-place detail modal. */
 .stacks-main > p:first-of-type {
   font-style: normal;
   color: var(--muted-foreground);
@@ -8,69 +8,206 @@ html.stack-modal-open {
   overflow: hidden;
 }
 
-/* ===== Gallery Mini-Cards (At-a-Glance Exhibition) ===== */
-.stack-gallery-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.15rem;
+/* ===== Physical Book Cover Object ===== */
+.stack-book-cover {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stack-book-cover--card {
+  width: 84px;
 }
 
 @media (min-width: 640px) {
+  .stack-book-cover--card {
+    width: 100px;
+  }
+}
+
+.stack-book-cover--detail {
+  width: 96px;
+}
+
+@media (min-width: 640px) {
+  .stack-book-cover--detail {
+    width: 120px;
+  }
+}
+
+.stack-book-cover__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 2px 5px 5px 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.14),
+    0 8px 18px -6px rgba(0, 0, 0, 0.22),
+    0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);
+  transform-origin: center bottom;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack-book-cover__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Subtle physical book spine highlight + hinge groove on left edge. */
+.stack-book-cover__spine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(0, 0, 0, 0.12) 3.5%,
+    rgba(255, 255, 255, 0.16) 6.5%,
+    rgba(0, 0, 0, 0.04) 9.5%,
+    transparent 16%
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Refined typographic cloth-bound fallback if a book lacks a cover image. */
+.stack-book-cover__fallback {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 3 / 4.2;
+  padding: 0.7rem 0.65rem 0.65rem 0.85rem;
+  border-radius: 2px 5px 5px 2px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent) 12%, var(--background)),
+    color-mix(in srgb, var(--foreground) 7%, var(--background))
+  );
+  color: var(--heading);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 8px 18px -6px rgba(0, 0, 0, 0.18),
+    0 0 0 1px color-mix(in srgb, var(--border) 90%, transparent);
+  overflow: hidden;
+}
+
+.stack-book-cover__fallback-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stack-book-cover__fallback-author {
+  font-size: 0.62rem;
+  color: var(--muted-foreground);
+  line-height: 1.25;
+}
+
+/* ===== Refined Gallery Cards ===== */
+.stack-gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 720px) {
   .stack-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1.35rem;
   }
 }
 
 .stack-mini-card {
   position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
   height: 100%;
-  padding: 1.2rem 1.3rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
-  border-radius: 0.65rem;
-  background: var(--background);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 3.5%, transparent);
+  padding: 1.25rem 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--foreground) 1%, var(--background));
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 2.5%, transparent);
   cursor: pointer;
   transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    background-color 180ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stack-mini-card:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
-  background: color-mix(in srgb, var(--foreground) 1.2%, var(--background));
-  box-shadow: 0 8px 24px -8px
-    color-mix(in srgb, var(--foreground) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: var(--background);
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--foreground) 4%, transparent),
+    0 14px 32px -14px color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.stack-mini-card:hover .stack-book-cover__frame {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.14),
+    0 14px 26px -8px rgba(0, 0, 0, 0.28),
+    0 0 0 1px color-mix(in srgb, var(--foreground) 12%, transparent);
 }
 
 .stack-mini-card:focus-within {
   border-color: var(--accent);
 }
 
-.stack-mini-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
+.stack-mini-card__cover-col {
+  padding-top: 0.1rem;
 }
 
-.stack-mini-card__main {
-  margin-bottom: 0.8rem;
+.stack-mini-card__info-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.stack-mini-card__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.stack-mini-card__cat-link {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.stack-mini-card__cat-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .stack-mini-card__title {
   margin: 0;
   color: var(--heading);
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
 }
 
 .stack-mini-card__trigger {
@@ -99,26 +236,24 @@ html.stack-modal-open {
 }
 
 .stack-mini-card__zh {
-  margin: 0.2rem 0 0;
+  margin: 0.18rem 0 0;
   color: var(--muted-foreground);
-  font-size: 0.84rem;
-  line-height: 1.4;
+  font-size: 0.81rem;
+  line-height: 1.38;
 }
 
 .stack-mini-card__authors {
-  margin: 0.45rem 0 0;
+  margin: 0.38rem 0 0;
   color: var(--muted-foreground);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   line-height: 1.45;
 }
 
 .stack-mini-card__thesis {
-  margin: 0;
-  padding-top: 0.75rem;
-  border-top: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
-  color: color-mix(in srgb, var(--foreground) 92%, var(--heading));
-  font-size: 0.885rem;
-  line-height: 1.65;
+  margin: 0.65rem 0 0;
+  color: color-mix(in srgb, var(--foreground) 88%, var(--heading));
+  font-size: 0.845rem;
+  line-height: 1.62;
   font-style: normal;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -130,61 +265,38 @@ html.stack-modal-open {
   font-family: var(--font-prose-zh);
 }
 
-.stack-mini-card__bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 0.9rem;
-}
-
-.stack-mini-card__hint {
-  color: var(--muted-foreground);
-  font-size: 0.76rem;
-  font-weight: 500;
-  transition:
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.stack-mini-card:hover .stack-mini-card__hint {
-  color: var(--accent);
-  transform: translateX(2px);
-}
-
 /* ===== In-Place Detail Modal (<dialog>) ===== */
 .stack-modal {
   position: fixed;
   inset: 0;
   margin: auto;
   padding: 0;
-  width: min(820px, calc(100vw - 1.5rem));
+  width: min(840px, calc(100vw - 1.5rem));
   max-width: none;
-  max-height: min(88vh, 860px);
-  border: 1px solid color-mix(in srgb, var(--border) 95%, transparent);
-  border-radius: 0.8rem;
+  max-height: min(88vh, 880px);
+  border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
+  border-radius: 0.85rem;
   background: var(--background);
   color: var(--foreground);
-  box-shadow: 0 24px 64px -16px color-mix(in srgb, #000000 32%, transparent);
+  box-shadow: 0 28px 72px -18px color-mix(in srgb, #000000 36%, transparent);
   overflow: hidden;
 }
 
 .stack-modal::backdrop {
-  background: color-mix(in srgb, #000000 42%, transparent);
-  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, #000000 44%, transparent);
+  backdrop-filter: blur(5px);
 }
 
 .stack-modal[open] {
   display: flex;
   flex-direction: column;
-  animation: stack-modal-in 170ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: stack-modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes stack-modal-in {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(10px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -196,7 +308,7 @@ html.stack-modal-open {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  max-height: min(88vh, 860px);
+  max-height: min(88vh, 880px);
 }
 
 .stack-modal__bar {
@@ -205,8 +317,8 @@ html.stack-modal-open {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.7rem 1.25rem;
-  background: color-mix(in srgb, var(--foreground) 2.6%, var(--background));
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  background: color-mix(in srgb, var(--foreground) 2.2%, var(--background));
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
   flex-shrink: 0;
 }
 
@@ -230,7 +342,7 @@ html.stack-modal-open {
   width: 1.9rem;
   height: 1.9rem;
   border: 1px solid transparent;
-  border-radius: 0.4rem;
+  border-radius: 0.45rem;
   background: transparent;
   color: var(--muted-foreground);
   transition:
@@ -246,14 +358,14 @@ html.stack-modal-open {
 }
 
 .stack-modal__icon-btn:disabled {
-  opacity: 0.32;
+  opacity: 0.3;
   cursor: default;
 }
 
 .stack-modal__permalink {
   display: inline-flex;
   align-items: center;
-  padding: 0.22rem 0.6rem;
+  padding: 0.22rem 0.65rem;
   margin-inline: 0.2rem;
   border: 1px solid var(--border);
   border-radius: 9999px;
@@ -276,40 +388,58 @@ html.stack-modal-open {
 
 /* ===== Shared Detail Sheet (Modal + Standalone Page) ===== */
 .stack-sheet--detail {
-  border: 1px solid color-mix(in srgb, var(--border) 92%, transparent);
-  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--border) 88%, transparent);
+  border-radius: 0.8rem;
   background: var(--background);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--foreground) 4%, transparent);
   overflow: hidden;
 }
 
 .stack-sheet__header {
-  padding: 1.35rem 1.4rem 1.25rem;
-  background: color-mix(in srgb, var(--foreground) 2%, var(--background));
+  padding: 1.4rem 1.4rem 1.35rem;
+  background: color-mix(in srgb, var(--foreground) 1.8%, var(--background));
   border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
 }
 
+.stack-sheet__hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 540px) {
+  .stack-sheet__hero {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+}
+
+.stack-sheet__cover {
+  flex-shrink: 0;
+}
+
 .stack-sheet__body {
-  padding: 1.4rem 1.4rem 1.5rem;
+  padding: 1.45rem 1.4rem 1.55rem;
 }
 
 .stack-sheet__footer {
-  padding: 1rem 1.4rem 1.2rem;
-  background: color-mix(in srgb, var(--foreground) 1.7%, var(--background));
+  padding: 1.05rem 1.4rem 1.25rem;
+  background: color-mix(in srgb, var(--foreground) 1.6%, var(--background));
   border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
 }
 
 @media (min-width: 640px) {
   .stack-sheet__header {
-    padding: 1.55rem 1.9rem 1.4rem;
+    padding: 1.65rem 2rem 1.55rem;
   }
 
   .stack-sheet__body {
-    padding: 1.6rem 1.9rem 1.7rem;
+    padding: 1.65rem 2rem 1.75rem;
   }
 
   .stack-sheet__footer {
-    padding: 1.1rem 1.9rem 1.3rem;
+    padding: 1.15rem 2rem 1.35rem;
   }
 }
 
@@ -336,36 +466,12 @@ html.stack-modal-open {
   text-decoration: none;
 }
 
-.stack-official-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  border: 1px solid var(--border);
-  border-radius: 9999px;
-  padding: 0.18rem 0.65rem;
-  background: var(--background);
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    color 150ms ease,
-    border-color 150ms ease;
-}
-
-.stack-official-link:hover {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  text-decoration: none;
-}
-
 .stack-thesis {
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px dashed color-mix(in srgb, var(--border) 85%, transparent);
+  margin: 0.9rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px dashed color-mix(in srgb, var(--border) 82%, transparent);
   color: var(--heading);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.68;
   font-style: normal;
 }

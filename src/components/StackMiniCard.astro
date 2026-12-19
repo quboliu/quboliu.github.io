@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import StackBookCover from "@/components/StackBookCover.astro";
 import StackDetailContent from "@/components/StackDetailContent.astro";
 import { getStackCategoryBySlug } from "@/data/stackCategories";
 import { getEditionLocale } from "@/utils/contentEdition";
@@ -27,9 +28,9 @@ const {
   title: originalTitle,
   titleZh,
   authors,
-  publisher,
   year,
   edition,
+  cover,
   category: categorySlug,
   addedDatetime,
   oneLiner: originalOneLiner,
@@ -45,11 +46,9 @@ const addedDate = toPostDate(addedDatetime, timezone).format("YYYY-MM-DD");
 const catalogNumber = sequenceLabel.replace(/^#/, "№ ");
 const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
 const proseLang = english ? "en" : "zh-CN";
-
-const editionTag = [edition, year ? String(year) : undefined]
+const metaMeta = [authors.join(", "), edition, year ? String(year) : undefined]
   .filter(Boolean)
   .join(" · ");
-const shortPub = [publisher, editionTag].filter(Boolean).join(" · ");
 ---
 
 <article
@@ -62,25 +61,33 @@ const shortPub = [publisher, editionTag].filter(Boolean).join(" · ");
   data-stack-url={detailHref}
   data-stack-title={title}
 >
-  <div class="stack-mini-card__top">
-    {
-      showCategory && category ? (
-        <a href={categoryHref} class="stack-category-pill relative z-10">
-          {category.name}
-        </a>
-      ) : (
-        <span class="text-muted-foreground font-mono text-xs tabular-nums">
-          {addedDate}
-        </span>
-      )
-    }
-
-    <span class="text-muted-foreground font-mono text-xs tabular-nums">
-      {catalogNumber}
-    </span>
+  <div class="stack-mini-card__cover-col">
+    <StackBookCover
+      cover={cover}
+      title={title}
+      author={authors[0]}
+      size="card"
+    />
   </div>
 
-  <div class="stack-mini-card__main">
+  <div class="stack-mini-card__info-col">
+    <div class="stack-mini-card__eyebrow">
+      <span class="font-mono tabular-nums">{catalogNumber}</span>
+      {
+        showCategory && category && (
+          <>
+            <span aria-hidden="true">·</span>
+            <a
+              href={categoryHref}
+              class="stack-mini-card__cat-link relative z-10"
+            >
+              {category.name}
+            </a>
+          </>
+        )
+      }
+    </div>
+
     <h3 class="stack-mini-card__title">
       <button
         type="button"
@@ -100,26 +107,11 @@ const shortPub = [publisher, editionTag].filter(Boolean).join(" · ");
       )
     }
 
-    <p class="stack-mini-card__authors">
-      <span>{authors.join(", ")}</span>
-      {shortPub && <span class="opacity-75"> · {shortPub}</span>}
+    <p class="stack-mini-card__authors">{metaMeta}</p>
+
+    <p class="stack-mini-card__thesis" lang={proseLang}>
+      {oneLiner}
     </p>
-  </div>
-
-  <p class="stack-mini-card__thesis" lang={proseLang}>
-    {oneLiner}
-  </p>
-
-  <div class="stack-mini-card__bottom">
-    <time
-      datetime={addedDatetime.toISOString()}
-      class="text-muted-foreground font-mono text-xs tabular-nums"
-    >
-      {showCategory ? addedDate : editionTag || addedDate}
-    </time>
-    <span class="stack-mini-card__hint" aria-hidden="true">
-      {english ? "Read card" : "展开摘要"} →
-    </span>
   </div>
 
   <template data-stack-detail>

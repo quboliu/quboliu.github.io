@@ -10,6 +10,7 @@ year: 2023
 edition: "v1.10"
 category: "operating-systems"
 addedDatetime: 2026-12-18T10:00:00+08:00
+cover: "./cover.jpg"
 oneLiner: "从程序看到的进程、地址空间和文件出发，追问内核怎样隔离资源、协调共享访问并在崩溃后恢复一致性。"
 prerequisites: "能读懂使用指针的 C 程序，了解寄存器、栈和指令执行过程。"
 readingApproach: "先手推第 8、26 章的调度和线程交错，再用模拟器核对。读完第 42 章，可在附录 H 的 xv6 日志实验中插入崩溃点。"

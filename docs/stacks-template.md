@@ -4,6 +4,7 @@
 
 - `index.md`：中文主卡片
 - `_en.md`：对应英文卡片（`sourceDigest` 为 `sha256sum index.md` 的 SHA-256）
+- `cover.jpg`（或 `cover.png` / `cover.webp`，可选）：书籍封面图，在 `index.md` 中通过 `cover: "./cover.jpg"` 引用；缺失时自动回退为精装衬线体文字封面。
 
 `workId` 必须与 `/home/xuntingmu/literature/collection/books/catalog.json` 中的 `id` 一致；`category` 必须取自 `src/data/stackCategories.ts` 的 12 个稳定分类 slug。
 

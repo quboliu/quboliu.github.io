@@ -9,6 +9,7 @@ year: 2023
 edition: "v5.0.3"
 category: "ai-and-llm"
 addedDatetime: 2026-12-18T10:10:00+08:00
+cover: "./cover.jpg"
 oneLiner: "从网络能表示的函数出发，追问优化怎样选出一个解，以及能记住训练样本的模型为何还能预测新样本。"
 prerequisites: "具备线性代数、微积分和概率论基础。读生成模型与强化学习时，可用附录 B、C 复习矩阵求导和概率分布。"
 readingApproach: "顺读第 2 至 9 章，用配套 Notebook 4.1 和 8.3 重现函数复合与双重下降。读扩散模型前先推导第 17 章的变分下界。"

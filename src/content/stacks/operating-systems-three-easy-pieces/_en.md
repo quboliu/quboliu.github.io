@@ -3,7 +3,7 @@ title: "Operating Systems: Three Easy Pieces"
 oneLiner: "Processes, address spaces, and files reveal how a kernel isolates programs, coordinates access to shared state, and restores consistency after a crash."
 prerequisites: "Ability to read C programs that use pointers and familiarity with registers, the stack, and instruction execution."
 readingApproach: "Trace scheduling and thread interleavings in Chapters 8 and 26 by hand, then check your predictions with the simulators. After Chapter 42, inject crashes into the xv6 journaling project in Appendix H."
-sourceDigest: "90fc3174c8d9c1058b9c493467280c194504417fee5847309133b9d25348a36f"
+sourceDigest: "04525dd69448dc61a13801c051607a4b40aa0a48dfcd9342b060748cb1c121f9"
 ---
 
 ## Extended Abstract
