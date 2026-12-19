@@ -1,0 +1,164 @@
+---
+import { parse } from "@markmap/parse";
+
+type Props = {
+  markdown: string;
+  english: boolean;
+  bookTitle: string;
+  foldLevel?: number;
+  defaultLayout?: "tree" | "two-sided";
+};
+
+const {
+  markdown,
+  english,
+  bookTitle,
+  foldLevel = 2,
+  defaultLayout = "tree",
+} = Astro.props;
+
+const { root } = parse(markdown);
+const serializedTree = JSON.stringify(root).replace(/</g, "\\u003c");
+const headingText = english ? "Mind Map" : "思维导图";
+const hintText = english
+  ? "Click nodes to toggle · Drag to pan · Ctrl + scroll to zoom"
+  : "点击节点展开或收起 · 拖拽平移 · Ctrl + 滚轮缩放";
+---
+
+<section
+  class="stack-mindmap"
+  data-stack-mindmap
+  data-locale={english ? "en" : "zh"}
+  data-fold-level={String(foldLevel)}
+  data-layout={defaultLayout}
+  aria-label={english ? `${bookTitle} mind map` : `《${bookTitle}》思维导图`}
+>
+  <div class="stack-mindmap__header">
+    <h2 id="mindmap" data-stack-section-heading class="stack-mindmap__heading">
+      {headingText}
+    </h2>
+
+    <div
+      class="stack-mindmap__controls"
+      role="toolbar"
+      aria-label={english ? "Mind map controls" : "思维导图控制"}
+    >
+      <span
+        class="stack-mindmap__mode-group"
+        role="group"
+        aria-label={english ? "Layout mode" : "布局模式"}
+      >
+        <button
+          type="button"
+          class="stack-mindmap__btn"
+          data-mm-action="layout-tree"
+          aria-pressed={defaultLayout === "tree"}
+          title={english ? "Left-to-right tree layout" : "从左向右树状布局"}
+        >
+          {english ? "Tree" : "树状"}
+        </button>
+        <span class="stack-mindmap__slash" aria-hidden="true">/</span>
+        <button
+          type="button"
+          class="stack-mindmap__btn"
+          data-mm-action="layout-two-sided"
+          aria-pressed={defaultLayout === "two-sided"}
+          title={english ? "Balanced two-sided layout" : "左右对称双向布局"}
+        >
+          {english ? "Balanced" : "双向"}
+        </button>
+      </span>
+      <span class="stack-mindmap__sep" aria-hidden="true">·</span>
+      <button
+        type="button"
+        class="stack-mindmap__btn"
+        data-mm-action="expand"
+        title={english ? "Expand all nodes" : "全部展开"}
+      >
+        {english ? "Expand" : "展开"}
+      </button>
+      <button
+        type="button"
+        class="stack-mindmap__btn"
+        data-mm-action="fold"
+        title={english ? "Fold to overview" : "收起至概览"}
+      >
+        {english ? "Fold" : "收起"}
+      </button>
+      <button
+        type="button"
+        class="stack-mindmap__btn"
+        data-mm-action="fit"
+        title={english ? "Fit to view" : "适配视口"}
+      >
+        {english ? "Fit" : "适配"}
+      </button>
+      <span class="stack-mindmap__sep" aria-hidden="true">·</span>
+      <button
+        type="button"
+        class="stack-mindmap__btn stack-mindmap__btn--mono"
+        data-mm-action="zoom-out"
+        aria-label={english ? "Zoom out" : "缩小"}
+        title={english ? "Zoom out" : "缩小"}
+      >
+        −
+      </button>
+      <button
+        type="button"
+        class="stack-mindmap__btn stack-mindmap__btn--mono"
+        data-mm-action="zoom-in"
+        aria-label={english ? "Zoom in" : "放大"}
+        title={english ? "Zoom in" : "放大"}
+      >
+        +
+      </button>
+      <span class="stack-mindmap__sep" aria-hidden="true">·</span>
+      <button
+        type="button"
+        class="stack-mindmap__btn"
+        data-mm-action="fullscreen"
+        aria-pressed="false"
+        title={english ? "Toggle fullscreen" : "全屏查看"}
+      >
+        {english ? "Fullscreen" : "全屏"}
+      </button>
+    </div>
+  </div>
+
+  <div class="stack-mindmap__stage">
+    <svg
+      data-stack-mindmap-svg
+      class="stack-mindmap__svg"
+      role="img"
+      aria-label={english
+        ? `Interactive mind map for ${bookTitle}`
+        : `《${bookTitle}》交互式思维导图`}></svg>
+    <p class="stack-mindmap__hint" data-mm-hint aria-hidden="true">
+      {hintText}
+    </p>
+  </div>
+
+  <script
+    type="application/json"
+    data-stack-mindmap-data
+    is:inline
+    set:html={serializedTree}
+  />
+</section>
+
+<script>
+  import {
+    destroyStackMindmaps,
+    hydrateStackMindmaps,
+  } from "@/scripts/stack-mindmap";
+
+  function bootStandaloneMindmaps() {
+    hydrateStackMindmaps(document);
+  }
+
+  document.addEventListener("astro:page-load", bootStandaloneMindmaps);
+  document.addEventListener("astro:before-swap", () =>
+    destroyStackMindmaps(document)
+  );
+  bootStandaloneMindmaps();
+</script>

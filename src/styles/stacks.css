@@ -844,3 +844,171 @@ html.stack-modal-open {
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* ===== Minimalist Interactive Markmap Mind Map ===== */
+html.stack-mindmap-fullscreen {
+  overflow: hidden;
+}
+
+.stack-mindmap {
+  margin: 0 0 2.15rem;
+}
+
+.stack-mindmap__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.stack-mindmap__heading {
+  margin: 0;
+  scroll-margin-top: 1.25rem;
+  font-family: var(--font-main);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+.stack-mindmap__controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.55rem;
+  font-family: var(--font-main);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.stack-mindmap__btn {
+  padding: 0.12rem 0.2rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.stack-mindmap__btn:hover {
+  color: var(--accent);
+}
+
+.stack-mindmap__btn[aria-pressed="true"] {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.stack-mindmap__btn:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stack-mindmap__btn--mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding-inline: 0.28rem;
+}
+
+.stack-mindmap__sep {
+  opacity: 0.45;
+  user-select: none;
+}
+
+.stack-mindmap__mode-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+}
+
+.stack-mindmap__slash {
+  opacity: 0.35;
+  user-select: none;
+}
+
+.stack-mindmap__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 46vh, 460px);
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  border-radius: 0.5rem;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.stack-sheet--detail .stack-mindmap__stage {
+  height: clamp(360px, 54vh, 520px);
+}
+
+.stack-mindmap__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.stack-mindmap__hint {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.55rem;
+  margin: 0;
+  pointer-events: none;
+  font-family: var(--font-main);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--muted-foreground);
+  opacity: 0.65;
+  transition: opacity 240ms ease;
+}
+
+.stack-mindmap__hint.is-quiet {
+  opacity: 0.25;
+}
+
+/* Clean full-viewport reading overlay */
+.stack-mindmap.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1rem 1.5rem 1.25rem;
+  background: var(--background);
+}
+
+.stack-mindmap.is-fullscreen .stack-mindmap__header {
+  flex-shrink: 0;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.stack-mindmap.is-fullscreen .stack-mindmap__stage {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border-color: color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.stack-mindmap.is-fullscreen .stack-mindmap__svg {
+  touch-action: none;
+}
+
+@media (max-width: 540px) {
+  .stack-mindmap__stage {
+    height: 310px;
+  }
+
+  .stack-mindmap__hint {
+    display: none;
+  }
+}

@@ -1,7 +1,10 @@
 ---
+import fs from "node:fs";
+import path from "node:path";
 import { getEntry, render, type CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import StackBookCover from "@/components/StackBookCover.astro";
+import StackMindmap from "@/components/StackMindmap.astro";
 import { getStackCategoryBySlug } from "@/data/stackCategories";
 import { getEditionLocale } from "@/utils/contentEdition";
 import { toPostDate } from "@/utils/formatPostDate";
@@ -28,7 +31,20 @@ if (english && !englishEdition) {
 
 const activeEntry = englishEdition ?? entry;
 const { Content, headings } = await render(activeEntry);
-const sectionHeadings = headings.filter(h => h.depth === 2);
+const mindmapPath = path.resolve(
+  "src/content/stacks",
+  entry.id,
+  english ? "mindmap_en.md" : "mindmap.md"
+);
+const mindmapMarkdown = fs.existsSync(mindmapPath)
+  ? fs.readFileSync(mindmapPath, "utf8").trim()
+  : "";
+const sectionHeadings = [
+  ...(mindmapMarkdown
+    ? [{ slug: "mindmap", text: english ? "Mind Map" : "思维导图" }]
+    : []),
+  ...headings.filter(h => h.depth === 2),
+];
 
 const {
   workId,
@@ -250,6 +266,15 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
   }
 
   <div class="stack-sheet__body">
+    {
+      mindmapMarkdown && (
+        <StackMindmap
+          markdown={mindmapMarkdown}
+          english={english}
+          bookTitle={title}
+        />
+      )
+    }
     <div class="app-prose stack-prose max-w-none" lang={proseLang}>
       <Content />
     </div>

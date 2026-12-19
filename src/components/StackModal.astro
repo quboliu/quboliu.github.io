@@ -185,6 +185,39 @@ const english = locale === "en";
     let renderToken = 0;
     let sectionNodes: HTMLElement[] = [];
     let jumpButtons: HTMLButtonElement[] = [];
+    let mindmapModule: typeof import("@/scripts/stack-mindmap") | undefined;
+    let mindmapModulePromise:
+      Promise<typeof import("@/scripts/stack-mindmap")> | undefined;
+
+    function loadMindmapModule() {
+      if (!mindmapModulePromise) {
+        mindmapModulePromise = import("@/scripts/stack-mindmap").then(mod => {
+          mindmapModule = mod;
+          return mod;
+        });
+      }
+      return mindmapModulePromise;
+    }
+
+    function teardownModalMindmaps() {
+      if (mindmapModule) {
+        mindmapModule.destroyStackMindmaps(bodyEl!);
+      }
+    }
+
+    function hydrateModalMindmaps(sheet: HTMLElement, token: number) {
+      if (!sheet.querySelector("[data-stack-mindmap]")) return;
+      void loadMindmapModule().then(mod => {
+        if (
+          token !== renderToken ||
+          !dialog!.open ||
+          !bodyEl!.contains(sheet)
+        ) {
+          return;
+        }
+        mod.hydrateStackMindmaps(sheet);
+      });
+    }
 
     const getCards = () =>
       Array.from(document.querySelectorAll<HTMLElement>("[data-stack-card]"));
@@ -233,7 +266,9 @@ const english = locale === "en";
 
     function buildJumpBar(sheet: HTMLElement) {
       sectionNodes = Array.from(
-        sheet.querySelectorAll<HTMLElement>(".stack-prose > h2")
+        sheet.querySelectorAll<HTMLElement>(
+          "[data-stack-section-heading], .stack-prose > h2"
+        )
       );
       jumpButtons = [];
       jumpBarEl!.replaceChildren();
@@ -371,22 +406,27 @@ const english = locale === "en";
 
       const cached = detailSheetCache.get(url);
       if (cached) {
+        teardownModalMindmaps();
         const clone = cached.cloneNode(true) as HTMLElement;
         bodyEl!.replaceChildren(clone);
         bodyEl!.scrollTop = 0;
         buildJumpBar(clone);
+        hydrateModalMindmaps(clone, token);
         return true;
       }
 
+      teardownModalMindmaps();
       renderLoading(card.dataset.stackTitle ?? "");
 
       try {
         const sheet = await fetchDetailSheet(url);
         if (token !== renderToken || activeCard !== card) return false;
+        teardownModalMindmaps();
         const clone = sheet.cloneNode(true) as HTMLElement;
         bodyEl!.replaceChildren(clone);
         bodyEl!.scrollTop = 0;
         buildJumpBar(clone);
+        hydrateModalMindmaps(clone, token);
         return true;
       } catch {
         if (token === renderToken && activeCard === card) {
@@ -410,6 +450,7 @@ const english = locale === "en";
     }
 
     function closeModal(clearHash = true) {
+      teardownModalMindmaps();
       if (dialog!.open) {
         dialog!.close();
       }
@@ -506,6 +547,7 @@ const english = locale === "en";
     dialog.addEventListener(
       "close",
       () => {
+        teardownModalMindmaps();
         setScrollLock(false);
         if (activeCard) {
           const workId = activeCard.dataset.stackCard;
