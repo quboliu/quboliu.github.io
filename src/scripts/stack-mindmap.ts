@@ -17,23 +17,90 @@ import {
 
 type LayoutMode = "tree" | "two-sided";
 
-const LIGHT_BRANCH_COLORS = [
-  "#2563eb", // vivid cobalt blue
-  "#10b981", // bright emerald
-  "#f59e0b", // golden amber
-  "#ef4444", // coral red
-  "#8b5cf6", // vivid violet
-  "#06b6d4", // bright cyan
-] as const;
+interface BranchPalette {
+  stroke: string;
+  fillStrong: string;
+  borderStrong: string;
+  fillSoft: string;
+}
 
-const DARK_BRANCH_COLORS = [
-  "#60a5fa", // bright sky blue
-  "#34d399", // luminous emerald
-  "#fbbf24", // warm sun gold
-  "#fb7185", // bright coral rose
-  "#a78bfa", // luminous violet
-  "#22d3ee", // electric cyan
-] as const;
+const LIGHT_PALETTE: readonly BranchPalette[] = [
+  {
+    stroke: "#2563eb", // vivid cobalt blue
+    fillStrong: "#cfe2ff",
+    borderStrong: "#8ab6fb",
+    fillSoft: "#e6f0ff",
+  },
+  {
+    stroke: "#10b981", // bright emerald
+    fillStrong: "#c2f4de",
+    borderStrong: "#5ee1b0",
+    fillSoft: "#e0f9ee",
+  },
+  {
+    stroke: "#f59e0b", // golden amber
+    fillStrong: "#fde49c",
+    borderStrong: "#f8c448",
+    fillSoft: "#fef2cc",
+  },
+  {
+    stroke: "#ef4444", // coral red
+    fillStrong: "#fecaca",
+    borderStrong: "#f89494",
+    fillSoft: "#fee6e6",
+  },
+  {
+    stroke: "#8b5cf6", // vivid violet
+    fillStrong: "#ddd6fe",
+    borderStrong: "#b9a6fc",
+    fillSoft: "#ede8ff",
+  },
+  {
+    stroke: "#06b6d4", // bright cyan
+    fillStrong: "#baf0fa",
+    borderStrong: "#5cdcf0",
+    fillSoft: "#ddf8fc",
+  },
+];
+
+const DARK_PALETTE: readonly BranchPalette[] = [
+  {
+    stroke: "#60a5fa", // bright sky blue
+    fillStrong: "#113757",
+    borderStrong: "#3b82f6",
+    fillSoft: "#0b2c45",
+  },
+  {
+    stroke: "#34d399", // luminous emerald
+    fillStrong: "#0b403f",
+    borderStrong: "#10b981",
+    fillSoft: "#073235",
+  },
+  {
+    stroke: "#fbbf24", // warm sun gold
+    fillStrong: "#3f361c",
+    borderStrong: "#d97706",
+    fillSoft: "#2d281b",
+  },
+  {
+    stroke: "#fb7185", // bright coral rose
+    fillStrong: "#452134",
+    borderStrong: "#f43f5e",
+    fillSoft: "#331c2c",
+  },
+  {
+    stroke: "#a78bfa", // luminous violet
+    fillStrong: "#2d2857",
+    borderStrong: "#8b5cf6",
+    fillSoft: "#202045",
+  },
+  {
+    stroke: "#22d3ee", // electric cyan
+    fillStrong: "#093f52",
+    borderStrong: "#06b6d4",
+    fillSoft: "#063140",
+  },
+];
 
 const FONT_FAMILY =
   '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
@@ -41,7 +108,7 @@ const CODE_FONT_FAMILY =
   'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace';
 
 const FOLD_RADIUS = 4.6;
-const OUTGOING_OFFSET = 2;
+const OUTGOING_OFFSET = 1;
 
 function getColorScheme(): "light" | "dark" {
   return document.documentElement.getAttribute("data-theme") === "dark"
@@ -61,14 +128,6 @@ function sCurve(from: Anchor, to: Anchor): string {
   return `M${from.x},${from.y}C${mx},${from.y},${mx},${to.y},${to.x},${to.y}`;
 }
 
-function alignFor(
-  direction: NodeContext["direction"]
-): "start" | "end" | "center" {
-  if (direction === "left") return "end";
-  if (direction === "right") return "start";
-  return "center";
-}
-
 /**
  * Editorial Ink theme tailored to the blog's light (#ffffff) and dark (#01242e)
  * palettes. Primary branches receive deterministic sequential colors with zero
@@ -78,34 +137,44 @@ function alignFor(
 function createEditorialTheme(root: MarkmapNode): Theme {
   const branchOrder = new Map<string, number>();
   root.children.forEach((child, idx) => {
-    branchOrder.set(child.id, idx % LIGHT_BRANCH_COLORS.length);
+    branchOrder.set(child.id, idx % LIGHT_PALETTE.length);
   });
+
+  const branchIdxOf = (path: readonly string[]): number => {
+    const branchId = path[1];
+    return branchId != null ? (branchOrder.get(branchId) ?? 0) : 0;
+  };
 
   const colorOf = (path: readonly string[], depth: number): string => {
     if (depth === 0) return "var(--mm-root-stroke)";
-    const branchId = path[1];
-    const index = branchId != null ? (branchOrder.get(branchId) ?? 0) : 0;
-    return `var(--mm-branch-${index})`;
+    return `var(--mm-branch-${branchIdxOf(path)})`;
   };
 
-  const lightBranchTokens = Object.fromEntries(
-    LIGHT_BRANCH_COLORS.map((color, idx) => [`mm-branch-${idx}`, color])
-  );
-  const darkBranchTokens = Object.fromEntries(
-    DARK_BRANCH_COLORS.map((color, idx) => [`mm-branch-${idx}`, color])
-  );
+  const buildPaletteTokens = (palette: readonly BranchPalette[]) => {
+    const entries: [string, string][] = [];
+    palette.forEach((item, idx) => {
+      entries.push([`mm-branch-${idx}`, item.stroke]);
+      entries.push([`mm-fill-strong-${idx}`, item.fillStrong]);
+      entries.push([`mm-border-strong-${idx}`, item.borderStrong]);
+      entries.push([`mm-fill-soft-${idx}`, item.fillSoft]);
+    });
+    return Object.fromEntries(entries);
+  };
+
+  const lightBranchTokens = buildPaletteTokens(LIGHT_PALETTE);
+  const darkBranchTokens = buildPaletteTokens(DARK_PALETTE);
 
   return {
     name: "editorial-ink",
     tokens: {
-      "mm-text": "#2a2e33",
+      "mm-text": "#1e293b",
       "mm-bg": "#ffffff",
       "mm-toggle-bg": "#ffffff",
-      "mm-root-bg": "#f5f7fa",
-      "mm-root-stroke": "#2d3b4a",
-      "mm-link": "#3273dc",
-      "mm-code-bg": "#f1f4f7",
-      "mm-code-text": "#2d4054",
+      "mm-root-bg": "#f1f5f9",
+      "mm-root-stroke": "#334155",
+      "mm-link": "#2563eb",
+      "mm-code-bg": "rgba(15, 23, 42, 0.075)",
+      "mm-code-text": "#1e293b",
       "mm-mark-bg": "#fff3c4",
       "mm-checkbox": "#4b5563",
       "mm-note-dot": "#8b95a1",
@@ -118,14 +187,14 @@ function createEditorialTheme(root: MarkmapNode): Theme {
       ...lightBranchTokens,
     },
     darkTokens: {
-      "mm-text": "#e0eaee",
+      "mm-text": "#eaf2f5",
       "mm-bg": "#01242e",
       "mm-toggle-bg": "#01242e",
-      "mm-root-bg": "#063240",
+      "mm-root-bg": "#0a3a4a",
       "mm-root-stroke": "#9ac4d6",
       "mm-link": "#8cc2dd",
-      "mm-code-bg": "#083442",
-      "mm-code-text": "#bce0ee",
+      "mm-code-bg": "rgba(255, 255, 255, 0.11)",
+      "mm-code-text": "#e2f3fa",
       "mm-mark-bg": "#594b1a",
       "mm-checkbox": "#9ab3be",
       "mm-note-dot": "#7da0ad",
@@ -147,10 +216,9 @@ function createEditorialTheme(root: MarkmapNode): Theme {
     codeFontFamily: CODE_FONT_FAMILY,
     textFill: "var(--mm-text)",
     node: {
-      padding: [4, 9, 4, 9],
-      minHeight: 28,
-      textAlign: (ctx: NodeContext) =>
-        ctx.depth === 0 ? "center" : alignFor(ctx.direction),
+      padding: [6, 12, 6, 12],
+      minHeight: 32,
+      textAlign: (ctx: NodeContext) => (ctx.depth === 0 ? "center" : "start"),
       render(_node, box, ctx) {
         const color = colorOf(ctx.path, ctx.depth);
         if (ctx.depth === 0) {
@@ -161,18 +229,35 @@ function createEditorialTheme(root: MarkmapNode): Theme {
               y: 0,
               w: box.width,
               h: box.height,
-              r: 7,
+              r: 9,
               fill: "var(--mm-root-bg)",
               stroke: color,
-              strokeWidth: 1.8,
+              strokeWidth: 2,
             },
           ];
         }
 
-        // Endpoint-label style: text sits at the tip of the incoming branch curve
-        // with no underline beneath it; collapsible parents display a colored dot
-        // at their outgoing endpoint where child branches radiate out.
-        if (!ctx.hasChildren) return [];
+        const idx = branchIdxOf(ctx.path);
+        const isPrimary = ctx.depth === 1;
+        const block = {
+          kind: "rect" as const,
+          x: 0,
+          y: 0,
+          w: box.width,
+          h: box.height,
+          r: isPrimary ? 8 : 7,
+          fill: isPrimary
+            ? `var(--mm-fill-strong-${idx})`
+            : `var(--mm-fill-soft-${idx})`,
+          ...(isPrimary
+            ? {
+                stroke: `var(--mm-border-strong-${idx})`,
+                strokeWidth: 1.4,
+              }
+            : {}),
+        };
+
+        if (!ctx.hasChildren) return [block];
 
         const cy = box.height / 2;
         const cx =
@@ -180,6 +265,7 @@ function createEditorialTheme(root: MarkmapNode): Theme {
             ? -OUTGOING_OFFSET
             : box.width + OUTGOING_OFFSET;
         return [
+          block,
           {
             kind: "rect" as const,
             x: cx - FOLD_RADIUS,
