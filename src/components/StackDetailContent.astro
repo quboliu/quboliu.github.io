@@ -27,7 +27,8 @@ if (english && !englishEdition) {
 }
 
 const activeEntry = englishEdition ?? entry;
-const { Content } = await render(activeEntry);
+const { Content, headings } = await render(activeEntry);
+const sectionHeadings = headings.filter(h => h.depth === 2);
 
 const {
   workId,
@@ -61,7 +62,6 @@ const readingApproach =
 const category = getStackCategoryBySlug(categorySlug, english);
 const categoryHref = `${getRelativeLocaleUrl(locale, "stacks/categories")}#area-${categorySlug}`;
 const detailHref = getStackUrl(entry.id, locale);
-const addedDate = toPostDate(addedDatetime, timezone).format("YYYY-MM-DD");
 const updatedDate =
   modDatetime && modDatetime > addedDatetime
     ? toPostDate(modDatetime, timezone).format("YYYY-MM-DD")
@@ -104,6 +104,7 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
 
 <article
   id={mode === "detail" ? `stack-${workId}` : undefined}
+  data-stack-sheet={workId}
   class:list={[
     "stack-sheet",
     mode === "modal" ? "stack-sheet--modal" : "stack-sheet--detail",
@@ -112,7 +113,10 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
   <header class="stack-sheet__header">
     {
       mode === "detail" && (
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div
+          data-stack-detail-only
+          class="mb-4 flex flex-wrap items-center justify-between gap-2"
+        >
           <div class="flex flex-wrap items-center gap-2">
             {category && (
               <a href={categoryHref} class="stack-category-pill">
@@ -154,6 +158,7 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
           {
             mode === "detail" ? (
               <h1
+                data-stack-sheet-heading
                 style={{ viewTransitionName: toTransitionName(workId) }}
                 class="text-heading text-2xl leading-snug font-bold tracking-[-0.015em] sm:text-[1.7rem]"
               >
@@ -162,6 +167,7 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
             ) : (
               <h2
                 id="stack-modal-title"
+                data-stack-sheet-heading
                 class="text-heading text-xl leading-snug font-bold tracking-[-0.015em] sm:text-[1.45rem]"
               >
                 {title}
@@ -223,6 +229,25 @@ const showAlternateZh = !english && Boolean(titleZh) && titleZh !== title;
       </div>
     </div>
   </header>
+
+  {
+    mode === "detail" && sectionHeadings.length > 1 && (
+      <nav
+        data-stack-detail-only
+        class="stack-sheet__toc"
+        aria-label={english ? "Book sections" : "书摘目录"}
+      >
+        {sectionHeadings.map((heading, idx) => (
+          <a href={`#${heading.slug}`} class="stack-jump-pill">
+            <span class="stack-jump-pill__num">
+              {String(idx + 1).padStart(2, "0")}
+            </span>
+            <span>{heading.text}</span>
+          </a>
+        ))}
+      </nav>
+    )
+  }
 
   <div class="stack-sheet__body">
     <div class="app-prose stack-prose max-w-none" lang={proseLang}>

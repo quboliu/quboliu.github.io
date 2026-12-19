@@ -11,6 +11,7 @@ const english = locale === "en";
 <dialog
   id="stack-modal"
   data-stack-modal
+  data-stack-locale={english ? "en" : "zh"}
   aria-labelledby="stack-modal-title"
   class="stack-modal"
 >
@@ -64,12 +65,76 @@ const english = locale === "en";
       </div>
     </div>
 
+    <nav
+      data-stack-modal-jump
+      class="stack-modal__jump"
+      aria-label={english ? "Jump to section" : "跳转到章节"}
+      hidden
+    >
+    </nav>
+
     <div data-stack-modal-body class="stack-modal__scroll"></div>
   </div>
 </dialog>
 
 <script>
   let stackModalController: AbortController | undefined;
+  const detailSheetCache = new Map<string, HTMLElement>();
+  const detailInflight = new Map<string, Promise<HTMLElement>>();
+
+  function fetchDetailSheet(url: string): Promise<HTMLElement> {
+    const cached = detailSheetCache.get(url);
+    if (cached) return Promise.resolve(cached);
+
+    const existing = detailInflight.get(url);
+    if (existing) return existing;
+
+    const task = fetch(url, { headers: { Accept: "text/html" } })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      })
+      .then(html => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const sheet = doc.querySelector<HTMLElement>("[data-stack-sheet]");
+        if (!sheet) throw new Error("Missing stack detail sheet");
+
+        const cleaned = sheet.cloneNode(true) as HTMLElement;
+        cleaned.removeAttribute("id");
+        cleaned.classList.remove("stack-sheet--detail");
+        cleaned.classList.add("stack-sheet--modal");
+        cleaned
+          .querySelectorAll("[data-stack-detail-only]")
+          .forEach(el => el.remove());
+
+        const h1 = cleaned.querySelector<HTMLElement>(
+          "h1[data-stack-sheet-heading]"
+        );
+        if (h1) {
+          const h2 = document.createElement("h2");
+          h2.id = "stack-modal-title";
+          h2.className =
+            "text-heading text-xl leading-snug font-bold tracking-[-0.015em] sm:text-[1.45rem]";
+          h2.textContent = h1.textContent;
+          h1.replaceWith(h2);
+        }
+
+        detailSheetCache.set(url, cleaned);
+        return cleaned;
+      })
+      .finally(() => {
+        detailInflight.delete(url);
+      });
+
+    detailInflight.set(url, task);
+    return task;
+  }
+
+  function prefetchCard(card: HTMLElement | undefined) {
+    const url = card?.dataset.stackUrl;
+    if (!url || detailSheetCache.has(url) || detailInflight.has(url)) return;
+    void fetchDetailSheet(url).catch(() => {});
+  }
 
   function initStackModal() {
     stackModalController?.abort();
@@ -79,7 +144,11 @@ const english = locale === "en";
       document.querySelector<HTMLDialogElement>("[data-stack-modal]");
     if (!dialog) return;
 
+    const english = dialog.dataset.stackLocale === "en";
     const bodyEl = dialog.querySelector<HTMLElement>("[data-stack-modal-body]");
+    const jumpBarEl = dialog.querySelector<HTMLElement>(
+      "[data-stack-modal-jump]"
+    );
     const yearEl = dialog.querySelector<HTMLElement>("[data-stack-modal-year]");
     const categoryEl = dialog.querySelector<HTMLAnchorElement>(
       "[data-stack-modal-category]"
@@ -99,6 +168,7 @@ const english = locale === "en";
 
     if (
       !bodyEl ||
+      !jumpBarEl ||
       !yearEl ||
       !categoryEl ||
       !permalinkEl ||
@@ -112,6 +182,9 @@ const english = locale === "en";
     const { signal } = stackModalController;
     let activeCard: HTMLElement | null = null;
     let lastFocused: HTMLElement | null = null;
+    let renderToken = 0;
+    let sectionNodes: HTMLElement[] = [];
+    let jumpButtons: HTMLButtonElement[] = [];
 
     const getCards = () =>
       Array.from(document.querySelectorAll<HTMLElement>("[data-stack-card]"));
@@ -125,14 +198,140 @@ const english = locale === "en";
       const index = activeCard ? cards.indexOf(activeCard) : -1;
       prevBtn!.disabled = index <= 0;
       nextBtn!.disabled = index < 0 || index >= cards.length - 1;
+      if (index >= 0) {
+        prefetchCard(cards[index - 1]);
+        prefetchCard(cards[index + 1]);
+      }
     }
 
-    function renderCard(card: HTMLElement, syncHash = true) {
-      const template = card.querySelector<HTMLTemplateElement>(
-        "template[data-stack-detail]"
-      );
-      if (!template) return false;
+    function setActiveJump(activeIndex: number) {
+      jumpButtons.forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === activeIndex);
+        if (i === activeIndex) {
+          btn.setAttribute("aria-current", "location");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      });
+    }
 
+    function syncActiveJumpFromScroll() {
+      if (sectionNodes.length === 0) return;
+      const containerTop = bodyEl!.getBoundingClientRect().top;
+      let activeIdx = 0;
+      for (let i = 0; i < sectionNodes.length; i++) {
+        const relTop =
+          sectionNodes[i].getBoundingClientRect().top - containerTop;
+        if (relTop <= 48) {
+          activeIdx = i;
+        } else {
+          break;
+        }
+      }
+      setActiveJump(activeIdx);
+    }
+
+    function buildJumpBar(sheet: HTMLElement) {
+      sectionNodes = Array.from(
+        sheet.querySelectorAll<HTMLElement>(".stack-prose > h2")
+      );
+      jumpButtons = [];
+      jumpBarEl!.replaceChildren();
+
+      if (sectionNodes.length < 2) {
+        jumpBarEl!.hidden = true;
+        return;
+      }
+
+      sectionNodes.forEach((heading, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stack-jump-pill";
+
+        const num = document.createElement("span");
+        num.className = "stack-jump-pill__num";
+        num.textContent = String(idx + 1).padStart(2, "0");
+
+        const label = document.createElement("span");
+        label.textContent = heading.textContent?.trim() ?? "";
+
+        btn.append(num, label);
+        btn.addEventListener(
+          "click",
+          () => {
+            const targetTop =
+              heading.getBoundingClientRect().top -
+              bodyEl!.getBoundingClientRect().top +
+              bodyEl!.scrollTop -
+              16;
+            bodyEl!.scrollTo({
+              top: Math.max(0, targetTop),
+              behavior: "smooth",
+            });
+            setActiveJump(idx);
+          },
+          { signal }
+        );
+        jumpButtons.push(btn);
+        jumpBarEl!.append(btn);
+      });
+
+      jumpBarEl!.hidden = false;
+      setActiveJump(0);
+    }
+
+    function renderLoading(title: string) {
+      jumpBarEl!.hidden = true;
+      jumpBarEl!.replaceChildren();
+      sectionNodes = [];
+      jumpButtons = [];
+
+      const box = document.createElement("div");
+      box.className = "stack-modal__loading";
+      const h = document.createElement("h2");
+      h.id = "stack-modal-title";
+      h.className = "stack-modal__loading-title";
+      h.textContent = title;
+      const p = document.createElement("p");
+      p.className = "stack-modal__loading-note";
+      p.textContent = english ? "Loading book dossier…" : "正在展开书摘详情…";
+      box.append(h, p);
+      bodyEl!.replaceChildren(box);
+      bodyEl!.scrollTop = 0;
+    }
+
+    function renderError(card: HTMLElement, url: string) {
+      jumpBarEl!.hidden = true;
+      const box = document.createElement("div");
+      box.className = "stack-modal__loading";
+      const msg = document.createElement("p");
+      msg.className = "stack-modal__loading-note";
+      msg.textContent = english
+        ? "Could not load this book in place."
+        : "暂时无法在浮窗中加载该书详情。";
+
+      const actions = document.createElement("div");
+      actions.className = "mt-4 flex flex-wrap justify-center gap-2";
+
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "stack-modal__permalink cursor-pointer";
+      retry.textContent = english ? "Retry" : "重试";
+      retry.addEventListener("click", () => void renderCard(card, false), {
+        signal,
+      });
+
+      const direct = document.createElement("a");
+      direct.href = url;
+      direct.className = "stack-modal__permalink";
+      direct.textContent = english ? "Open standalone page ↗" : "打开独立页 ↗";
+
+      actions.append(retry, direct);
+      box.append(msg, actions);
+      bodyEl!.replaceChildren(box);
+    }
+
+    function updateChrome(card: HTMLElement, syncHash: boolean) {
       activeCard = card;
       const pubYear = card.dataset.stackYear ?? "";
       if (pubYear) {
@@ -154,8 +353,6 @@ const english = locale === "en";
       }
 
       permalinkEl!.href = card.dataset.stackUrl ?? "#";
-      bodyEl!.replaceChildren(template.content.cloneNode(true));
-      bodyEl!.scrollTop = 0;
       updateNavButtons();
 
       const workId = card.dataset.stackCard;
@@ -163,12 +360,43 @@ const english = locale === "en";
       if (syncHash && workId && currentHash !== workId) {
         history.replaceState(null, "", `#${encodeURIComponent(workId)}`);
       }
+    }
 
-      return true;
+    async function renderCard(card: HTMLElement, syncHash = true) {
+      const url = card.dataset.stackUrl;
+      if (!url) return false;
+
+      const token = ++renderToken;
+      updateChrome(card, syncHash);
+
+      const cached = detailSheetCache.get(url);
+      if (cached) {
+        const clone = cached.cloneNode(true) as HTMLElement;
+        bodyEl!.replaceChildren(clone);
+        bodyEl!.scrollTop = 0;
+        buildJumpBar(clone);
+        return true;
+      }
+
+      renderLoading(card.dataset.stackTitle ?? "");
+
+      try {
+        const sheet = await fetchDetailSheet(url);
+        if (token !== renderToken || activeCard !== card) return false;
+        const clone = sheet.cloneNode(true) as HTMLElement;
+        bodyEl!.replaceChildren(clone);
+        bodyEl!.scrollTop = 0;
+        buildJumpBar(clone);
+        return true;
+      } catch {
+        if (token === renderToken && activeCard === card) {
+          renderError(card, url);
+        }
+        return false;
+      }
     }
 
     function openCard(card: HTMLElement, syncHash = true) {
-      if (!renderCard(card, syncHash)) return;
       if (!dialog!.open) {
         lastFocused =
           document.activeElement instanceof HTMLElement
@@ -178,6 +406,7 @@ const english = locale === "en";
         dialog!.showModal();
         closeBtn!.focus({ preventScroll: true });
       }
+      void renderCard(card, syncHash);
     }
 
     function closeModal(clearHash = true) {
@@ -205,9 +434,36 @@ const english = locale === "en";
       const index = cards.indexOf(activeCard);
       const target = cards[index + delta];
       if (target) {
-        renderCard(target, true);
+        void renderCard(target, true);
       }
     }
+
+    bodyEl.addEventListener("scroll", syncActiveJumpFromScroll, {
+      passive: true,
+      signal,
+    });
+
+    document.addEventListener(
+      "pointerenter",
+      event => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const card = target.closest<HTMLElement>("[data-stack-card]");
+        if (card) prefetchCard(card);
+      },
+      { capture: true, signal }
+    );
+
+    document.addEventListener(
+      "focusin",
+      event => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const card = target.closest<HTMLElement>("[data-stack-card]");
+        if (card) prefetchCard(card);
+      },
+      { signal }
+    );
 
     document.addEventListener(
       "click",
@@ -280,10 +536,6 @@ const english = locale === "en";
       },
       { signal }
     );
-
-    document.addEventListener("post-feed:appended", updateNavButtons, {
-      signal,
-    });
 
     document.addEventListener(
       "astro:before-swap",

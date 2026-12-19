@@ -2,7 +2,6 @@
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import StackBookCover from "@/components/StackBookCover.astro";
-import StackDetailContent from "@/components/StackDetailContent.astro";
 import { getStackCategoryBySlug } from "@/data/stackCategories";
 import { getEditionLocale } from "@/utils/contentEdition";
 import { getEnglishStack, getStackUrl } from "@/utils/getSortedStacks";
@@ -107,8 +106,4 @@ const hasEyebrow = Boolean(yearLabel || (showCategory && category));
       {oneLiner}
     </p>
   </div>
-
-  <template data-stack-detail>
-    <StackDetailContent entry={entry} yearLabel={yearLabel} mode="modal" />
-  </template>
 </article>
