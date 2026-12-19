@@ -3,24 +3,35 @@ title: "The Banquet"
 oneLiner: "Following the guests in The Night Revels of Han Xizai into the Southern Tang court, Du Wenyu asks what became of a northern scholar’s political ambitions."
 prerequisites: "Use the opening chronology to distinguish the five successive dynasties in the Central Plains from the kingdoms that coexisted across China."
 readingApproach: "Meet the guests in the introduction, then compare the sections on the host and his companions. Separate gestures visible in the painting from motives inferred from historical accounts."
-sourceDigest: "96971729df130712b01fec20d96acb302d02018f2ea27d6c78cd60702ba96646"
+sourceDigest: "2e0f97bb6c94299cd9d0331c37f0e259d54a045b3be6fb9efce81126dbdfc29b"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-In The Night Revels of Han Xizai, the host listens to a pipa player and later takes up the drum himself. How did a scholar who fled unrest in the north hoping to make his mark in southern politics become famous for his extravagant pleasures? Du Wenyu begins inside Han’s house, introducing the guests before following their careers into the Southern Tang court.
+In the painted scroll of Han Xizai’s night revels, the host listens to music and takes a turn at the drum. Why would a northerner who fled south hoping to make his mark in government devote so much energy to entertaining in old age? Du Wenyu sets the scroll aside to reconstruct the career open to Han, beginning with his arrival in the kingdom of Wu.
 
-To understand Han’s choices, Du lays the northern and southern chronologies side by side. Five dynasties succeeded one another in the Central Plains, from Later Liang to Later Zhou. Some southern kingdoms had time to consolidate their territories. When the Song replaced Later Zhou in 960, Southern Tang and Wuyue were still standing. Du follows events through the Song conquest of Northern Han in 979, allowing the regions their own timetables for reunification.
+The story widens to take in military governors competing for the Tang throne, five successive dynasties in the Central Plains, and southern courts with different uses for scholars. Du then returns to Jinling and follows the fortunes of the Southern Tang through the reigns of Li Bian, Li Jing, and Li Yu. By the time Han reappears, we know what he hoped to achieve and which opportunities had slipped away.
 
-Han had given considerable thought to which side could reunify the country. When Later Han was new, he urged an offensive before the north stabilized. A few years later, after the founding of Later Zhou, he opposed another proposal to march north. Reading these recommendations together, Du points to changes in both the northern opposition and the forces Southern Tang could spare. The court had passed up the opening Han saw earlier.
+The final portraits include ministers drawn into factions, brothers devoted to scholarship, and advisers who died for speaking out. Their fates help explain why Du reads frustration into the festivities. The scroll preserves gestures. Any account of the guests’ private motives depends on how much weight we give biographies and anecdotes.
 
-## Key Pillars
+## Mental Models
 
-- **Migration south** brought northern literary talent and political experience to Jiangnan. Newcomers had to find a place among local officials and fellow migrants.
-- **Regional consolidation** allowed production to recover in some territories. Scholars gathered in Southern Tang and Shu, creating cultural centres outside the Central Plains.
-- **Court factions** shaped appointments. Song Qiqiu’s career shows how access to a ruler could influence which proposals received a hearing.
-- **Self-preservation** figures in Du’s reading of Han’s excesses. Han feared taking office as chief minister of a declining state he could scarcely save. Entertaining also offered relief from disappointment.
+- **Follow the guests to court**: Identify the host and his circle, then reconstruct their ties through appointments, friendships, and advice to rulers.
+- **Compare across space and time**: Compare the uses different courts found for scholars, then track how their prospects changed under three Southern Tang rulers.
+- **Judge two kinds of talent**: Weigh the verse of Li Yu and Feng Yansi separately from their decisions in office.
 
-## Distinctive Value & Scope
+## Core Theses
 
-Following a painted scroll into two debates over northern campaigns gives the guests recognizable political lives. The painting preserves Han’s bearing as a host. How deliberately he used his reputation to avoid high office remains an inference from his career and the political circumstances.
+- **Armed power reshaped careers**: As commanders seized thrones and old lineages declined, scholars had to find new routes into decision making.
+- **Flight solved one problem**: Han escaped danger in the north. His influence in the south still depended on royal trust and shifting factions.
+- **Scholarly life varied by court**: The premium on education in Wu and the Southern Tang and on wealth in Shu shaped different routes to status and a living.
+- **Revelry could offer consolation**: Du reads Han’s entertainments as a response to disappointed ambitions by comparing his early hopes with his late career.
+
+## Chapter Guide
+
+1. **Introduction — The banquet**: Music and dance give way to Han’s flight to Wu and service under the Southern Tang. What drew him to revelry?
+2. **Upheaval — The age of the banquet**: The succession from Later Liang to Later Zhou frames the rise of military ministers and the survival strategies of regional rulers.
+3. **Inaction — The rulers behind the banquet**: Power slips from Wu’s rulers. Southern Tang ambitions for reunification end with the capture of Li Yu.
+4. **Frustration — The host’s state of mind**: Han’s disillusionment leads into a comparison of northern and southern scholars through the Old Man of Changle’s self-portrait and southern cases.
+5. **Uncertainty — The participants**: Song Qiqiu and Sun Sheng introduce factional conflict. Feng Yansi, the Xu brothers, Pan You, and Li Ping illustrate different choices in office.
+6. **Epilogue — Destinies**: After the fall of the Southern Tang, Qian Chu repeatedly offers his lands to the Song. The surrender of Wuyue puts the end of regional rule in perspective.
