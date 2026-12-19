@@ -3,24 +3,46 @@ title: "Intel 80386 Programmer’s Reference Manual"
 oneLiner: "Trace a memory access through address translation, privilege checks, and exception delivery on the Intel 80386."
 prerequisites: "Familiarity with binary arithmetic, registers, stacks, and basic assembly instructions."
 readingApproach: "Work through an address translation in Chapters 5 and 6, then check exception conditions in Chapters 9 and 17."
-sourceDigest: "aad1cda4e408c3d3300403519d573e4f158715629623926d51eefc5bfa6a4414"
+sourceDigest: "692a298ba3dac261b13c48aa6218572d6a13dac0e44cc71e5e30c91f2f1a6b95"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-An application supplies an address to a load instruction. The processor may have to consult segment information and two levels of paging structures before it can deliver the value. If the access fails, how does system software learn which step went wrong? Intel describes the facilities available to applications separately from the environment system software establishes. Following one access connects the two accounts.
+A memory instruction supplies an offset. How does the processor decide whether the read is legal? In protected mode the 80386 consults the attributes cached in a segment register, checks the requested range against the segment limit, and, if paging is enabled, examines the relevant paging entries. Two paths to the very same physical byte can therefore have different outcomes for the program making the request.
 
-In protected mode a segment selector identifies a descriptor table entry. The processor checks access against segment attributes and limits and adds the offset to the segment base to form a linear address. With paging enabled, upper bits of that address select entries in a page directory and a page table. Identical offsets within a segment can therefore reach different physical pages under different mappings.
+Intel begins with the registers, data types, and instructions visible to applications. The system programmer’s view adds descriptor tables, control registers, task state, and exception dispatch. Compatibility chapters explain how software for earlier processors runs on the newer machine. The final reference lists instruction forms, operations, flag effects, and exceptions by mode, allowing a reader to work backward from machine code to the rules governing execution.
 
-An instruction entry lets readers identify an encoding by operand form, examine the operation, check affected flags, and consult exception lists for different modes. Consider a read that crosses a page boundary. The first page may be readable while the second is absent. The exception chapter explains how a handler obtains the linear address responsible for the page fault.
+The manual documents the contract for this generation of processors. Establish the current operating mode before reading an instruction entry alongside the systems chapters. Pay particular attention to where the architecture specifies an outcome and where the operating system must choose a policy in response, such as bringing a missing page into memory.
 
-## Key Pillars
+## Mental Models
 
-- **Descriptor caches** retain attributes obtained when loading segment registers. After changing a descriptor in memory, consider when the processor will reload it.
-- **Page offsets** occupy the low twelve address bits for a 4,096-byte page. Translation replaces the page frame and preserves those bits.
-- **Exception classes** distinguish faults, traps, and aborts. Check the saved return location before deciding whether an instruction can restart.
-- **Virtual 8086 mode** lets system software run older programs under protected mode supervision while retaining control over certain sensitive operations.
+- **Identify the mode first**: Check the same instruction under real-address, protected, and virtual 8086 conditions.
+- **Record address stages**: Separate selector and offset, linear address, and physical address and annotate each lookup.
+- **Work back from exception return**: Inspect the saved instruction pointer to determine which instruction will run after the handler returns.
 
-## Distinctive Value & Scope
+## Core Theses
 
-This 1986 English manual documents precise machine behavior on which early software depends. It describes how instructions interact with system state in detail and leaves program organization to implementers. Long mode and subsequent instruction extensions require documentation for later processors.
+- **Segmentation precedes paging**: Segmentation yields a linear address. With paging enabled, directory and table entries then identify a physical page.
+- **Descriptors have cached state**: Editing a descriptor in memory does not automatically refresh attributes already loaded into a segment register.
+- **Faults and traps resume differently**: A fault generally identifies the offending instruction. A trap records where execution continues after it.
+- **Code defaults admit overrides**: Operand and address sizes have separate override prefixes and must be decoded independently.
+
+## Chapter Guide
+
+1. **Chapter 1 — Introduction to the 80386**: Survey operating modes and locate material for application and system programmers.
+2. **Chapter 2 — Basic Programming Model**: Map registers, flags, data types, and addressing forms to program state.
+3. **Chapter 3 — Applications Instruction Set**: Group operations by data transfer, arithmetic, strings, and control flow.
+4. **Chapter 4 — Systems Architecture**: Identify the roles of control registers, system address registers, and descriptor tables.
+5. **Chapter 5 — Memory Management**: Trace selector and offset through segmentation and optional paging to physical memory.
+6. **Chapter 6 — Protection**: Examine segment type, limit, privilege, and page permission checks.
+7. **Chapter 7 — Multitasking**: Connect the task state segment and task register to hardware task switching.
+8. **Chapter 8 — Input/Output**: Compare ports with memory-mapped access and examine the I/O permission bitmap.
+9. **Chapter 9 — Exceptions and Interrupts**: Follow vectors to handlers and distinguish the state left by faults, traps, and aborts.
+10. **Chapter 10 — Initialization**: Start from reset state and prepare system tables for entry into protected mode.
+11. **Chapter 11 — Coprocessing and Multiprocessing**: Examine coprocessor interaction and exclusion on a shared multiprocessor bus.
+12. **Chapter 12 — Debugging**: Relate debug exceptions to debug registers, breakpoints, and single stepping.
+13. **Chapter 13 — Executing 80286 Protected-Mode Code**: Compare two ways to run legacy tasks and identify differences between processor generations.
+14. **Chapter 14 — 80386 Real-Address Mode**: Examine address formation, interrupts, and compatibility limits in real-address mode.
+15. **Chapter 15 — Virtual 8086 Mode**: Explain how a protected system supervises virtual tasks and sensitive operations.
+16. **Chapter 16 — Mixing 16-Bit and 32-Bit Code**: Analyze size attributes, overrides, and transfers between segments with different defaults.
+17. **Chapter 17 — 80386 Instruction Set**: Use instruction formats and individual entries to check encoding, flag effects, and exceptions.
