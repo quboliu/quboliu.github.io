@@ -10,6 +10,7 @@ year: 2023
 edition: "Release 2.0.0"
 category: "ai-and-llm"
 addedDatetime: 2026-12-18T10:41:00+08:00
+cover: "./cover.jpg"
 oneLiner: "对照手写循环与 PyTorch 的简洁实现，逐行追踪一批样本如何产生梯度并改变模型参数。"
 prerequisites: "能读 Python 类和迭代器，了解矩阵形状、偏导数和随机梯度下降。"
 readingApproach: "并排运行第 3.2 与 3.3 节，固定首批样本和初始权重，核对损失缩放，再读第 12 章的计时实验。"

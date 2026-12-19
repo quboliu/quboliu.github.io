@@ -6,6 +6,7 @@ authors:
   - "John Perry"
 category: "humanities"
 addedDatetime: 2026-12-18T10:34:00+08:00
+cover: "./cover.jpg"
 oneLiner: "一篇靠逃避批改作业才写成的随笔，解释怎样借拖延头等大事的劲头，做完清单上其余有用的事。"
 prerequisites: "无需心理学基础。想想最近一次躲开正事时，自己顺手做完了什么。"
 readingApproach: "一口气读完四页，再回看论文集约稿和教材订单两个例子，分别找出纸面期限和真正耽误别人的日期。"

@@ -3,7 +3,7 @@ title: "Go Project Development in Practice"
 oneLiner: "Follow IAM from team conventions to a running authorization service as a policy is stored, consulted, and recorded in use."
 prerequisites: "You can read Go server code and understand the roles of HTTP, relational databases, and caches."
 readingApproach: "Read the overview, then trace policy changes and authorization records through lessons 28 to 32. Revisit earlier lessons for shared components."
-sourceDigest: "7b9ecd4ec5c777449756ab28f0437e3d26ee5139e2ad4639a1ff7e0b5d5716a3"
+sourceDigest: "18de2e3c8bc172b6d5e2299e9101d777fb20e5ad2577227fd27bdf866c6ea5f0"
 ---
 
 ## Extended Abstract

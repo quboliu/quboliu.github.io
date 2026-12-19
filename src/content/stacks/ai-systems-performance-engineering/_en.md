@@ -3,7 +3,7 @@ title: "AI Systems Performance Engineering"
 oneLiner: "Follow a request across GPU kernels and network links to find which optimization will get the next token to the user sooner."
 prerequisites: "Familiarity with PyTorch training loops, matrix multiplication, GPU threads, and enough CUDA C++ to read a kernel."
 readingApproach: "Sketch a request timeline while reading Chapters 16–18. Return to Chapters 7–9 for memory bottlenecks and use the appendix to check for omissions."
-sourceDigest: "249d9b2a4744c2e3d62037492109ff06530f563f9cc2a94ac91cd7c3428c5e7f"
+sourceDigest: "8c48e4c50927fc13f160013485b3192e019703bbf5e8c71446219420879bbc67"
 ---
 
 ## Extended Abstract

@@ -8,6 +8,7 @@ year: 2025
 edition: "Second Edition"
 category: "cloud-native"
 addedDatetime: 2026-12-18T10:17:00+08:00
+cover: "./cover.jpg"
 oneLiner: "从 Linux 进程的权限和资源限制出发，判断镜像构建、部署与运行各阶段的防护能解决哪些问题。"
 prerequisites: "熟悉 Linux 命令行、进程和文件权限，了解如何用 Docker 启动容器。"
 readingApproach: "从第 3 章的内存限额实验读起，再对照第 6、7、15 章，分别记录镜像内容、构建来源和运行行为的证据。"

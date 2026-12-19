@@ -3,7 +3,7 @@ title: "Linux Kernel Source Code Analysis by Scenario"
 oneLiner: "Trace a read, page fault, or connection through the kernel subsystems that cooperate to complete it."
 prerequisites: "Ability to read C with function pointers and linked lists, plus familiarity with processes, descriptors, and interrupts."
 readingApproach: "Start with pipes in Chapter 6. Consult Chapter 5 for file operations and Chapter 4 for waiting and waking."
-sourceDigest: "327ee498cfbf374d0f4d0ea37f870547b30f81af1d5bd55b3bca2b985a3dc67c"
+sourceDigest: "0b9c3faa322d9898493e530eb04e6da80f7acca3aa55160a859e16b8c2302b11"
 ---
 
 ## Extended Abstract

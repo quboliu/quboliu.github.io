@@ -3,7 +3,7 @@ title: "Kubernetes in Action"
 oneLiner: "Use two releases of Kiada to separate request weights from replica counts and follow changes from gateway routing to workload updates."
 prerequisites: "Familiarity with HTTP, container images, the command line, and simple YAML. Chapters 2 and 3 introduce image builds and cluster deployment."
 readingApproach: "Compare Services, Ingress, and the Gateway API in Chapters 11–13. Run the rolling update in Chapter 15 and record traffic weights and replica counts separately."
-sourceDigest: "beeb585027307621c31480506613899c754b8b3a6014da3e881ba2609577cde6"
+sourceDigest: "2909585313dc635cc2f19afa5ff309866c97d06effe077cf189dabc3745c7bfb"
 ---
 
 ## Extended Abstract

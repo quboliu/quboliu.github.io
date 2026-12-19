@@ -3,7 +3,7 @@ title: "Mathematics for Computer Science"
 oneLiner: "Stable matching introduces program proofs before discrete structures, counting, and probability come together in the analysis of computation."
 prerequisites: "High school algebra and familiarity with simple set notation and program flow."
 readingApproach: "Read Chapters 5 and 6 and prove termination and stability separately. Then explore conditional probability and random walks."
-sourceDigest: "8413daf6a7ba601489a2dab690d0b5bb67dfc480c56e4e485d9141790f2f3951"
+sourceDigest: "12a120dcc0cbbdb69cb79d7396512353da1e93fc3d6c886f53869ad1d94cfb63"
 ---
 
 ## Extended Abstract

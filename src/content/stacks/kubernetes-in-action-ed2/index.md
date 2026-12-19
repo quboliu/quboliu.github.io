@@ -8,6 +8,7 @@ year: 2026
 edition: "Second Edition"
 category: "cloud-native"
 addedDatetime: 2026-12-18T10:19:00+08:00
+cover: "./cover.jpg"
 oneLiner: "用 Kiada 的两条发布路径区分副本数量与请求比例，追踪从网关路由到工作负载更新的过程。"
 prerequisites: "了解 HTTP、容器镜像与命令行，能读简单的 YAML。第 2、3 章介绍镜像构建与集群部署。"
 readingApproach: "顺读第 11 至 13 章，比较 Service、Ingress 和 Gateway API。再做第 15 章的滚动升级，分别记录流量权重和副本数。"

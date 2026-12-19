@@ -3,7 +3,7 @@ title: "Dive into Deep Learning"
 oneLiner: "Trace a batch from examples to gradients and updated weights by comparing a handwritten training loop with its compact PyTorch counterpart."
 prerequisites: "Python classes and iterators, matrix shapes, partial derivatives, and the basic idea of stochastic gradient descent."
 readingApproach: "Run Sections 3.2 and 3.3 side by side with identical initial weights and a fixed first batch. Check loss scaling before the timing experiments in Chapter 12."
-sourceDigest: "84ceac76dbc6468e9cb7077d667090a3c1b35f908e516224fb16358cb30e00ea"
+sourceDigest: "2924a82caaff7d40d1b695367d9c2c3fd29d9e50592cc09ec107a8790b527502"
 ---
 
 ## Extended Abstract

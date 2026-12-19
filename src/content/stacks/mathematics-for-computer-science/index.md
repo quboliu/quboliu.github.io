@@ -1,6 +1,7 @@
 ---
 workId: "mathematics-for-computer-science"
 addedDatetime: 2026-12-18T10:49:00+08:00
+cover: "./cover.jpg"
 title: "Mathematics for Computer Science"
 authors: ["Eric Lehman","F Thomson Leighton","Albert R Meyer"]
 year: 2018

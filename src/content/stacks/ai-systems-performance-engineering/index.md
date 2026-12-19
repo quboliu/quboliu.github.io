@@ -6,6 +6,7 @@ authors:
 publisher: "O’Reilly"
 category: "ai-and-llm"
 addedDatetime: 2026-12-18T10:35:00+08:00
+cover: "./cover.jpg"
 oneLiner: "沿着一次推理请求追踪计算、访存与通信，判断哪项优化能让用户更早读到下一个词元。"
 prerequisites: "熟悉 PyTorch 训练循环、矩阵乘法和 GPU 的线程组织，能阅读 CUDA C++ 示例。"
 readingApproach: "先读第 16 至 18 章，画出请求的时间线。遇到访存瓶颈再回读第 7 至 9 章，最后用附录逐项检查。"

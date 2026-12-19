@@ -6,6 +6,7 @@ authors:
   - "胡希明"
 category: "operating-systems"
 addedDatetime: 2026-12-18T12:30:00+08:00
+cover: "./cover.jpg"
 oneLiner: "从一次读写、一次缺页或一次连接出发，沿调用路径还原多个内核子系统怎样协作。"
 prerequisites: "能读含有函数指针和链表的 C 程序，了解进程、文件描述符和中断。"
 readingApproach: "先读第 6 章的管道，再回到第 5 章查文件操作，最后用第 4 章解释等待和唤醒。"

@@ -3,7 +3,7 @@ title: "Operating Systems Review Guide for the 2025 Graduate Entrance Examinatio
 oneLiner: "Exam problems use timelines, page tables, and resource allocations to teach how system state changes."
 prerequisites: "Familiarity with queues, binary arithmetic, and the memory hierarchy."
 readingApproach: "Draw each state before reading the solution. Group mistakes by the condition you missed and retry with new numbers a few days later."
-sourceDigest: "e74580b29a6948cd2d5298d29ae89af990cbed3ffae51cf3d7d213e563925d12"
+sourceDigest: "cf6dc7525bd40276eb0c975b7fead70fe079f1a23f0387f51782da3ffe83509c"
 ---
 
 ## Extended Abstract

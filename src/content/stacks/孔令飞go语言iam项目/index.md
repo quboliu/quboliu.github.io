@@ -7,6 +7,7 @@ publisher: "极客时间"
 year: 2021
 category: "go"
 addedDatetime: 2026-12-18T12:23:00+08:00
+cover: "./cover.jpg"
 oneLiner: "跟随 IAM 项目从协作规范走到授权服务，追踪一条策略如何写入、参与决策并留下记录。"
 prerequisites: "能读 Go 服务端代码，了解 HTTP、关系数据库和缓存的基本用途。"
 readingApproach: "先看系统概述，再沿第二十八至三十二讲追踪策略变更和授权记录，遇到共用组件时回读前面的实现。"

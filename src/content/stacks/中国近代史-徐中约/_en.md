@@ -4,7 +4,7 @@ subtitle: "1600–2000"
 oneLiner: "From the Nationalist drive for unity through economic reform, war, public finance, and diplomacy shape the resources available to Chinese governments."
 prerequisites: "A rough chronology of the Northern Expedition, the war against Japan, and the Chinese Civil War is helpful. This second volume opens with Chapter 22. The late Ming and Qing periods appear in the first volume."
 readingApproach: "Compare the assessments closing Chapters 23 and 25. Then place the Shanghai Communiqué in Chapter 30 and diplomatic recognition in Chapter 34 on the same timeline."
-sourceDigest: "8e5ed0e6e057b5d0f8a3d7b8fd0b2aa17d79164848f02d8e386d8eba205ff0f4"
+sourceDigest: "2001f2531af53b2e9e355e8092f743c564f8a4cec821a995e49b6dc834084060"
 ---
 
 ## Extended Abstract

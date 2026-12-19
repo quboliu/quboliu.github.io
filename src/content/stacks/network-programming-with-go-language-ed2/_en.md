@@ -4,7 +4,7 @@ subtitle: "Essential Skills for Programming, Using and Securing Networks with Op
 oneLiner: "Turning local directory operations into a conversation between Go programs exposes the design of message formats, session state, and application protocols."
 prerequisites: "Ability to read Go functions, structs, and interfaces, plus familiarity with directories and network connections."
 readingApproach: "Write out the directory exchanges in Chapter 5, compare them with the state diagrams, then apply the testing ideas in Chapter 17."
-sourceDigest: "949c3115f432db7c606bc6533c1f1bf49ca42687bfa79eceeca9f3e31c11b4cc"
+sourceDigest: "505f5ecf1a79fa99c2931fece35dbd142c3a0276d5b7e26e190fe708ac32c2d0"
 ---
 
 ## Extended Abstract

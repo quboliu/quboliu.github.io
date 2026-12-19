@@ -3,7 +3,7 @@ title: "Structured Procrastination"
 oneLiner: "An essay written to avoid grading papers explains how putting off the most pressing task can get other worthwhile work done."
 prerequisites: "No psychology background is needed. Recall what you managed to finish the last time you were avoiding something else."
 readingApproach: "Read all four pages, then revisit the anthology and textbook examples. Distinguish the stated deadline from the date a delay would actually inconvenience someone."
-sourceDigest: "77f5f131f3752069f1b6e0e2dd1faeedd6bbf2290cfd344eacafa8ab1e178ae6"
+sourceDigest: "d6d9d5e2c639afaf0c8218fcaa6a537c725edc07bc5deb63aa311ac197a19cdf"
 ---
 
 ## Extended Abstract

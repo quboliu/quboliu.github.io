@@ -3,7 +3,7 @@ title: "Container Security"
 oneLiner: "Use Linux process permissions and resource limits to evaluate what safeguards can establish during image builds, deployment, and execution."
 prerequisites: "Familiarity with the Linux shell, processes, file permissions, and starting a container with Docker."
 readingApproach: "Start with the memory limit experiment in Chapter 3. Compare Chapters 6, 7, and 15 to distinguish evidence about image contents, build provenance, and runtime behavior."
-sourceDigest: "3708d1c89c5789eca846be48a674077aedf2620e878da684c78abd63b507d442"
+sourceDigest: "187f859c3eee788ef6477c7eef935a39313641d385f70ff57385f2c88441f180"
 ---
 
 ## Extended Abstract

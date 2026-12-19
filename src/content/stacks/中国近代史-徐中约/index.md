@@ -7,6 +7,7 @@ authors:
 edition: "第6版（下册）"
 category: "humanities"
 addedDatetime: 2026-12-18T10:32:00+08:00
+cover: "./cover.jpg"
 oneLiner: "从国民政府的统一困境到改革开放，考察战争、财政和国际关系怎样改变中国政府所能调动的资源。"
 prerequisites: "了解北伐、抗日战争和国共内战的先后顺序即可。下册从第 22 章开始，前半部的晚明与清代史需另读上册。"
 readingApproach: "对读第 23、25 章末尾的成败评估，再把第 30 章的《上海公报》和第 34 章的中美建交放回同一条时间线。"

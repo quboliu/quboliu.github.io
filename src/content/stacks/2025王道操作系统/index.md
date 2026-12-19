@@ -8,6 +8,7 @@ year: 2024
 edition: "第 1 版"
 category: "operating-systems"
 addedDatetime: 2026-12-18T12:25:00+08:00
+cover: "./cover.jpg"
 oneLiner: "用考研题里的时间线、页表和资源分配表，练习从题设推导系统状态。"
 prerequisites: "熟悉队列、二进制运算和计算机组成中的存储层次。"
 readingApproach: "先遮住解析画出每一步的状态，再把错题按遗漏的条件归类，隔几天换一组数字重算。"

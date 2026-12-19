@@ -10,6 +10,7 @@ year: 2022
 edition: "Second Edition"
 category: "networking"
 addedDatetime: 2026-12-18T11:29:00+08:00
+cover: "./cover.jpg"
 oneLiner: "把本地目录操作拆成客户端和服务器的对话，借此理解消息格式、会话状态与应用协议的设计。"
 prerequisites: "能读 Go 函数、结构体和接口，了解文件目录及基本网络连接。"
 readingApproach: "先写出第五章目录服务的请求和响应，再读状态图，最后用第十七章的测试方法核对实现。"
