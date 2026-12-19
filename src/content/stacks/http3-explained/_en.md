@@ -3,24 +3,38 @@ title: "HTTP/3 Explained"
 oneLiner: "A lost packet reveals how QUIC changes the scope of ordered delivery and why HTTP/3 had to revisit header compression."
 prerequisites: "Familiarity with TCP/IP, HTTP requests and responses, and HTTP/2 streams and frames."
 readingApproach: "Draw two concurrent streams and mark the effects of a loss before reading about migration and header compression."
-sourceDigest: "758623a0aa21f6beafa84dd4e4e8e8275b64f536c5aab7807f4d6e30b996b1ca"
+sourceDigest: "63fa0aece19f9a4b5f60ad3ba6130132d0c265d931aa6509894c8994b8cf018e"
 ---
 
-## Extended Abstract
+## Book Abstract
 
-Two responses occupy different streams. Why should a few missing bytes in one delay the other? Daniel Stenberg starts by revisiting multiplexing in HTTP/2. The browser understands which frames belong to which response. TCP underneath sees one ordered sequence of bytes. A gap in that sequence keeps later bytes out of the browser’s hands until the missing data arrives.
+An image is missing a chunk, yet every byte of a style sheet has arrived on the same connection. When can the browser use the styles? Stenberg explains the head-of-line blocking that remains with HTTP/2. The application protocol can distinguish the responses, but TCP delivers one ordered sequence of bytes. Anything beyond a gap has to wait.
 
-That tension motivates the introduction to QUIC. Using UDP datagrams that existing networks can forward lets endpoints implement connection management, loss recovery, and congestion control in user space. Each stream has its own byte offsets. The receiver can deliver contiguous bytes on one stream while another waits for retransmission. The handshake also brings together transport parameters and the establishment of encrypted communication.
+The booklet first examines the difficulty of changing an established transport. It then takes QUIC apart into connections, streams, and handshakes. UDP provides a way through existing networks. QUIC supplies reliable delivery, orders bytes within individual streams, and integrates security negotiation into connection establishment. Returning to a web visit, the reader sees how a client can learn of an alternative service from a site it already knows.
 
-The change creates a new problem at the application layer. HTTP/2 header compression relies on a common delivery order to maintain a table of entries. What happens when a stream refers to an entry whose update is still traveling on another stream? Stenberg uses this dependency to explain why QPACK dedicates unidirectional streams to table instructions and feedback from the decoder.
+This edition captures standardization in progress. It records arguments about network equipment, kernel performance, and the ability to evolve a deployed protocol. The final section considers ideas deferred during work on the first version. Its predictions about later versions should be read as proposals under discussion at the time, with no guarantee that any particular feature would ship.
 
-## Key Pillars
+## Mental Models
 
-- **Deployment constraints** help explain the choice of UDP. Devices along a path can make fixed assumptions about familiar transport headers that frustrate attempts to extend them.
-- **Connection identifiers** allow endpoints to recognize a connection across changes of address or port, as when a phone switches networks.
-- **Early data** uses information retained from a previous connection. A returning client may send application data before the new handshake finishes.
-- **Service discovery** can begin with an ordinary web visit. A response advertises an alternative service through Alt-Svc, giving the client a transport to try later.
+- **Locate the gap**: Mark the missing bytes on their stream and check each other stream for a contiguous run ready to deliver.
+- **Count round trips**: Sketch first contact and resumption separately. Mark the earliest opportunity to send application data.
+- **Inspect the path**: Consider how intermediaries handle unfamiliar transports and UDP even when both endpoints support QUIC.
 
-## Distinctive Value & Scope
+## Core Theses
 
-This short guide connects transport ordering to application compression state particularly well. Its implementation reports include draft versions, and some features appear as predictions. Packet formats and version behavior need checking against the corresponding published specifications.
+- **Ordering confines stalls**: A gap alone cannot block delivery on an independent complete stream. Streams still compete for connection bandwidth.
+- **Reliability can run over UDP**: QUIC endpoints acknowledge packets, detect loss, and resend needed data to provide reliable streams.
+- **Connection IDs support path changes**: Identifiers let endpoints associate packets with an existing connection after an address or port changes.
+- **Early data depends on prior state**: Zero round-trip data draws on a previous session. A first visit lacks that starting point.
+
+## Chapter Guide
+
+1. **1.1 Introduction**: Introduce the project and its assumptions about familiarity with TCP/IP, HTTP, and the web.
+2. **1.2 Why QUIC**: Connect HTTP/2 stalls and transport ossification to the practical choice of UDP.
+3. **1.3 Process**: Review IETF collaboration, lessons from HTTP/2, and the state of the drafts at publication.
+4. **1.4 Protocol features**: Survey reliable streams, fast handshakes, and TLS 1.3 and distinguish transport duties from application duties.
+5. **1.5 How QUIC works**: Follow streams and early data through a connection, then examine the spin bit, user space, and APIs.
+6. **1.6 HTTP/3**: Follow HTTPS URLs and Alt-Svc discovery into request streams, prioritization, and server push.
+7. **1.7 Common criticism**: Examine concerns about UDP filtering, rate limits, and kernel performance in deployment.
+8. **1.8 The specifications**: Locate drafts covering invariants, transport, recovery, TLS, HTTP, and QPACK.
+9. **1.9 QUIC v2**: Consider deferred ideas such as forward error correction and multipath while acknowledging uncertainty about later versions.
