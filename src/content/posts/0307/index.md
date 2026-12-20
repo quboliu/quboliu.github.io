@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:02+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Longhorn VolumeAttachment｜Longhorn 卷挂接机制"
 contentType: "docs-translation"
@@ -17,6 +18,26 @@ bilingual: true
 
 - Longhorn 1.13.1 · [Longhorn VolumeAttachment](https://longhorn.io/docs/1.13.1/advanced-resources/volumeattachment/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　A PVC is already Bound. Which object tells you whether the volume is attached to the node? At what point does the container gain access to the directory?
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　如果 PVC 已经 Bound，哪个对象能证明卷已经挂接到节点？哪一步才会把目录交给容器？
+
+</div>
+
+</div>
 
 </aside>
 
@@ -1370,6 +1391,26 @@ In summary, the Kubernetes `VolumeAttachment` object initiates the attachment or
 
 </div>
 
+<aside class="translator-note edition-note" id="lh-note-90">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Older clusters**　This document covers 1.13.1. On an older cluster such as 1.6.1, trace binding, attachment and mounting in sequence. Check the controllers, fields and request sources against the resources and logs for the installed version.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 排查较早版本的集群**　本篇描述的是 1.13.1。排查 1.6.1 等旧版集群时，可以沿着“绑定 → 挂接 → 挂载”定位停在哪一步。具体控制器、字段和请求来源仍需结合所用版本的资源与日志核实。
+
+</div>
+
+</div>
+
+</aside>
+
 ## Troubleshooting Volume Attachment Issues｜排查卷挂接问题
 
 <div class="bilingual-unit">
@@ -1595,6 +1636,26 @@ Always verify that the workload related to the ticket is inactive before removin
    </div>
 
 ### Case Study｜案例分析
+
+<aside class="translator-note edition-note" id="lh-note-108">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Check the request source**　Each case below involves a particular stale request or failed job. Check which workloads and nodes are using the volume before making a change. A ticket’s name alone cannot tell you whether it is stale.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 先核实请求来源**　以下两例分别涉及遗留请求和失败任务。操作前要核实卷、节点与工作负载的实际使用关系。仅凭票据名称无法判定它已失效。
+
+</div>
+
+</div>
+
+</aside>
 
 #### Case 1: Failure to Attach Volume Due to Unexpected `longhorn-ui` Attachment Ticket｜案例一　意外出现的 `longhorn-ui` 挂接票据导致卷无法挂接
 

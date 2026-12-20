@@ -1,6 +1,7 @@
 ---
 author: "Derek Su"
 pubDatetime: 2026-12-19T16:17:56+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Troubleshooting: Mount Failure with XFS Filesystem｜故障排查：XFS 文件系统挂载失败"
 contentType: "docs-translation"
@@ -17,6 +18,26 @@ bilingual: true
 
 - Derek Su · Longhorn Knowledge Base · [Troubleshooting: Mount Failure with XFS Filesystem](https://longhorn.io/kb/troubleshooting-mount-failure-with-xfs-filesystem/) · 2025-07-03
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　After seeing ‘bad superblock’, which kernel message would tell you whether the node lacks support for an XFS feature?
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　看到 bad superblock，接着要找哪条内核日志，才能判断是否存在 XFS 特性不兼容？
+
+</div>
+
+</div>
 
 </aside>
 
@@ -162,11 +183,31 @@ It shows that feature flags `0x6` are enabled, which correspond to the unsupport
 
 <div lang="zh-CN">
 
-日志显示已启用特性标志 `0x6`，对应的是内核不支持的 CRC 和 reflink 特性，导致挂载失败。
+原文将特性标志 `0x6` 解读为启用了当前内核不支持的 CRC 和 reflink 特性，并据此解释挂载失败的原因。
 
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-11">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Decoding 0x6**　The [XFS superblock definitions](https://github.com/torvalds/linux/blob/master/fs/xfs/libxfs/xfs_format.h#L352-L354) give `0x6 = 0x2 | 0x4` in the read-only compatible feature mask. Those bits mean `RMAPBT` (reverse mapping B-tree) and `REFLINK`. The source incorrectly identifies the first as CRC. The log indicates that this kernel cannot safely mount the filesystem read-write.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 核对 0x6 的含义**　按 [Linux XFS 超级块定义](https://github.com/torvalds/linux/blob/master/fs/xfs/libxfs/xfs_format.h#L352-L354)中的 `XFS_SB_FEAT_RO_COMPAT_*`，`0x6 = 0x2 | 0x4`，对应 `RMAPBT`（反向映射 B 树）和 `REFLINK`。原文把第一项误写为 CRC。日志的关键信息是当前内核无法安全地以读写方式挂载这个文件系统。
+
+</div>
+
+</div>
+
+</aside>
 
 ### Workaround｜临时解决方法
 
@@ -185,6 +226,26 @@ You can resolve or avoid this issue by either of the following:
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-13">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · New and existing volumes**　`mkfsParams` applies when the filesystem is created. Changing a StorageClass does not rewrite an existing filesystem. Preserve any data first and check for a compatible kernel. Do not use the formatting example as a repair command. See [Longhorn’s formatting options](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/create-volumes/) and [mkfs.xfs](https://man7.org/linux/man-pages/man8/mkfs.xfs.8.html).
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 区分新卷与存量卷**　`mkfsParams` 作用于创建文件系统时的格式化过程。修改 StorageClass 不会改写已有卷。对于有数据的卷，先保全数据并核对兼容的挂载环境。不要把格式化示例当成修复命令。参阅 [Longhorn 格式化参数](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/create-volumes/)和 [mkfs.xfs 手册](https://man7.org/linux/man-pages/man8/mkfs.xfs.8.html)。
+
+</div>
+
+</div>
+
+</aside>
 
 - <div class="bilingual-unit">
 

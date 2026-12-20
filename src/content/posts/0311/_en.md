@@ -1,6 +1,7 @@
 ---
 author: "Shuo Wu"
 pubDatetime: 2026-12-19T16:17:58+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Limit Volume Replica Actual Space Usage"
 contentType: "repost"
@@ -10,13 +11,21 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "Snapshots"]
 description: "Why a 5 GB volume can occupy far more disk space, how snapshot count and size limits differ, and how to account for temporary space during a purge."
-sourceDigest: "37fe6ca18f3c97de8d64a537df1379eb856b8d87f0c16b12dbb381ce784e2899"
+sourceDigest: "f6e88da216bf1addd0368e9912d7c1d598e9281afb1f237305d7aefeeff4e7fe"
 ---
+
+<link rel="stylesheet" href="/reposts/0311/figures.css">
 
 <aside class="source-note">
 
 - Shuo Wu · Longhorn Blog · [Limit Volume Replica Actual Space Usage](https://longhorn.io/blog/20251027-limit-volume-replica-actual-space-usage/) · 2025-10-27
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Web edition
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+**Reading guide**　How can overwriting a 5 GB volume once leave a single replica occupying 10 GB? For exact device identifiers, timestamps and command output, consult the original screenshots.
 
 </aside>
 
@@ -60,11 +69,19 @@ Longhorn version: **1.6.0** or later.
 
 The volume settings `Snapshot Max Count` and `Snapshot Max Size` mentioned in this article were introduced in version 1.6.0.
 
+<aside class="translator-note edition-note" id="lh-note-18">
+
+**Editor’s note · Units in the examples**　The calculations use GB. The UI displays Gi and the terminal’s SIZE column reports bytes. All estimates are per replica. A screenshot records a single point in time, which may differ from the theoretical peak.
+
+</aside>
+
 ## Why a volume replica’s actual space usage can be greater than the spec size
 
 The main reason is the **snapshot mechanism**. Snapshots allow Longhorn to retain historical data in addition to the current data, which increases storage usage.
 
 For example, consider a volume with a spec size of 5 GB. The user writes 5 GB of `data1`, creates a snapshot, then overwrites it with another 5 GB of `data2`. The replica will look like this:
+
+<figure id="lh-figure-0">
 
 ```text
 +--------------+             +--------------+
@@ -72,6 +89,14 @@ For example, consider a volume with a spec size of 5 GB. The user writes 5 GB of
 |   data1(5G)  |             |  data2(5G)   |
 +--------------+             +--------------+
 ```
+
+</figure>
+
+<aside class="translator-note figure-guide">
+
+**Reading the figure**　The snapshot preserves the original 5 GB of data1. Writing data2 to the same logical range adds another 5 GB to the volume head, for a total of 10 GB on this replica.
+
+</aside>
 
 In this case, Longhorn uses an additional 5 GB to store the snapshot data (`data1`), for a total of 10 GB. Even though the original 5 GB appears overwritten, Longhorn retains it because snapshots are immutable, and users may need to revert to them if the current data becomes corrupted.
 
@@ -117,7 +142,17 @@ Let’s consider an example as the **ideal case**: Assume a volume with a 5 GB s
 
 Therefore, the maximum usage remains **20 GB**.
 
+<figure id="lh-figure-1">
+
 [![Volume with limited snapshot count - ideal case](/reposts/0311/vol_limit_snap_count_ideal_case.png)](/reposts/0311/vol_limit_snap_count_ideal_case.png)
+
+</figure>
+
+<aside class="translator-note figure-guide">
+
+**Reading the figure**　The volume size is 5 Gi and Actual Size is 20 Gi. The timeline shows snap1 through snap3. The log explains why snap4 failed: the snapshot count has reached the snapshotMaxCount limit of 3.
+
+</aside>
 
 #### If we choose `snapshot max size` for volume
 
@@ -127,17 +162,47 @@ Therefore, the maximum usage remains **20 GB**.
 
 - The volume head typically occupies 5 GB, so the total size per replica is 18 GB.
 
-- [![Volume with limited snapshot size - ideal case - before purge](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)
+- <figure id="lh-figure-2">
+
+  [![Volume with limited snapshot size - ideal case - before purge](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)
+
+  </figure>
+
+  <aside class="translator-note figure-guide">
+
+  **Reading the figure**　Before the purge, Actual Size is 18 Gi. In the SIZE column, snap1 is empty, snap2 and snap3 are about 5 Gi each, and snap4 is about 3 Gi.
+
+  </aside>
 
 - When deleting `snap1` and triggering a purge, an extra 5 GB is temporarily used to merge `snap1` and `snap2`, since Longhorn copies `snap2`’s data into the deleting snap1. This is why `snap1` shows ~5 GB instead of 0 GB in the screenshot.
 
 - At the peak of deletion/purge, the volume’s total size reaches its theoretical maximum of `13 GB + 5 GB + 5 GB = 23 GB`.
 
-- [![Volume with limited snapshot size - ideal case - during purge](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)
+- <figure id="lh-figure-3">
+
+  [![Volume with limited snapshot size - ideal case - during purge](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)
+
+  </figure>
+
+  <aside class="translator-note figure-guide">
+
+  **Reading the figure**　With deletion of snap1 at 88%, Actual Size has reached 22.7 Gi. This is an instantaneous reading. The text calculates the theoretical peak separately.
+
+  </aside>
 
 - Because the existing snapshots already total `13 GB`, creating another snapshot will be rejected.
 
-- [![Volume with limited snapshot count - ideal case - try to create one more new snapshot](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)
+- <figure id="lh-figure-4">
+
+  [![Volume with limited snapshot count - ideal case - try to create one more new snapshot](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)
+
+  </figure>
+
+  <aside class="translator-note figure-guide">
+
+  **Reading the figure**　Actual Size is back down to 18 Gi. The remaining snapshot allowance cannot accommodate the volume head, so the request to create snap5 fails. This error alone does not establish that the physical disk is full.
+
+  </aside>
 
 ### Limitations
 
@@ -153,15 +218,61 @@ These two settings cannot provide a **fine-grained** limit on space usage. Let�
 
   - **Using `snapshot max count = 3`**: When deleting a random snapshot and triggering purge, the volume’s maximum usage is `4 GB × 2 (remaining snapshots) + 5 GB (temporary purge space) + 5 GB (volume head) = 16 GB`.
 
-    - [![Volume with limited snapshot count - non-ideal case - before purge](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)
+    <aside class="translator-note edition-note" id="lh-note-57">
 
-    - [![Volume with limited snapshot count - non-ideal case - during purge](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)
+    **Editor’s note · Arithmetic correction**　The terms above add up to **18 GB**, not the published 16 GB: `4 × 2 + 5 + 5 = 18`. The screenshots use a different example with roughly 3 Gi per snapshot. Substituting 3 for 4 gives `3 × 2 + 5 + 5 = 16`.
+
+    </aside>
+
+    - <figure id="lh-figure-5">
+
+      [![Volume with limited snapshot count - non-ideal case - before purge](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      **Reading the figure**　In the count-limited example, the SIZE column shows 3,221,229,568 bytes (about 3 Gi) for each of snap1, snap2 and snap3. The calculation in the text instead assumes 4 GB per snapshot.
+
+      </aside>
+
+    - <figure id="lh-figure-6">
+
+      [![Volume with limited snapshot count - non-ideal case - during purge](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      **Reading the figure**　Actual Size reads 15.7 Gi while deletion of snap1 is 89% complete. Compare the size on the left with the progress indicator below to see the temporary space used by the purge.
+
+      </aside>
 
   - **Using `snapshot max size = 13 GB`**: Suppose we create 5 snapshots — four at 3 GB each, and one empty (`snap2`). The total snapshot size is 12 GB. When deleting `snap2` and triggering purge, the volume’s maximum usage is `3 GB × 4 (snapshots) + 3 GB (temporary purge) + 5 GB (volume head) = 20 GB`.
 
-    - [![Volume with limited snapshot size - non-ideal case - before purge](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)
+    - <figure id="lh-figure-7">
 
-    - [![Volume with limited snapshot size - non-ideal case - during purge](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)
+      [![Volume with limited snapshot size - non-ideal case - before purge](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      **Reading the figure**　With a limit on total snapshot size, snap2 is empty. Each of the other four snapshots occupies about 3 Gi. The volume head brings Actual Size to 17 Gi.
+
+      </aside>
+
+    - <figure id="lh-figure-8">
+
+      [![Volume with limited snapshot size - non-ideal case - during purge](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      **Reading the figure**　As the empty snap2 is purged, deletion reaches 88% and Actual Size is 19.7 Gi. In the list below, READYTOUSE for snap2 is false and SIZE has grown from zero.
+
+      </aside>
 
 - Therefore, the actual maximum space usage may be **lower** than the theoretical maximum, resulting in **unused reserved space**. These settings provide only a rough limit.
 

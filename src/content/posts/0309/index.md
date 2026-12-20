@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:00+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Scheduling｜Longhorn 副本调度"
 contentType: "docs-translation"
@@ -17,6 +18,26 @@ bilingual: true
 
 - Longhorn 1.6.1（归档） · [Scheduling](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/nodes/scheduling/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　The pod has a node. Why might the scheduler still fail to find a disk for a replica?
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　Pod 已经有了目标节点，为什么存储副本还可能找不到盘？
+
+</div>
+
+</div>
 
 </aside>
 
@@ -233,6 +254,26 @@ Assume this node has two disks and neither one has another replica: `Disk X` wit
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-16">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Reading the disk selection example**　The example gives free space but omits total capacity and other inputs. Check each disk’s capacity, reservation, scheduled usage, available space and scheduling settings. The 1 GB and 2 GB figures are specific to this example.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 怎样理解选盘示例**　这里仅给出了可用空间，未列出每块盘的总容量等完整参数。实际排查时，还要查总容量、预留量、已调度量、实际可用空间和调度设置。示例中的 1 GB 和 2 GB 并非通用阈值。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 

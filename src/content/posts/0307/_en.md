@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:02+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Longhorn VolumeAttachment"
 contentType: "docs-translation"
@@ -10,13 +11,19 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "VolumeAttachment", "CSI"]
 description: "How the two VolumeAttachment resources work together, how CSI attaches and detaches a volume, and how to diagnose stale or conflicting attachment tickets."
-sourceDigest: "ef43cea775ba9850389046705011caf5848a6f4889053186290f8e97daf4b094"
+sourceDigest: "10a5f89add370b9a460a1f2721d70b6c160223389c6e9d030d21ea9a5ca1bbea"
 ---
 
 <aside class="source-note">
 
 - Longhorn 1.13.1 · [Longhorn VolumeAttachment](https://longhorn.io/docs/1.13.1/advanced-resources/volumeattachment/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Web edition
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+**Reading guide**　A PVC is already Bound. Which object tells you whether the volume is attached to the node? At what point does the container gain access to the directory?
 
 </aside>
 
@@ -236,6 +243,12 @@ Longhorn extends the native volume attachment mechanism of Kubernetes by introdu
 
 In summary, the Kubernetes `VolumeAttachment` object initiates the attachment or detachment process, while Longhorn’s custom `VolumeAttachment` CR orchestrates and manages the actual operations internally.
 
+<aside class="translator-note edition-note" id="lh-note-90">
+
+**Editor’s note · Older clusters**　This document covers 1.13.1. On an older cluster such as 1.6.1, trace binding, attachment and mounting in sequence. Check the controllers, fields and request sources against the resources and logs for the installed version.
+
+</aside>
+
 ## Troubleshooting Volume Attachment Issues
 
 This section outlines common issues related to volume attachment and provides recommended resolution steps. Before making any changes, carefully inspect system logs and the relevant custom resources to avoid disrupting active workloads.
@@ -279,6 +292,12 @@ Always verify that the workload related to the ticket is inactive before removin
 4. **Verify the State**: After removing invalid tickets, Longhorn should be able to complete the attach or detach operation successfully.
 
 ### Case Study
+
+<aside class="translator-note edition-note" id="lh-note-108">
+
+**Editor’s note · Check the request source**　Each case below involves a particular stale request or failed job. Check which workloads and nodes are using the volume before making a change. A ticket’s name alone cannot tell you whether it is stale.
+
+</aside>
 
 #### Case 1: Failure to Attach Volume Due to Unexpected `longhorn-ui` Attachment Ticket
 

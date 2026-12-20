@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:00+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Scheduling"
 contentType: "docs-translation"
@@ -10,13 +11,19 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "Replica Scheduling"]
 description: "How Longhorn selects nodes, zones, and disks for replicas, with a two-disk example covering tags, soft anti-affinity, and minimum available space."
-sourceDigest: "7d3406f6546f03e2a4b7f3b0281508a2957389fa9b65ef0c2e11e87791d064af"
+sourceDigest: "2482c03550754031568561996e6e23ad5edee9fdfa49590bc85b5b0ab21b0b1d"
 ---
 
 <aside class="source-note">
 
 - Longhorn 1.6.1 (archived) · [Scheduling](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/nodes/scheduling/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Web edition
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+**Reading guide**　The pod has a node. Why might the scheduler still fail to find a disk for a replica?
 
 </aside>
 
@@ -51,6 +58,12 @@ Once the node and zone stage is satisfied, Longhorn will decide whether it can s
 For example, after the node and zone stage, Longhorn finds `Node A` satisfies the requirements for scheduling a replica to the node. Longhorn will check all the available disks on this node.
 
 Assume this node has two disks and neither one has another replica: `Disk X` with available space 1 GB, and `Disk Y` with available space 2 GB. And the replica Longhorn going to schedule needs 1 GB. With default `Storage Minimal Available Percentage` 25, Longhorn can only schedule the replica on `Disk Y` if this `Disk Y` matches the disk tag, otherwise Longhorn will return failure on this replica selection. But if the `Storage Minimal Available Percentage` is set to 0, and `Disk X` also matches the disk tag, Longhorn can schedule the replica on `Disk X`.
+
+<aside class="translator-note edition-note" id="lh-note-16">
+
+**Editor’s note · Reading the disk selection example**　The example gives free space but omits total capacity and other inputs. Check each disk’s capacity, reservation, scheduled usage, available space and scheduling settings. The 1 GB and 2 GB figures are specific to this example.
+
+</aside>
 
 Now suppose one of the potential candidate disks has an existing replica and `Replica Disk Soft Anti-Affinity` is set to `true`. In principle, Longhorn would be allowed to choose either disk, but in practice, it will avoid the existing replica and place the new replica on another disk, even if it is an otherwise inferior choice.
 

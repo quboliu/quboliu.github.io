@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:01+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Data Locality｜Longhorn 数据本地性"
 contentType: "docs-translation"
@@ -17,6 +18,26 @@ bilingual: true
 
 - Longhorn 1.6.1（归档） · [Data Locality](https://longhorn.io/docs/archives/1.6.1/high-availability/data-locality/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　Does setting the replica count to one guarantee that the data lives on the node running the pod?
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　副本数设成 1，能保证数据就在运行 Pod 的那台机器上吗？
+
+</div>
+
+</div>
 
 </aside>
 
@@ -102,6 +123,26 @@ Longhorn 目前支持两种数据本地性模式。
 
 </div>
 
+<aside class="translator-note edition-note" id="lh-note-6">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Number of modes**　The 1.6.1 source says “two” but lists three options: `disabled`, `best-effort` and `strict-local`.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 模式数量**　1.6.1 原文写的是“两种”，实际列出了 `disabled`、`best-effort` 和 `strict-local` 三个可选值，分别表示关闭、尽量本地和严格本地。
+
+</div>
+
+</div>
+
+</aside>
+
 - <div class="bilingual-unit">
 
   <div lang="en">
@@ -149,12 +190,6 @@ Longhorn 目前支持两种数据本地性模式。
   </div>
 
   </div>
-
-<aside class="translator-note">
-
-**译注**　1.6.1 版原文写的是“两种模式”，下方实际列出三项。此处保留原文的说法和全部选项。
-
-</aside>
 
 ## How to Set Data Locality For Volumes｜如何为卷设置数据本地性
 

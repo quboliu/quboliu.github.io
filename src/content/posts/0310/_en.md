@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:17:59+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Node Failure Handling with Longhorn"
 contentType: "docs-translation"
@@ -10,7 +11,7 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "StatefulSet", "VolumeAttachment"]
 description: "What happens to pods and volumes when a node fails, how Longhorn handles terminating pods, and how recovery depends on when the node comes back online."
-sourceDigest: "62c47743f1ee50a714783636d8a869a9c03ef45d9c17a5bd739e5e1f61c32a9c"
+sourceDigest: "7afe6c6cf76e2738bdd7e7846c90ccc39ddc287321f8ea22168995fa0a58829b"
 ---
 
 <aside class="source-note">
@@ -20,9 +21,21 @@ sourceDigest: "62c47743f1ee50a714783636d8a869a9c03ef45d9c17a5bd739e5e1f61c32a9c"
 
 </aside>
 
+<aside class="translator-note reading-guide">
+
+**Reading guide**　Why can the old pod remain in Terminating and the new one in ContainerCreating even when healthy replicas are available?
+
+</aside>
+
 ## What to expect when a Kubernetes Node fails
 
 This section is aimed to inform users of what happens during a node failure and what is expected during the recovery.
+
+<aside class="translator-note edition-note" id="lh-note-2">
+
+**Editor’s note · Timing assumptions**　These times describe one scenario. Kubernetes adds 300-second tolerations for `node.kubernetes.io/not-ready` and `node.kubernetes.io/unreachable` by default. A pod or controller can specify other values. Compare the [tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) with the event timeline.
+
+</aside>
 
 After **one minute**, `kubectl get nodes` will report `NotReady` for the failure node.
 
@@ -37,6 +50,12 @@ In both cases, Kubernetes will automatically evict the pod (set deletion timesta
 ## Longhorn Pod Deletion Policy When Node is Down
 
 Longhorn provides an option to help users automatically force delete terminating pods of StatefulSet/Deployment on the node that is down. After force deleting, Kubernetes will detach the Longhorn volume and spin up replacement pods on a new node.
+
+<aside class="translator-note edition-note" id="lh-note-9">
+
+**Editor’s note · Before force deletion**　An unreachable node may still be running. Confirm that the old instance has stopped writing or has been isolated. Force deletion can leave two instances with the same identity. See [the Kubernetes guidance on StatefulSet pods](https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/).
+
+</aside>
 
 You can find more detail about the setting options in the `Pod Deletion Policy When Node is Down` in the **Settings** tab in the Longhorn UI or [Settings reference](https://longhorn.io/docs/1.13.1/references/settings/#pod-deletion-policy-when-node-is-down)
 

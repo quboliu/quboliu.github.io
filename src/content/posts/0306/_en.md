@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:03+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Architecture and Concepts"
 contentType: "docs-translation"
@@ -10,13 +11,19 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "CSI", "iSCSI", "SPDK"]
 description: "How Longhorn manages a controller per volume, handles reads and writes across replicas, rebuilds failed replicas, and turns snapshots into incremental backups and disaster recovery volumes."
-sourceDigest: "c2fb38cd439937c22d73dfde557daadf47ba0b2a18a1ff809fc8e1bb1a7cf324"
+sourceDigest: "d4f3f3db4c37379272101143b4ec4b1f566e9cdc4eca190e00c6364a0bbef153"
 ---
 
 <aside class="source-note">
 
 - Longhorn 1.6.1 (archived) · [Architecture and Concepts](https://longhorn.io/docs/archives/1.6.1/concepts/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Web edition
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+**Reading guide**　Trace a write through Figure 1. In Section 2.3.3, at what point can a rebuilt replica start serving reads? Sections 1.1 and 1.4 cover both V1 and V2.
 
 </aside>
 
@@ -106,6 +113,12 @@ When the Longhorn Manager is asked to create a volume, it creates a Longhorn Eng
 
 The multiple data paths of the replicas ensure high availability of the Longhorn volume. Even if a problem happens with a certain replica or with the Engine, the problem won’t affect all the replicas or the Pod’s access to the volume. The Pod will still function normally.
 
+<aside class="translator-note edition-note" id="lh-note-41">
+
+**Editor’s note · Redundancy and access**　If a replica fails, the engine can use the remaining healthy replicas. Losing the engine’s node can still interrupt I/O because the local device may disappear. See [volume recovery after node failure](/en/posts/0310/#what-to-expect-when-a-failed-kubernetes-node-recovers).
+
+</aside>
+
 The Longhorn Engine always runs in the same node as the Pod that uses the Longhorn volume. It synchronously replicates the volume across the multiple replicas stored on multiple nodes.
 
 The Engine and replicas are orchestrated using Kubernetes.
@@ -118,13 +131,29 @@ In the figure below,
 
 - Each Longhorn volume has two replicas. In V1, replicas run as Linux processes, while in V2, they are implemented as SPDK logical volume bdevs.
 
+  <aside class="translator-note edition-note" id="lh-note-47">
+
+  **Editor’s note · Release and data engine**　The 1.6.1 archive describes both V1 and V2. The discussion of sparse files, differencing disks and the read index below concerns V1. The [1.13.1 release notes](https://longhorn.io/docs/1.13.1/important-notes/) date V2 general availability to 1.12.0.
+
+  </aside>
+
 - The arrows in the figure indicate the read/write data flow between the volume, controller instance, replica instances, and disks.
 
 - By creating a separate Longhorn Engine for each volume, if one controller fails, the function of other volumes is not impacted.
 
+<figure id="lh-figure-1">
+
 [![read/write data flow between the volume, controller instance, replica instances, and disks](/reposts/0306/how-longhorn-works-with-kubernetes.svg)](/reposts/0306/how-longhorn-works-with-kubernetes.svg)
 
+</figure>
+
 **Figure 1. Read/write Data Flow between the Volume, Longhorn Engine, Replica Instances, and Disks**
+
+<aside class="translator-note figure-guide">
+
+**Reading the figure**　Each engine serves one volume. Number the replicas from left to right. The three engines connect to replicas 1 and 4, 2 and 5, and 3 and 6, respectively. Each pair spans two nodes.
+
+</aside>
 
 ### 1.2. Advantages of a Microservices Based Design
 
@@ -139,6 +168,12 @@ Longhorn can create a long-running job to orchestrate the upgrade of all live vo
 ### 1.3. CSI Driver
 
 The Longhorn CSI driver takes the block device, formats it, and mounts it on the node. Then the [kubelet](https://kubernetes.io/docs/reference/command-line-tools-reference/kubelet/) bind-mounts the device inside a Kubernetes Pod. This allows the Pod to access the Longhorn volume.
+
+<aside class="translator-note edition-note" id="lh-note-57">
+
+**Editor’s note · When formatting applies**　This describes initial preparation of a filesystem volume. On a subsequent mount, check the device and existing filesystem first. Formatting an existing volume can destroy its data.
+
+</aside>
 
 The required Kubernetes CSI Driver images will be deployed automatically by the longhorn driver deployer. To install Longhorn in an air gapped environment, refer to [this section](https://longhorn.io/docs/archives/1.6.1/deploy/install/airgap/).
 
@@ -180,6 +215,12 @@ Longhorn is a thin-provisioned storage system. That means a Longhorn volume will
 
 A Longhorn volume itself cannot shrink in size if you’ve removed content from your volume. For example, if you create a volume of 20 GB, used 10 GB, then removed the content of 9 GB, the actual size on the disk would still be 10 GB instead of 1 GB. This happens because Longhorn operates on the block level, not the filesystem level, so Longhorn doesn’t know if the content has been removed by a user or not. That information is mostly kept at the filesystem level.
 
+<aside class="translator-note edition-note" id="lh-note-77">
+
+**Editor’s note · Deleting files and reclaiming blocks**　This example concerns ordinary file deletion. A supported filesystem can reclaim some space through TRIM. Valid snapshots may still reference the blocks. See [filesystem TRIM in 1.6.1](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/trim-filesystem/).
+
+</aside>
+
 For more introductions about the volume-size related concepts, see this [doc](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/volume-size/) for more details.
 
 ### 2.2. Reverting Volumes in Maintenance Mode
@@ -195,6 +236,12 @@ It’s also useful to inspect the volume state without worrying about the data b
 ### 2.3. Replicas
 
 Each replica contains a chain of snapshots of a Longhorn volume. A snapshot is like a layer of an image, with the oldest snapshot used as the base layer, and newer snapshots on top. Data is only included in a new snapshot if it overwrites data in an older snapshot. Together, a chain of snapshots shows the current state of the data.
+
+<aside class="translator-note edition-note" id="lh-note-85">
+
+**Editor’s note · First writes also count**　An overwrite illustrates how a difference is recorded. Writing to a previously empty block also changes the volume. A read must find the latest valid data at the requested offset.
+
+</aside>
 
 For each Longhorn volume, multiple replicas of the volume should run in the Kubernetes cluster, each on a separate node. All replicas are treated the same, and the Longhorn Engine always runs on the same node as the pod, which is also the consumer of the volume. In that way, we make sure that even if the Pod is down, the Engine can be moved to another Pod and your service will continue undisrupted.
 
@@ -218,9 +265,19 @@ A write operation resets the read index, causing it to point to the live data. T
 
 Beyond the read index, we currently do not maintain additional metadata to indicate which blocks are used.
 
+<figure id="lh-figure-2">
+
 [![how the read index keeps track of which snapshot holds the most recent data](/reposts/0306/read-index.png)](/reposts/0306/read-index.png)
 
+</figure>
+
 **Figure 2. How the Read Index Keeps Track of Which Snapshot Holds the Most Recent Data**
+
+<aside class="translator-note figure-guide">
+
+**Reading the figure**　Read index 0 points to the newest snapshot. Entries 2, 3 and 4 point to the oldest. Entries 1, 5, 6 and 7 point to live data. The green line shows the previous target of entry 5, before the overwrite.
+
+</aside>
 
 The figure above is color-coded to show which blocks contain the most recent data according to the read index, and the source of the latest data is also listed in the table below:
 
@@ -240,6 +297,12 @@ Note that as the green arrow shows in the figure above, Index 5 of the read inde
 The read index is kept in memory and consumes one byte for each 4K block. The byte-sized read index means you can take as many as 254 snapshots for each volume.
 
 The read index consumes a certain amount of in-memory data structure for each replica. A 1 TB volume, for example, consumes 256 MB of in-memory read index.
+
+<aside class="translator-note edition-note" id="lh-note-101">
+
+**Editor’s note · Two different snapshot limits**　The 254 figure comes from the encoding of the read index. The configurable global snapshot count in [Longhorn 1.6.1](https://longhorn.io/docs/archives/1.6.1/snapshots-and-backups/snapshot-space-management/) ranges from 2 to 250.
+
+</aside>
 
 #### 2.3.2 How New Replicas are Added
 
@@ -331,6 +394,12 @@ To force the data to be written to the block layer at any given moment, the sync
 
 Longhorn runs the sync command automatically before creating a snapshot.
 
+<aside class="translator-note edition-note" id="lh-note-146">
+
+**Editor’s note · Scope of consistency**　The `sync` command flushes operating system buffers. It cannot by itself establish that a database has coordinated its transactions or that snapshots of multiple volumes represent the same application-level point in time.
+
+</aside>
+
 ## 3. Backups and Secondary Storage
 
 A backup is an object in the backupstore, which is an NFS or S3 compatible object store external to the Kubernetes cluster. Backups provide a form of secondary storage so that even if your Kubernetes cluster becomes unavailable, your data can still be retrieved.
@@ -355,9 +424,19 @@ Each new backup of the same original volume is incremental, detecting and transm
 
 To avoid storing a very large number of small blocks of storage, Longhorn performs backup operations using 2 MB blocks. That means that, if any 4K block in a 2MB boundary is changed, Longhorn will back up the entire 2MB block. This offers the right balance between manageability and efficiency.
 
+<figure id="lh-figure-3">
+
 [![the relationship between backups in secondary storage and snapshots in primary storage](/reposts/0306/longhorn-backup-creation.png)](/reposts/0306/longhorn-backup-creation.png)
 
+</figure>
+
 **Figure 3. The Relationship between Backups in Secondary Storage and Snapshots in Primary Storage**
+
+<aside class="translator-note figure-guide">
+
+**Reading the figure**　Backups move from primary storage to the external store on the left. Restores move in the opposite direction. The two backups reference the same blue block and one common green block.
+
+</aside>
 
 The above figure describes how backups are created from snapshots in Longhorn:
 
@@ -467,6 +546,12 @@ In other words, you can create unlimited PVCs, but they will only be bound to PV
 
 For dynamic storage provisioning, your application will need to use a PVC that is bound to a StorageClass. The StorageClass contains the authorization to provision new persistent volumes.
 
+<aside class="translator-note edition-note" id="lh-note-213">
+
+**Editor’s note · What a PVC binds to**　A PVC requests a storage class through `storageClassName`. The object it binds to is a PV. See [Kubernetes persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class-1).
+
+</aside>
+
 The overall workflow for dynamically provisioning new storage in Kubernetes involves a StorageClass resource:
 
 1. Add a StorageClass and configure it to automatically provision new storage from the storage that you have access to.
@@ -496,3 +581,9 @@ When a StatefulSet scales down, the extra PVs/PVCs are kept in the cluster, and 
 The VolumeClaimTemplate is important for block storage solutions like EBS and Longhorn. Because those solutions are inherently [ReadWriteOnce,](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) they cannot be shared between the Pods.
 
 Deployments don’t work well with persistent storage if you have more than one Pod running with persistent data. For more than one pod, a StatefulSet should be used.
+
+<aside class="translator-note edition-note" id="lh-note-228">
+
+**Editor’s note · Same-node access and scale-down**　[ReadWriteOnce](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) restricts read-write mounts to one node. Multiple pods on that node can still access the volume. The StatefulSet field is `spec.volumeClaimTemplates`. Scale-down retains PVCs by default. If a [PVC retention policy](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention) is configured, check `whenScaled`.
+
+</aside>

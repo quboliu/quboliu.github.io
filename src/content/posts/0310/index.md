@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:17:59+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Node Failure Handling with Longhorn｜Longhorn 如何处理节点故障"
 contentType: "docs-translation"
@@ -17,6 +18,26 @@ bilingual: true
 
 - Longhorn 1.13.1 · [Node Failure Handling with Longhorn](https://longhorn.io/docs/1.13.1/high-availability/node-failure/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　Why can the old pod remain in Terminating and the new one in ContainerCreating even when healthy replicas are available?
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　还有健康副本，为什么旧 Pod 仍可能卡在 Terminating，新 Pod 仍可能卡在 ContainerCreating？
+
+</div>
+
+</div>
 
 </aside>
 
@@ -37,6 +58,26 @@ This section is aimed to inform users of what happens during a node failure and 
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-2">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Timing assumptions**　These times describe one scenario. Kubernetes adds 300-second tolerations for `node.kubernetes.io/not-ready` and `node.kubernetes.io/unreachable` by default. A pod or controller can specify other values. Compare the [tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) with the event timeline.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 示例时间**　下文的分钟数沿用官网场景。Kubernetes 对 `node.kubernetes.io/not-ready` 和 `node.kubernetes.io/unreachable` 默认添加 300 秒的容忍时间，Pod 或控制器可以显式指定其他值。排查时应核对[污点与容忍度](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)和事件时间线。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -135,6 +176,26 @@ Longhorn 提供了一个选项，可以自动强制删除宕机节点上由 Stat
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-9">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Before force deletion**　An unreachable node may still be running. Confirm that the old instance has stopped writing or has been isolated. Force deletion can leave two instances with the same identity. See [the Kubernetes guidance on StatefulSet pods](https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/).
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 强制删除之前**　即使控制面看不到节点，仍需确认旧实例已停止写入或已被隔离。强制删除 StatefulSet Pod 可能让两个具有相同身份的实例同时存在。见 [Kubernetes 强制删除说明](https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/)。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 

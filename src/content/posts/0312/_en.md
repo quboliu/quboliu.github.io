@@ -1,6 +1,7 @@
 ---
 author: "Clark Hsu"
 pubDatetime: 2026-12-19T16:17:57+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Troubleshooting: MountVolume.SetUp failed for volume due to multipathd on the node"
 contentType: "docs-translation"
@@ -10,13 +11,19 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "Linux", "multipathd", "CSI"]
 description: "Trace a MountVolume.SetUp failure from the Longhorn CSI log to the underlying Linux block device and check whether multipathd has claimed it."
-sourceDigest: "f88cf681b3b06d9d1617ee901a2ebb2de63a25f6a4e2146c9095b64732c5cf49"
+sourceDigest: "e1ad87c840bac404d12f87f52e340c7d055c2eba3b1e063371274e1e66081845"
 ---
 
 <aside class="source-note">
 
 - Clark Hsu · Longhorn Knowledge Base · [Troubleshooting: MountVolume.SetUp failed for volume due to multipathd on the node](https://longhorn.io/kb/troubleshooting-volume-with-multipath/) · 2021-03-16
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Web edition
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+**Reading guide**　How do a device’s major and minor numbers help you trace a Longhorn volume to the process holding the device open?
 
 </aside>
 
@@ -45,6 +52,12 @@ This is caused by multipath creating a multipath device for any eligible device 
 
 ### Troubleshooting
 
+<aside class="translator-note edition-note" id="lh-note-7">
+
+**Editor’s note · Scope of the multipath rule**　The expression `^sd[a-z0-9]+` matches many disks with names beginning in sd. On a node serving SAN or Fibre Channel storage, excluding them all could affect other volumes. Identify the Longhorn devices and paths that require multipathing before changing the configuration or restarting the service.
+
+</aside>
+
 If you don’t need multipath, then disable it.
 
 If you need multipath, then follow these steps to configure it correctly:
@@ -64,9 +77,9 @@ brw-rw---- 1 root disk      8,  32 Aug 10 21:50 sdc
 
 3. Find the process. Use `lsof` to get the list of file handlers in use, then grep for the device name (e.g. `sde` or `/dev/longhorn/xxx`. You should find one there.
 
-   <aside class="translator-note">
+   <aside class="translator-note edition-note" id="lh-note-12">
 
-   **Editorial note**　The prose uses sde, but the sample output and command use sdc. The device names are reproduced as published. Match the major and minor numbers on your own node.
+   **Editor’s note · Device names in the examples**　The prose uses `sde`, whereas the output and commands show `sdc`. Use the major and minor device numbers on the node being examined.
 
    </aside>
 

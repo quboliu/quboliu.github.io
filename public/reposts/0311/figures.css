@@ -1,0 +1,16 @@
+/* Keep the columns of the original ASCII diagram aligned on narrow screens. */
+#lh-figure-0 pre code {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* Leave room for the screenshots inside the source's nested examples. */
+@media (max-width: 40em) {
+  #article ul:has(figure[id^="lh-figure-"]) {
+    padding-inline-start: 1em;
+  }
+
+  #article ul:has(figure[id^="lh-figure-"]) > li {
+    padding-inline-start: 0;
+  }
+}

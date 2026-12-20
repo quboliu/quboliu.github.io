@@ -1,6 +1,7 @@
 ---
 author: "Shuo Wu"
 pubDatetime: 2026-12-19T16:17:58+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Limit Volume Replica Actual Space Usage｜限制 Longhorn 卷副本的实际空间占用"
 contentType: "repost"
@@ -13,10 +14,32 @@ description: "为什么 5 GB 的卷可能占用远超 5 GB 的磁盘空间？Shu
 bilingual: true
 ---
 
+<link rel="stylesheet" href="/reposts/0311/figures.css">
+
 <aside class="source-note">
 
 - Shuo Wu · Longhorn Blog · [Limit Volume Replica Actual Space Usage](https://longhorn.io/blog/20251027-limit-volume-replica-actual-space-usage/) · 2025-10-27
-- © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+- © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译、图示改绘与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　How can overwriting a 5 GB volume once leave a single replica occupying 10 GB? For exact device identifiers, timestamps and command output, consult the original screenshots.
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　声明容量为 5 GB 的卷，覆盖写一轮后，单个副本为什么可能占到 10 GB？ 中文改绘突出容量、快照链和操作结果。Take Snapshot 表示创建快照，VolumeAttachment 表示卷挂接信息。设备标识、时间戳和命令输出以英文原图为准。
+
+</div>
+
+</div>
 
 </aside>
 
@@ -270,6 +293,26 @@ The volume settings `Snapshot Max Count` and `Snapshot Max Size` mentioned in th
 
 </div>
 
+<aside class="translator-note edition-note" id="lh-note-18">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Units in the examples**　The calculations use GB. The UI displays Gi and the terminal’s SIZE column reports bytes. All estimates are per replica. A screenshot records a single point in time, which may differ from the theoretical peak.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 算式与截图的单位**　原文算式沿用 GB，控制台截图显示 Gi，终端的 SIZE 列给出字节数。所有估算都针对一个副本。截图中的瞬时读数与理论峰值要分开看。
+
+</div>
+
+</div>
+
+</aside>
+
 ## Why a volume replica’s actual space usage can be greater than the spec size｜为什么卷副本实际占用的空间会超过卷的设定容量
 
 <div class="bilingual-unit">
@@ -304,12 +347,42 @@ For example, consider a volume with a spec size of 5 GB. The user writes 5 GB of
 
 </div>
 
+<figure id="lh-figure-0">
+
+<p lang="zh-CN"><strong>英文字符图</strong></p>
+
 ```text
 +--------------+             +--------------+
 |   snapshot   +------------>| volume head  |
 |   data1(5G)  |             |  data2(5G)   |
 +--------------+             +--------------+
 ```
+
+<p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+[![中文改绘：5 GB 的快照与 5 GB 的卷头各自保留一份数据](/reposts/0311/longhorn-bilingual-06-00-zh.png)](/reposts/0311/longhorn-bilingual-06-00-zh.png)
+
+</figure>
+
+<aside class="translator-note figure-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading the figure**　The snapshot preserves the original 5 GB of data1. Writing data2 to the same logical range adds another 5 GB to the volume head, for a total of 10 GB on this replica.
+
+</div>
+
+<div lang="zh-CN">
+
+**读图**　先写数据 1，拍快照，再以数据 2 覆盖同一逻辑范围。快照保留了旧块，卷头保存新块。两份数据相加，共占 10 GB。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -607,7 +680,37 @@ Therefore, the maximum usage remains **20 GB**.
 
 </div>
 
+<figure id="lh-figure-1">
+
+<p lang="zh-CN"><strong>英文原图 · 截图 1</strong></p>
+
 [![理想情况下按快照数量限制空间占用](/reposts/0311/vol_limit_snap_count_ideal_case.png)](/reposts/0311/vol_limit_snap_count_ideal_case.png)
+
+<p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+[![中文改绘：理想情况下按快照数量限制空间占用](/reposts/0311/longhorn-bilingual-06-01-zh.png)](/reposts/0311/longhorn-bilingual-06-01-zh.png)
+
+</figure>
+
+<aside class="translator-note figure-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading the figure**　The volume size is 5 Gi and Actual Size is 20 Gi. The timeline shows snap1 through snap3. The log explains why snap4 failed: the snapshot count has reached the snapshotMaxCount limit of 3.
+
+</div>
+
+<div lang="zh-CN">
+
+**读图**　卷大小 5 Gi，实际占用 20 Gi。时间线上已有 snap1～snap3。日志显示快照数达到 `snapshotMaxCount` 的上限 3，创建 snap4 失败。
+
+</div>
+
+</div>
+
+</aside>
 
 #### If we choose `snapshot max size` for volume｜如果为卷设置 `snapshot max size`
 
@@ -659,7 +762,37 @@ Therefore, the maximum usage remains **20 GB**.
 
   </div>
 
-- [![理想情况下按快照总大小设限，清理前的状态](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)
+- <figure id="lh-figure-2">
+
+  <p lang="zh-CN"><strong>英文原图 · 截图 2</strong></p>
+
+  [![理想情况下按快照总大小设限，清理前的状态](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_before_purge.png)
+
+  <p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+  [![中文改绘：理想情况下按快照总大小设限，清理前的状态](/reposts/0311/longhorn-bilingual-06-02-zh.png)](/reposts/0311/longhorn-bilingual-06-02-zh.png)
+
+  </figure>
+
+  <aside class="translator-note figure-guide">
+
+  <div class="bilingual-unit">
+
+  <div lang="en">
+
+  **Reading the figure**　Before the purge, Actual Size is 18 Gi. In the SIZE column, snap1 is empty, snap2 and snap3 are about 5 Gi each, and snap4 is about 3 Gi.
+
+  </div>
+
+  <div lang="zh-CN">
+
+  **读图**　清理前，左侧 Actual Size 为 18 Gi。下面的 SIZE 一列中，snap1 为 0，snap2 和 snap3 各约 5 Gi，snap4 约 3 Gi。
+
+  </div>
+
+  </div>
+
+  </aside>
 
 - <div class="bilingual-unit">
 
@@ -693,7 +826,37 @@ Therefore, the maximum usage remains **20 GB**.
 
   </div>
 
-- [![理想情况下按快照总大小设限，清理期间的状态](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)
+- <figure id="lh-figure-3">
+
+  <p lang="zh-CN"><strong>英文原图 · 截图 3</strong></p>
+
+  [![理想情况下按快照总大小设限，清理期间的状态](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_ideal_case_during_purge.png)
+
+  <p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+  [![中文改绘：理想情况下按快照总大小设限，清理期间的状态](/reposts/0311/longhorn-bilingual-06-03-zh.png)](/reposts/0311/longhorn-bilingual-06-03-zh.png)
+
+  </figure>
+
+  <aside class="translator-note figure-guide">
+
+  <div class="bilingual-unit">
+
+  <div lang="en">
+
+  **Reading the figure**　With deletion of snap1 at 88%, Actual Size has reached 22.7 Gi. This is an instantaneous reading. The text calculates the theoretical peak separately.
+
+  </div>
+
+  <div lang="zh-CN">
+
+  **读图**　清理 snap1 时，删除进度为 88%，实际占用已到 22.7 Gi。截图记录的是某一时刻的读数，正文另算了理论峰值。
+
+  </div>
+
+  </div>
+
+  </aside>
 
 - <div class="bilingual-unit">
 
@@ -711,7 +874,37 @@ Therefore, the maximum usage remains **20 GB**.
 
   </div>
 
-- [![快照达到上限后尝试再创建一个快照](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)
+- <figure id="lh-figure-4">
+
+  <p lang="zh-CN"><strong>英文原图 · 截图 4</strong></p>
+
+  [![快照达到上限后尝试再创建一个快照](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)](/reposts/0311/vol_limit_snap_size_ideal_case_try_snap_create.png)
+
+  <p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+  [![中文改绘：快照达到上限后尝试再创建一个快照](/reposts/0311/longhorn-bilingual-06-04-zh.png)](/reposts/0311/longhorn-bilingual-06-04-zh.png)
+
+  </figure>
+
+  <aside class="translator-note figure-guide">
+
+  <div class="bilingual-unit">
+
+  <div lang="en">
+
+  **Reading the figure**　Actual Size is back down to 18 Gi. The remaining snapshot allowance cannot accommodate the volume head, so the request to create snap5 fails. This error alone does not establish that the physical disk is full.
+
+  </div>
+
+  <div lang="zh-CN">
+
+  **读图**　实际占用回到 18 Gi。创建 snap5 被拒绝，日志说快照剩余额度容不下当前卷头。这个报错本身不足以判断整块物理盘是否已满。
+
+  </div>
+
+  </div>
+
+  </aside>
 
 ### Limitations｜局限性
 
@@ -805,15 +998,95 @@ These two settings cannot provide a **fine-grained** limit on space usage. Let�
 
     <div lang="zh-CN">
 
-    **使用 `snapshot max count = 3`** 时，任意删除一个快照并触发清理，卷的最大空间占用为 `4 GB × 2 （剩余快照） + 5 GB （清理临时空间） + 5 GB （卷头） = 16 GB`。
+    **使用 `snapshot max count = 3`** 时，任意删除一个快照并触发清理，原文列出的最大空间占用算式为 `4 GB × 2 （剩余快照） + 5 GB （清理临时空间） + 5 GB （卷头） = 16 GB`。
 
     </div>
 
     </div>
 
-    - [![非理想情况下按快照数量设限，清理前的状态](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)
+    <aside class="translator-note edition-note" id="lh-note-57">
 
-    - [![非理想情况下按快照数量设限，清理期间的状态](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)
+    <div class="bilingual-unit">
+
+    <div lang="en">
+
+    **Editor’s note · Arithmetic correction**　The terms above add up to **18 GB**, not the published 16 GB: `4 × 2 + 5 + 5 = 18`. The screenshots use a different example with roughly 3 Gi per snapshot. Substituting 3 for 4 gives `3 × 2 + 5 + 5 = 16`.
+
+    </div>
+
+    <div lang="zh-CN">
+
+    **译注 · 原文算式有误**　按原文列出的数字，`4 × 2 + 5 + 5 = 18`，所以结果应为 **18 GB**。原文写成了 16 GB。下方截图是另一组数据，单个快照约 3 Gi。把 4 换成 3，才有 `3 × 2 + 5 + 5 = 16`。两组假设不能混用。
+
+    </div>
+
+    </div>
+
+    </aside>
+
+    - <figure id="lh-figure-5">
+
+      <p lang="zh-CN"><strong>英文原图 · 截图 5</strong></p>
+
+      [![非理想情况下按快照数量设限，清理前的状态](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_before_purge.png)
+
+      <p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+      [![中文改绘：非理想情况下按快照数量设限，清理前的状态](/reposts/0311/longhorn-bilingual-06-05-zh.png)](/reposts/0311/longhorn-bilingual-06-05-zh.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      <div class="bilingual-unit">
+
+      <div lang="en">
+
+      **Reading the figure**　In the count-limited example, the SIZE column shows 3,221,229,568 bytes (about 3 Gi) for each of snap1, snap2 and snap3. The calculation in the text instead assumes 4 GB per snapshot.
+
+      </div>
+
+      <div lang="zh-CN">
+
+      **读图**　按数量限制的实测截图中，snap1、snap2 和 snap3 的 SIZE 均为 `3221229568` 字节，约 3 Gi。请把这组数据和上文假设的每个快照 4 GB 分开看。
+
+      </div>
+
+      </div>
+
+      </aside>
+
+    - <figure id="lh-figure-6">
+
+      <p lang="zh-CN"><strong>英文原图 · 截图 6</strong></p>
+
+      [![非理想情况下按快照数量设限，清理期间的状态](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_count_non_ideal_case_during_purge.png)
+
+      <p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+      [![中文改绘：非理想情况下按快照数量设限，清理期间的状态](/reposts/0311/longhorn-bilingual-06-06-zh.png)](/reposts/0311/longhorn-bilingual-06-06-zh.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      <div class="bilingual-unit">
+
+      <div lang="en">
+
+      **Reading the figure**　Actual Size reads 15.7 Gi while deletion of snap1 is 89% complete. Compare the size on the left with the progress indicator below to see the temporary space used by the purge.
+
+      </div>
+
+      <div lang="zh-CN">
+
+      **读图**　删除 snap1 的进度为 89% 时，实际占用为 15.7 Gi。同步查看左侧的 Actual Size 与下方删除进度，可以看到清理阶段也需要空间。
+
+      </div>
+
+      </div>
+
+      </aside>
 
   - <div class="bilingual-unit">
 
@@ -831,9 +1104,69 @@ These two settings cannot provide a **fine-grained** limit on space usage. Let�
 
     </div>
 
-    - [![非理想情况下按快照总大小设限，清理前的状态](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)
+    - <figure id="lh-figure-7">
 
-    - [![非理想情况下按快照总大小设限，清理期间的状态](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)
+      <p lang="zh-CN"><strong>英文原图 · 截图 7</strong></p>
+
+      [![非理想情况下按快照总大小设限，清理前的状态](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_before_purge.png)
+
+      <p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+      [![中文改绘：非理想情况下按快照总大小设限，清理前的状态](/reposts/0311/longhorn-bilingual-06-07-zh.png)](/reposts/0311/longhorn-bilingual-06-07-zh.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      <div class="bilingual-unit">
+
+      <div lang="en">
+
+      **Reading the figure**　With a limit on total snapshot size, snap2 is empty. Each of the other four snapshots occupies about 3 Gi. The volume head brings Actual Size to 17 Gi.
+
+      </div>
+
+      <div lang="zh-CN">
+
+      **读图**　按快照总大小限制时，五个快照中 snap2 的 SIZE 为 0，其他四个均约 3 Gi。加上卷头后，实际占用为 17 Gi。
+
+      </div>
+
+      </div>
+
+      </aside>
+
+    - <figure id="lh-figure-8">
+
+      <p lang="zh-CN"><strong>英文原图 · 截图 8</strong></p>
+
+      [![非理想情况下按快照总大小设限，清理期间的状态](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)](/reposts/0311/vol_limit_snap_size_non_ideal_case_during_purge.png)
+
+      <p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+      [![中文改绘：非理想情况下按快照总大小设限，清理期间的状态](/reposts/0311/longhorn-bilingual-06-08-zh.png)](/reposts/0311/longhorn-bilingual-06-08-zh.png)
+
+      </figure>
+
+      <aside class="translator-note figure-guide">
+
+      <div class="bilingual-unit">
+
+      <div lang="en">
+
+      **Reading the figure**　As the empty snap2 is purged, deletion reaches 88% and Actual Size is 19.7 Gi. In the list below, READYTOUSE for snap2 is false and SIZE has grown from zero.
+
+      </div>
+
+      <div lang="zh-CN">
+
+      **读图**　清理原本为空的 snap2 时，删除进度为 88%，实际占用为 19.7 Gi。下方列表里 snap2 的 READYTOUSE 变为 false，SIZE 已从 0 增长。
+
+      </div>
+
+      </div>
+
+      </aside>
 
 - <div class="bilingual-unit">
 

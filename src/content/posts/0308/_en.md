@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:01+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Data Locality"
 contentType: "docs-translation"
@@ -10,13 +11,19 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "StorageClass", "ReadWriteMany"]
 description: "How disabled, best-effort, and strict-local affect replica placement, and how to configure data locality globally, for an individual volume, or in a StorageClass."
-sourceDigest: "d4ea361088298ac5e3087e5bfff201c8bb951016daab1e5298b467dbe47e39fe"
+sourceDigest: "5604a40efbe83eebdd1fe46e88f69084b9439f086b8c228c10719e41eeeac99f"
 ---
 
 <aside class="source-note">
 
 - Longhorn 1.6.1 (archived) · [Data Locality](https://longhorn.io/docs/archives/1.6.1/high-availability/data-locality/)
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Web edition
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+**Reading guide**　Does setting the replica count to one guarantee that the data lives on the node running the pod?
 
 </aside>
 
@@ -32,17 +39,17 @@ When data locality is disabled, a Longhorn volume can be backed by replicas on a
 
 Longhorn currently supports two modes for data locality settings:
 
+<aside class="translator-note edition-note" id="lh-note-6">
+
+**Editor’s note · Number of modes**　The 1.6.1 source says “two” but lists three options: `disabled`, `best-effort` and `strict-local`.
+
+</aside>
+
 - `disabled`: This is the default option. There may or may not be a replica on the same node as the attached volume (workload).
 
 - `best-effort`: This option instructs Longhorn to try to keep a replica on the same node as the attached volume (workload). Longhorn will not stop the volume, even if it cannot keep a replica local to the attached volume (workload) due to an environment limitation, e.g. not enough disk space, incompatible disk tags, etc.
 
 - `strict-local`: This option enforces Longhorn keep the **only one replica** on the same node as the attached volume, and therefore, it offers higher IOPS and lower latency performance. This option is incompatible with [ReadWriteMany (RWX) volume](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/rwx-volumes/).
-
-<aside class="translator-note">
-
-**Editorial note**　The 1.6.1 text says “two modes” but lists three options. Both the wording and the list have been retained.
-
-</aside>
 
 ## How to Set Data Locality For Volumes
 

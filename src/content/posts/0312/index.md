@@ -1,6 +1,7 @@
 ---
 author: "Clark Hsu"
 pubDatetime: 2026-12-19T16:17:57+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Troubleshooting: MountVolume.SetUp failed for volume due to multipathd on the node｜故障排查：节点上的 multipathd 导致卷挂载失败"
 contentType: "docs-translation"
@@ -17,6 +18,26 @@ bilingual: true
 
 - Clark Hsu · Longhorn Knowledge Base · [Troubleshooting: MountVolume.SetUp failed for volume due to multipathd on the node](https://longhorn.io/kb/troubleshooting-volume-with-multipath/) · 2021-03-16
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　How do a device’s major and minor numbers help you trace a Longhorn volume to the process holding the device open?
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　从设备的主、次设备号入手，怎样把 Longhorn 卷和占用设备的进程对应起来？
+
+</div>
+
+</div>
 
 </aside>
 
@@ -86,6 +107,26 @@ multipath 会为所有符合条件的设备路径创建多路径设备，包括�
 </div>
 
 ### Troubleshooting｜排查步骤
+
+<aside class="translator-note edition-note" id="lh-note-7">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Scope of the multipath rule**　The expression `^sd[a-z0-9]+` matches many disks with names beginning in sd. On a node serving SAN or Fibre Channel storage, excluding them all could affect other volumes. Identify the Longhorn devices and paths that require multipathing before changing the configuration or restarting the service.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 先核对多路径设备范围**　下文的 `^sd[a-z0-9]+` 会匹配许多以 sd 开头的磁盘。若节点同时使用依赖 multipath 的 SAN 或 FC 存储，照抄这条规则可能影响业务盘。先确认哪些路径属于 Longhorn、哪些必须保留多路径，再评估修改配置和重启服务的影响。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -176,9 +217,23 @@ brw-rw---- 1 root disk      8,  32 Aug 10 21:50 sdc
 
    </div>
 
-   <aside class="translator-note">
+   <aside class="translator-note edition-note" id="lh-note-12">
 
-   **译注**　原文说明中举例用的是 sde，示例输出和命令中用的是 sdc。这里保留原例，请按所在节点上的主、次设备号确认对应的设备。
+   <div class="bilingual-unit">
+
+   <div lang="en">
+
+   **Editor’s note · Device names in the examples**　The prose uses `sde`, whereas the output and commands show `sdc`. Use the major and minor device numbers on the node being examined.
+
+   </div>
+
+   <div lang="zh-CN">
+
+   **译注 · 示例中的设备名**　原文说明中举例用的是 `sde`，示例输出和命令用的是 `sdc`。请按当前节点上的主、次设备号确认对应的设备。
+
+   </div>
+
+   </div>
 
    </aside>
 

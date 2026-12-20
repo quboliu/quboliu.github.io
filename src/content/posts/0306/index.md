@@ -1,6 +1,7 @@
 ---
 author: "Longhorn"
 pubDatetime: 2026-12-19T16:18:03+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Architecture and Concepts｜Longhorn 架构与概念"
 contentType: "docs-translation"
@@ -16,7 +17,27 @@ bilingual: true
 <aside class="source-note">
 
 - Longhorn 1.6.1（归档） · [Architecture and Concepts](https://longhorn.io/docs/archives/1.6.1/concepts/)
-- © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译与网页重排
+- © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 中文翻译、图示改绘与网页重排
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading guide**　Trace a write through Figure 1. In Section 2.3.3, at what point can a rebuilt replica start serving reads? Sections 1.1 and 1.4 cover both V1 and V2.
+
+</div>
+
+<div lang="zh-CN">
+
+**导读**　沿着图 1 追踪一次写入，再看第 2.3.3 节中新副本何时可以接收读请求。 第 1.1、1.4 节同时介绍 V1 和 V2，阅读时留意所指的数据引擎。
+
+</div>
+
+</div>
 
 </aside>
 
@@ -646,11 +667,31 @@ The multiple data paths of the replicas ensure high availability of the Longhorn
 
 <div lang="zh-CN">
 
-各副本提供的多条数据路径保证了 Longhorn 卷的高可用性。即使某个副本或引擎出现问题，也不会波及所有副本，或影响 Pod 对卷的访问。Pod 仍能正常运行。
+各副本提供的多条数据路径保证了 Longhorn 卷的高可用性。原文认为，即使某个副本或引擎出现问题，也不会波及所有副本，或影响 Pod 对卷的访问。Pod 仍能正常运行。
 
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-41">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Redundancy and access**　If a replica fails, the engine can use the remaining healthy replicas. Losing the engine’s node can still interrupt I/O because the local device may disappear. See [volume recovery after node failure](/en/posts/0310/#what-to-expect-when-a-failed-kubernetes-node-recovers).
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 数据冗余与访问中断**　一个副本失效后，引擎仍可使用其他健康副本。如果卷引擎所在的节点宕机，原设备可能消失，Pod 的 I/O 也可能中断。重新挂接和挂载的过程见[节点故障后的卷恢复](/posts/0310/#what-to-expect-when-a-failed-kubernetes-node-recovers)。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -748,6 +789,26 @@ In the figure below,
 
   </div>
 
+  <aside class="translator-note edition-note" id="lh-note-47">
+
+  <div class="bilingual-unit">
+
+  <div lang="en">
+
+  **Editor’s note · Release and data engine**　The 1.6.1 archive describes both V1 and V2. The discussion of sparse files, differencing disks and the read index below concerns V1. The [1.13.1 release notes](https://longhorn.io/docs/1.13.1/important-notes/) date V2 general availability to 1.12.0.
+
+  </div>
+
+  <div lang="zh-CN">
+
+  **译注 · 区分版本与数据引擎**　1.6.1 归档文档同时介绍了 V1 和 V2。下文的稀疏文件、差分盘和读索引要放在 V1 的背景下理解。据 [1.13.1 版本说明](https://longhorn.io/docs/1.13.1/important-notes/)，V2 数据引擎从 1.12.0 起正式可用。
+
+  </div>
+
+  </div>
+
+  </aside>
+
 - <div class="bilingual-unit">
 
   <div lang="en">
@@ -780,7 +841,17 @@ In the figure below,
 
   </div>
 
+<figure id="lh-figure-1">
+
+<p lang="zh-CN"><strong>英文原图 · 图 1</strong></p>
+
 [![卷、控制器实例、副本实例与磁盘之间的读写数据流](/reposts/0306/how-longhorn-works-with-kubernetes.svg)](/reposts/0306/how-longhorn-works-with-kubernetes.svg)
+
+<p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+[![中文改绘：卷、控制器实例、副本实例与磁盘之间的读写数据流](/reposts/0306/longhorn-bilingual-01-01-zh.png)](/reposts/0306/longhorn-bilingual-01-01-zh.png)
+
+</figure>
 
 <div class="bilingual-unit bilingual-caption">
 
@@ -797,6 +868,26 @@ In the figure below,
 </div>
 
 </div>
+
+<aside class="translator-note figure-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading the figure**　Each engine serves one volume. Number the replicas from left to right. The three engines connect to replicas 1 and 4, 2 and 5, and 3 and 6, respectively. Each pair spans two nodes.
+
+</div>
+
+<div lang="zh-CN">
+
+**读图**　每个引擎只服务自己的卷。图中从左到右三组引擎分别连接第 1 和第 4、第 2 和第 5、第 3 和第 6 个副本，每一组都跨两个节点。
+
+</div>
+
+</div>
+
+</aside>
 
 ### 1.2. Advantages of a Microservices Based Design｜1.2. 微服务设计的优势
 
@@ -881,6 +972,26 @@ Longhorn CSI 驱动接收块设备，将其格式化并挂载到节点上。接�
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-57">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · When formatting applies**　This describes initial preparation of a filesystem volume. On a subsequent mount, check the device and existing filesystem first. Formatting an existing volume can destroy its data.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 格式化的前提**　这里概括的是首次准备文件系统卷的过程。已有文件系统的卷再次挂载时，应先核对设备和原有文件系统。每次挂载都执行格式化可能破坏已有数据。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -1146,6 +1257,26 @@ A Longhorn volume itself cannot shrink in size if you’ve removed content from 
 
 </div>
 
+<aside class="translator-note edition-note" id="lh-note-77">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Deleting files and reclaiming blocks**　This example concerns ordinary file deletion. A supported filesystem can reclaim some space through TRIM. Valid snapshots may still reference the blocks. See [filesystem TRIM in 1.6.1](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/trim-filesystem/).
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 删除文件与回收块**　这一例子讨论普通删除。文件系统支持并执行 TRIM 后，部分空间可以回收。仍被有效快照引用的块有额外限制，见 [1.6.1 文件系统 TRIM](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/trim-filesystem/)。
+
+</div>
+
+</div>
+
+</aside>
+
 <div class="bilingual-unit">
 
 <div lang="en">
@@ -1245,6 +1376,26 @@ Each replica contains a chain of snapshots of a Longhorn volume. A snapshot is l
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-85">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · First writes also count**　An overwrite illustrates how a difference is recorded. Writing to a previously empty block also changes the volume. A read must find the latest valid data at the requested offset.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 新写入的块也要保留**　这里用覆盖写来说明差分。首次写入原先为空的块也会改变卷的内容。结合下文的读索引看，读取某个位置时要找该位置最新的有效数据。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -1408,7 +1559,17 @@ Beyond the read index, we currently do not maintain additional metadata to indic
 
 </div>
 
+<figure id="lh-figure-2">
+
+<p lang="zh-CN"><strong>英文原图 · 图 2</strong></p>
+
 [![读索引记录各个数据块最新版本的位置](/reposts/0306/read-index.png)](/reposts/0306/read-index.png)
+
+<p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+[![中文改绘：读索引记录各个数据块最新版本的位置](/reposts/0306/longhorn-bilingual-01-02-zh.png)](/reposts/0306/longhorn-bilingual-01-02-zh.png)
+
+</figure>
 
 <div class="bilingual-unit bilingual-caption">
 
@@ -1425,6 +1586,26 @@ Beyond the read index, we currently do not maintain additional metadata to indic
 </div>
 
 </div>
+
+<aside class="translator-note figure-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading the figure**　Read index 0 points to the newest snapshot. Entries 2, 3 and 4 point to the oldest. Entries 1, 5, 6 and 7 point to live data. The green line shows the previous target of entry 5, before the overwrite.
+
+</div>
+
+<div lang="zh-CN">
+
+**读图**　读索引第 0 项从最新快照取数，第 2、3、4 项从最早的快照取数。第 1、5、6、7 项指向当前可写层（图中的“实时数据”）。绿色连线代表第 5 项覆盖写之前的旧指向。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -1500,6 +1681,26 @@ The read index consumes a certain amount of in-memory data structure for each re
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-101">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Two different snapshot limits**　The 254 figure comes from the encoding of the read index. The configurable global snapshot count in [Longhorn 1.6.1](https://longhorn.io/docs/archives/1.6.1/snapshots-and-backups/snapshot-space-management/) ranges from 2 to 250.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 254 和 250 的口径**　254 来自上文对读索引编码的描述。配置快照限制时，请查阅 [1.6.1 快照空间管理](https://longhorn.io/docs/archives/1.6.1/snapshots-and-backups/snapshot-space-management/)，其中全局快照数量上限的可设范围为 2 至 250。
+
+</div>
+
+</div>
+
+</aside>
 
 #### 2.3.2 How New Replicas are Added｜2.3.2 如何添加新副本
 
@@ -2109,6 +2310,26 @@ Longhorn 会在创建快照之前自动执行 sync 命令。
 
 </div>
 
+<aside class="translator-note edition-note" id="lh-note-146">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Scope of consistency**　The `sync` command flushes operating system buffers. It cannot by itself establish that a database has coordinated its transactions or that snapshots of multiple volumes represent the same application-level point in time.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 一致性的范围**　这里的 `sync` 针对操作系统缓存。单凭这一步，无法证明数据库已完成事务层面的协调，也无法证明多个卷的快照对应同一个业务时间点。
+
+</div>
+
+</div>
+
+</aside>
+
 ## 3. Backups and Secondary Storage｜3. 备份与二级存储
 
 <div class="bilingual-unit">
@@ -2273,7 +2494,17 @@ To avoid storing a very large number of small blocks of storage, Longhorn perfor
 
 </div>
 
+<figure id="lh-figure-3">
+
+<p lang="zh-CN"><strong>英文原图 · 图 3</strong></p>
+
 [![主存储中的快照和二级存储中的备份之间的关系](/reposts/0306/longhorn-backup-creation.png)](/reposts/0306/longhorn-backup-creation.png)
+
+<p lang="zh-CN"><strong>中文改绘</strong> · ImageGen</p>
+
+[![中文改绘：主存储中的快照和二级存储中的备份之间的关系](/reposts/0306/longhorn-bilingual-01-03-zh.png)](/reposts/0306/longhorn-bilingual-01-03-zh.png)
+
+</figure>
 
 <div class="bilingual-unit bilingual-caption">
 
@@ -2290,6 +2521,26 @@ To avoid storing a very large number of small blocks of storage, Longhorn perfor
 </div>
 
 </div>
+
+<aside class="translator-note figure-guide">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Reading the figure**　Backups move from primary storage to the external store on the left. Restores move in the opposite direction. The two backups reference the same blue block and one common green block.
+
+</div>
+
+<div lang="zh-CN">
+
+**读图**　向左是把主存储中的快照备份到外部存储，向右是从外部恢复。两份备份共同引用一个蓝块和一个绿块。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -3051,11 +3302,31 @@ For dynamic storage provisioning, your application will need to use a PVC that i
 
 <div lang="zh-CN">
 
-要动态置备存储，应用需要使用绑定到某个 StorageClass 的 PVC。StorageClass 中包含置备新持久卷所需的授权。
+要动态置备存储，应用需要使用关联到某个 StorageClass 的 PVC。原文将 StorageClass 描述为提供置备新持久卷所需授权的对象。
 
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-213">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · What a PVC binds to**　A PVC requests a storage class through `storageClassName`. The object it binds to is a PV. See [Kubernetes persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class-1).
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · PVC 的绑定对象**　准确地说，PVC 通过 `storageClassName` 指定存储类，最终绑定的是 PV。见 [Kubernetes 持久卷文档](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class-1)。
+
+</div>
+
+</div>
+
+</aside>
 
 <div class="bilingual-unit">
 
@@ -3261,7 +3532,7 @@ The VolumeClaimTemplate is important for block storage solutions like EBS and Lo
 
 <div lang="zh-CN">
 
-对于 EBS 和 Longhorn 等块存储方案，VolumeClaimTemplate 十分重要。这些方案本身采用 [ReadWriteOnce](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) 访问模式，因此不能由多个 Pod 共享。
+对于 EBS 和 Longhorn 等块存储方案，VolumeClaimTemplate 十分重要。按原文的说法，这些方案本身采用 [ReadWriteOnce](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) 访问模式，因此不能由多个 Pod 共享。
 
 </div>
 
@@ -3282,3 +3553,23 @@ Deployments don’t work well with persistent storage if you have more than one 
 </div>
 
 </div>
+
+<aside class="translator-note edition-note" id="lh-note-228">
+
+<div class="bilingual-unit">
+
+<div lang="en">
+
+**Editor’s note · Same-node access and scale-down**　[ReadWriteOnce](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) restricts read-write mounts to one node. Multiple pods on that node can still access the volume. The StatefulSet field is `spec.volumeClaimTemplates`. Scale-down retains PVCs by default. If a [PVC retention policy](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention) is configured, check `whenScaled`.
+
+</div>
+
+<div lang="zh-CN">
+
+**译注 · 同节点访问与缩容保留**　[ReadWriteOnce](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) 限定单节点读写，同一节点仍可能有多个 Pod 访问该卷。StatefulSet 中的实际字段为 `spec.volumeClaimTemplates`。缩容默认保留 PVC，配置了 [PVC 保留策略](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention)时还需检查 `whenScaled`。
+
+</div>
+
+</div>
+
+</aside>

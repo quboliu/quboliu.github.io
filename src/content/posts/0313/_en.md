@@ -1,6 +1,7 @@
 ---
 author: "Derek Su"
 pubDatetime: 2026-12-19T16:17:56+00:00
+modDatetime: 2026-12-19T16:59:20+00:00
 timezone: "UTC"
 title: "Troubleshooting: Mount Failure with XFS Filesystem"
 contentType: "docs-translation"
@@ -10,13 +11,19 @@ draft: false
 featured: false
 tags: ["Longhorn", "Kubernetes", "Linux", "XFS", "StorageClass"]
 description: "Diagnose XFS mount failures caused by differences between the features enabled by xfsprogs and the features supported by the Linux kernel on a node."
-sourceDigest: "1b541ec04e4df751bb7270e77a5480e636c7bd92dedaad629cdd66594946ae2f"
+sourceDigest: "976c5609f8aca4928c69caa85bca6b2a3b8c2393324f04e4d210eb3a82699a9c"
 ---
 
 <aside class="source-note">
 
 - Derek Su · Longhorn Knowledge Base · [Troubleshooting: Mount Failure with XFS Filesystem](https://longhorn.io/kb/troubleshooting-mount-failure-with-xfs-filesystem/) · 2025-07-03
 - © 2019–2026 Longhorn, a Series of LF Projects, LLC · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Web edition
+
+</aside>
+
+<aside class="translator-note reading-guide">
+
+**Reading guide**　After seeing ‘bad superblock’, which kernel message would tell you whether the node lacks support for an XFS feature?
 
 </aside>
 
@@ -56,9 +63,21 @@ The following kernel log entry:
 
 It shows that feature flags `0x6` are enabled, which correspond to the unsupported CRC and reflink features, leading to the mount failure.
 
+<aside class="translator-note edition-note" id="lh-note-11">
+
+**Editor’s note · Decoding 0x6**　The [XFS superblock definitions](https://github.com/torvalds/linux/blob/master/fs/xfs/libxfs/xfs_format.h#L352-L354) give `0x6 = 0x2 | 0x4` in the read-only compatible feature mask. Those bits mean `RMAPBT` (reverse mapping B-tree) and `REFLINK`. The source incorrectly identifies the first as CRC. The log indicates that this kernel cannot safely mount the filesystem read-write.
+
+</aside>
+
 ### Workaround
 
 You can resolve or avoid this issue by either of the following:
+
+<aside class="translator-note edition-note" id="lh-note-13">
+
+**Editor’s note · New and existing volumes**　`mkfsParams` applies when the filesystem is created. Changing a StorageClass does not rewrite an existing filesystem. Preserve any data first and check for a compatible kernel. Do not use the formatting example as a repair command. See [Longhorn’s formatting options](https://longhorn.io/docs/archives/1.6.1/nodes-and-volumes/volumes/create-volumes/) and [mkfs.xfs](https://man7.org/linux/man-pages/man8/mkfs.xfs.8.html).
+
+</aside>
 
 - Upgrade the Linux OS or kernel to a version that supports the required XFS features.
 
