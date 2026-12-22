@@ -3,7 +3,7 @@ title: "Kubernetes Deep Dive"
 oneLiner: "Follow a MySQL replica through failure and recovery to see who replaces the process, preserves its identity, and restores its data."
 prerequisites: "Familiarity with Linux processes, file systems, basic networking, and simple YAML manifests."
 readingApproach: "Start with the MySQL example in Sections 5.6–5.8, then revisit volume binding in Chapter 6. In the companion Geek Time course, Lesson 09 covers Sections 3.1 and 3.2. Question 5 in Lesson 52 asks when a replica needs its original volume."
-sourceDigest: "8da34bba40a370f266eb873e06329b46a657dfece32534fef7d93367882908a0"
+sourceDigest: "e293284a980497dc558169a8aa6d365064e03ac522392d591605430d79a0b8d1"
 ---
 
 ## Book Abstract
@@ -37,7 +37,7 @@ The final part turns to platform engineers. If developers want to specify the ap
 4. **Chapter 4 — Setting Up a Kubernetes Cluster.** Use kubeadm to initialize a cluster, join worker nodes, and deploy and update a first application.
 5. **Chapter 5 — Orchestration in Kubernetes.** Move from composing Pods to comparing control loops. Follow a custom resource through an informer, a work queue, and an operator.
 6. **Chapter 6 — Storage in Kubernetes.** Trace a claim to a persistent volume, then study local volume placement and the division of CSI responsibilities between controllers and nodes.
-7. **Chapter 7 — Networking in Kubernetes.** Follow packets across bridges and hosts. Examine how NetworkPolicy, Service, and Ingress govern reachability and entry points.
+7. **Chapter 7 — Networking in Kubernetes.** Follow packets across bridges and hosts. Examine how NetworkPolicy, Service, and Ingress govern reachability and entry points. In the two [NetworkPolicy examples](https://kubernetes.io/docs/concepts/services-networking/network-policies/#behavior-of-to-and-from-selectors), count the dashes under `from`. A namespace selector and a Pod selector in one item must both match. With two items, either match suffices.
 8. **Chapter 8 — Scheduling and Resource Management.** Trace a resource request through node filtering and scoring, then consider priority, preemption, and GPU allocation.
 9. **Chapter 9 — Container Runtimes.** Follow the kubelet’s CRI calls and compare how Kata Containers and gVisor isolate applications.
 10. **Chapter 10 — Monitoring and Logging.** Follow metrics from collection to autoscaling decisions. Compare the costs of node agents and logging sidecars.

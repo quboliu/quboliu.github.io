@@ -50,7 +50,7 @@
 
 - A Service provides a stable address for changing backends
 - Ingress selects services by host and path
-- Network policies govern incoming and outgoing traffic separately
+- NetworkPolicy combines selectors within a source with AND and separate sources with OR
 
 ## Who chooses a node and starts containers?
 

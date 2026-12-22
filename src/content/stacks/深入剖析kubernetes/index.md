@@ -53,7 +53,7 @@ relatedPosts: []
 4. **第 4 章 Kubernetes 集群搭建与配置**　跟随 kubeadm 初始化集群、接入工作节点，再部署和更新第一个应用。
 5. **第 5 章 Kubernetes 编排原理**　从 Pod 的组合方式进入多种控制循环，再沿自定义资源的处理过程理解 Informer、工作队列和 Operator。
 6. **第 6 章 Kubernetes 存储原理**　追踪 PVC 如何取得 PV，比较本地卷的调度约束和 CSI 插件在控制面与节点上的职责。
-7. **第 7 章 Kubernetes 网络原理**　跟踪数据包穿过网桥和跨主机网络，再用 NetworkPolicy、Service 和 Ingress 解释可达性与访问入口。
+7. **第 7 章 Kubernetes 网络原理**　跟踪数据包穿过网桥和跨主机网络，再用 NetworkPolicy、Service 和 Ingress 解释可达性与访问入口。对照两段 [NetworkPolicy 示例](https://kubernetes.io/zh-cn/docs/concepts/services-networking/network-policies/#behavior-of-to-and-from-selectors)时，数一数 `from` 下的短横线。命名空间和 Pod 选择器写在同一项时要同时满足，分成两项时满足其一即可。
 8. **第 8 章 Kubernetes 调度与资源管理**　从资源请求走到节点过滤和打分，分析优先级、抢占与 GPU 分配如何影响落点。
 9. **第 9 章 容器运行时**　沿 CRI 请求追踪 kubelet 如何启动容器，比较 Kata Containers 和 gVisor 提供隔离的方式。
 10. **第 10 章 Kubernetes 监控与日志**　梳理指标从采集到驱动扩缩容的路径，比较节点代理与辅助容器收集日志的成本。
